@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Ukážka · Leopoldovská vzbura</title>
+<style>
+html, body { margin: 0; height: 100%; background: #0d1114; overflow: hidden; font: 12px ui-monospace, Menlo, monospace; color: #ebe6da; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#msg { position: fixed; left: 12px; bottom: 10px; color: #9aa4ab; pointer-events: none; text-shadow: 0 1px 2px #000; }
+</style></head>
+<body>
+<canvas id="game"></canvas>
+<div id="msg">Načítavam…</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+// Ukážka pre admin (záložka „Ladenie“): tá istá scéna, osvetlenie, post-processing a rovnaké triedy Officer / Inmate /
+// vozidlá ako v hre – žiadna kópia. Materiály sa ladia cez src/tuning.js a prevezmú sa ihneď (udalosť `storage`).
+import { THREE, scene, camera, renderer, sun, SUN_DIR, SUN_DIST, canvas, render, setQuality, onResize, CFG } from './src/core.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+import { Officer, setTemplate, addKicks, facesReady } from './src/officer.js';
+import { Inmate, setInmateTemplate, loadInmate } from './src/inmate.js';
+import { prep, addVehicleLights, modelLights, zhiguliLook } from './src/vehicles.js';
+import { crate } from './src/world.js';
+import { dress, KITS, makeShield, makeBaton } from './src/squad_gear.js';
+import { loadFaces, faceSpeak } from './src/squad_faces.js';
+import { registerVehicle, applyAll } from './src/tuning.js';
+
+const msg = document.getElementById('msg');
+const loader = new GLTFLoader();
+loader.setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/'));
+let settings = {}; try { settings = JSON.parse(localStorage.getItem('vzbura.settings') || '{}') || {}; } catch { /* */ }
+setQuality(settings.quality === 'high' ? 'high' : 'low');
+
+// world.js po sebe nechá bednu a obrovskú podlahu: v ukážke ich netreba
+scene.remove(crate);
+for (const o of [...scene.children]) if (o.geometry?.parameters?.width === 1000) scene.remove(o);
+scene.fog.density = 0.004;   // v ukážke len jemný opar: materiál treba vidieť, nie hmlu dvora
+// zem: mokrý asfalt dvora
+const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: 0x3b3e40, roughness: 0.82, metalness: 0 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+async function fetchModel(name) {   // ako main.js: base64 GLB v .glb.json, prípadne v častiach
+  const head = await (await fetch(`models/${name}.glb.json`)).json();
+  const rest = await Promise.all((head.parts || []).map((p) => fetch(`models/${p}`).then((r) => r.json())));
+  const glb = head.glb + rest.map((r) => r.glb).join('');
+  return loader.parseAsync(Uint8Array.from(atob(glb), (c) => c.charCodeAt(0)).buffer, '');
+}
+const loadTex = (f, srgb) => new THREE.TextureLoader().loadAsync(`models/${f}`).then((t) => { t.flipY = false; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; });
+
+const ready = {};      // načítané šablóny po prvom použití
+async function need(kind) {
+  if (ready[kind]) return ready[kind];
+  return (ready[kind] = (async () => {
+    msg.textContent = 'Načítavam model…';
+    if (kind === 'officer') {
+      const [g, c, n, o, zA, zB, k, faces] = await Promise.all([fetchModel('Officer'), loadTex('officer_color.jpg', true), loadTex('officer_normal.jpg'), loadTex('officer_orm.jpg'), loadTex('officer_zones1.png'), loadTex('officer_zones2.png'), fetch('models/kicks.json').then((r) => (r.ok ? r.json() : null)).catch(() => null), facesReady, loadFaces()]);
+      setTemplate(g, { color: c, normal: n, orm: o, zA, zB, faces }); if (k) addKicks(k);
+    } else if (kind === 'inmate') {
+      setInmateTemplate(await loadInmate());
+    }
+  })());
+}
+
+let subject = null, cur = { who: '', anim: 'idle', spin: false }, tgtY = 1;
+function clear() {
+  if (!subject) return;
+  scene.remove(subject.root || subject.g);
+  for (const o of subject.os || []) { scene.remove(o.root); scene.remove(o.rifle); }
+  const o = subject.o;
+  for (const k of [o?.rifle, o?.shield, o?.baton, subject.rifle]) if (k) scene.remove(k);
+  if (subject.flash) subject.flash.removeFromParent?.();
+  subject.restore?.();          // a piece borrowed from a bigger build (the TV from the room…) goes back where it was
+  subject = null;
+}
+// Postaví objekt na zem do stredu a podľa veľkosti nastaví kameru.
+function plant(obj) {
+  obj.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(obj, true), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+  obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y -= b.min.y;
+  return { y: sz.y * 0.5, dist: Math.max(1.2, Math.max(sz.x, sz.y, sz.z) * 1.15 + 0.5) };
+}
+// Kúsok z väčšej stavby (napr. televízor z miestnosti): na čas ukážky ho vyberie a potom vráti späť.
+function borrow(obj) {
+  const parent = obj.parent, p = obj.position.clone(), q = obj.quaternion.clone();
+  obj.position.set(0, 0, 0); obj.rotation.set(0, 0, 0);
+  return () => { obj.position.copy(p); obj.quaternion.copy(q); if (parent) parent.add(obj); else obj.removeFromParent(); };
+}
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const GATE = ['bed', 'mattress', 'table', 'locker', 'locker2', 'door', 'bench', 'planks', 'tyres'];
+// Procedurálne assety z levelov: kľúč → async () => { obj, tick?, restore?, y?, dist? } (moduly hry, žiadne kópie)
+const PROC = {
+  async van() {           // buildVan() môže model dotiahnuť až neskôr (van.glb z Blendera): počkať na userData.ready
+    const { buildVan } = await import('./src/level_arrival.js'); const g = buildVan(); await g.userData.ready?.catch?.(() => {});
+    return { obj: g, tick: (dt, t) => { const m = g.userData.beacon?.material; if (m) m.emissiveIntensity = (t * 1.35) % 1 < 0.15 ? 2.5 : 0.4; } };
+  },
+  async firetruck() { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); return { obj: (await new GLTFLoader().loadAsync('models/vehicles/firetruck.glb')).scene }; },
+  async vpadprops() {
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), src = (await new GLTFLoader().loadAsync('models/vpad/props.glb')).scene, obj = new THREE.Group(), l = [];
+    src.updateMatrixWorld(true); src.traverse((o) => { if (o.isMesh) { const m = new THREE.Mesh(o.geometry, o.material); m.name = o.name; m.castShadow = m.receiveShadow = true; o.geometry.computeBoundingBox(); l.push([m, o.geometry.boundingBox]); } });
+    l.sort((p, q) => q[1].max.y - p[1].max.y); let x = 0, z = 0, deep = 0;          // shelf by shelf, the tall pieces at the back
+    for (const [m, { min, max }] of l) { if (x > 0 && x + max.x - min.x > 6.4) { x = 0; z += deep + 0.35; deep = 0; } m.position.set(x - min.x - 3.2, 0, z - min.z - 2.5); x += max.x - min.x + 0.3; deep = Math.max(deep, max.z - min.z); obj.add(m); }
+    return { obj };
+  },
+  async tv() {
+    const R = await import('./src/prolog_room.js'); const restore = borrow(R.tv);
+    return { obj: R.tv, restore, tick: (dt, t) => R.drawTV(t % 66, t), y: 0.95, dist: 2.2 };
+  },
+  async room() {
+    const R = await import('./src/prolog_room.js'); const restore = borrow(R.room);
+    return { obj: R.room, restore, tick: (dt, t) => R.drawTV(t % 66, t), y: 1.2, dist: 11 };
+  },
+  async chair() { const R = await import('./src/prolog_room.js'); R.chair(0, 0, 0); return { obj: R.room.children.at(-1).removeFromParent() }; },
+  ...Object.fromEntries(GATE.map((k) => [k, async () => { const G = await import('./src/level_gate.js'); const o = new THREE.Group(); G.MAKE[k](o); G.mergeKids(o); return { obj: o }; }])),
+  async boards() { const G = await import('./src/level_gate.js'); return { obj: G.boards() }; },
+  async barrier() { const G = await import('./src/level_gate.js'); return { obj: G.barrier(2.2) }; },
+  async lamp() { const G = await import('./src/level_gate.js'); return { obj: G.bulbLamp(), dist: 1.2 }; },
+  async banner() { const G = await import('./src/level_gate.js'); const g = new THREE.Group(); const tick = G.banner(g, V3(0, 0.45, 0)); return { obj: g, tick: (dt) => tick(dt), dist: 5 }; },
+  async tile() { const G = await import('./src/level_gate.js'); return { obj: G.roofing(), dist: 0.9 }; },
+  async can() { const G = await import('./src/level_gate.js'); return { obj: G.gasCan(), dist: 0.6 }; },
+  async drum() { const P = await import('./src/props.js'); const d = P.drumModel(true); return { obj: d.g, dist: 3.4, tick: (dt, t) => { P.propsTime(t); for (const f of d.fl) f.lookAt(camera.position.x, f.getWorldPosition(V3()).y, camera.position.z); } }; },
+  async drum_out() { const P = await import('./src/props.js'); return { obj: P.drumModel(false).g, dist: 2.6 }; },
+  async beam() { const P = await import('./src/props.js'); const m = P.beamMesh(24); m.rotation.x = -0.35; const g = new THREE.Group(); m.position.y = 6; g.add(m); return { obj: g, dist: 30, tick: (dt, t) => { P.propsTime(t); m.rotation.y = Math.sin(t * 0.3) * 0.6; } }; },
+  async crate() { const restore = borrow(crate); return { obj: crate, restore }; },
+  async riotshield() { const g = makeShield(); g.rotation.x = -0.15; return { obj: g, dist: 1.8 }; },
+  async baton() { const g = makeBaton(); g.rotation.z = Math.PI / 2; return { obj: g, dist: 1.1 }; },
+  async linden() { const W = await import('./src/world.js'); const g = W.bareLinden(); g.position.set(0, 0, 0); return { obj: g }; },
+  async rat() { const R = await import('./src/ug_rat.js'); return { obj: R.ratModel(), dist: 0.8 }; },
+  async hands() {          // the two first-person hands as the level loads them (src/ug_hands.js), side by side, backs up
+    const U = await import('./src/ug_hands.js'), H = await U.loadHands(), g = new THREE.Group();
+    for (const [k, x] of [['Left', -0.14], ['Right', 0.14]]) { H[k].obj.position.set(x, 0, 0); H[k].obj.rotation.x = Math.PI / 2; g.add(H[k].obj); }   // fingers up, backs to the camera
+    g.rotation.y = 0.9;
+    return { obj: g, dist: 1.2 };
+  },
+  async prison() { const g = await fetchModel('Prison'); return { obj: g.scene, y: 8, dist: 150 }; },
+};
+const KIT_KEYS = Object.keys(KITS).filter((k) => !KITS[k].keep).map((k) => 'kit_' + k);
+const VEH = ['truck', 'apc', 'zhiguli', 'mi8', 'mi2'];
+const CROWD_ANIM = { idle: null, walk: null };
+async function show(who) {
+  const my = (show.n = (show.n || 0) + 1);
+  clear();
+  who = { officer: 'kit_riot', partner: 'kit_bajza' }[who] ?? who;      // the two men of the story: always themselves, face, build and walk
+  if (who.startsWith('lineup')) {          // päť policajtov vedľa seba (rôzne tváre, src/officer.js faceMix): ?who=lineup_field
+    await need('officer'); if (my !== show.n) return;
+    const kit = KITS[who.split('_')[1] || 'field'], root = new THREE.Group(), os = [];
+    ['SOKOL-1', 'SOKOL-2', 'SOKOL-3', 'SOKOL-4', 'SOKOL-5'].forEach((n, i) => {
+      const o = new Officer({ name: n, variant: 'lead', pos: new THREE.Vector3(0, 0, 0), yaw: 0 });
+      dress(o, kit); o.rifle.visible = false;
+      o.pos.set((i - 2) * 0.62, 0, 0); o.root.position.copy(o.pos); o.root.rotation.y = 0; os.push(o);
+    });
+    subject = { kind: 'lineup', os, root }; tgtY = 1.62; dist = 2.2; yaw = 0; pitch = 0;
+  } else if (who.startsWith('men:')) {            // ľubovoľní muži vedľa seba, každý vo svojej výstroji: ?who=men:SOKOL-1/riot,SOKOL-2/flak
+    await Promise.all([need('officer'), loadFaces()]); if (my !== show.n) return;
+    const root = new THREE.Group(), os = [], L = who.slice(4).split(',').map((s) => s.split('/'));
+    L.forEach(([n, k], i) => {
+      const o = new Officer({ name: n, variant: i % 2 ? 'partner' : 'lead', pos: new THREE.Vector3(0, 0, 0), yaw: 0 });
+      dress(o, KITS[k]); o.pos.set((i - (L.length - 1) / 2) * 0.95, 0, 0); o.root.position.copy(o.pos); o.root.rotation.y = 0; os.push(o);
+    });
+    subject = { kind: 'lineup', os, root }; tgtY = 1.0; dist = 3.2; yaw = 0; pitch = 0;
+  } else if (who === 'inmate') {
+    await need('inmate'); if (my !== show.n) return;
+    const i = new Inmate({ pos: new THREE.Vector3(0, 0, 0), yaw: 0.5 });
+    subject = { kind: 'inmate', i, root: i.root }; tgtY = 0.95; dist = 3.0;
+  } else if (KIT_KEYS.includes(who)) {             // policajt v inej výstroji (src/squad_gear.js)
+    await Promise.all([need('officer'), loadFaces()]); if (my !== show.n) return;
+    const o = new Officer({ name: KITS[who.slice(4)].who ?? who, variant: 'lead', pos: new THREE.Vector3(0, 0, 0), yaw: 0.5 });
+    dress(o, KITS[who.slice(4)]); o.root.rotation.y = o.yaw;
+    subject = { kind: 'officer', o, root: o.root }; tgtY = 1.0; dist = 3.2;
+  } else if (who.startsWith('crowdpair_')) {       // väzeň z davu a jeho dvojník (iná tvár: models/crowd/faces.json): ?who=crowdpair_gejza
+    msg.textContent = 'Načítavam model…';
+    const C = await import('./src/crowd.js');
+    const n0 = C.crowd.length;
+    await C.loadCrowd(() => ({ x: 0, z: 0 }), { only: who.slice(10), doubles: [{ nick: 'Dvojník', tint: '#c8ccd2', hair: '#3a2c20' }] });
+    const ins = C.crowd.slice(n0);
+    if (my !== show.n || !ins.length) { for (const i of ins) { scene.remove(i.root); C.crowd.splice(C.crowd.indexOf(i), 1); } return; }
+    ins.forEach((i, k) => { i.yaw = 0; i.root.rotation.y = 0; i.root.position.set((k - 0.5) * 0.7, 0, 0); });
+    subject = { kind: 'crowdpair', C, ins, root: ins[0].root, restore: () => { for (const i of ins) { scene.remove(i.root); const j = C.crowd.indexOf(i); if (j >= 0) C.crowd.splice(j, 1); } } }; tgtY = 1.58; dist = 1.6; yaw = 0; pitch = 0;
+  } else if (who.startsWith('crowd_')) {           // väzeň z davu (models/crowd/<id>.glb, klipy Kimodo + Mixamo)
+    msg.textContent = 'Načítavam model…';
+    const C = await import('./src/crowd.js');
+    const n0 = C.crowd.length;
+    await C.loadCrowd(() => ({ x: 0, z: 0 }), { only: who.slice(6) });
+    const inm = C.crowd[n0];
+    if (my !== show.n || !inm) { if (inm) { scene.remove(inm.root); C.crowd.splice(C.crowd.indexOf(inm), 1); } return; }
+    inm.yaw = 0.5; inm.root.rotation.y = 0.5;
+    subject = { kind: 'crowd', inm, root: inm.root, restore: () => { const i = C.crowd.indexOf(inm); if (i >= 0) C.crowd.splice(i, 1); } }; tgtY = 0.95; dist = 3.0;
+  } else if (who === 'ug_officer' || who === 'ug_buddy') {              // Kanál K-7: policajt s izolačným dýchacím prístrojom (src/ug_officer.js)
+    msg.textContent = 'Načítavam model…';
+    const U = await import('./src/ug_officer.js');
+    const off = await U.loadOfficer(who === 'ug_buddy' ? 'partner' : 'lead'); if (my !== show.n) return;
+    scene.add(off.group);
+    subject = { kind: 'ug', off, U, root: off.group }; tgtY = 1.0; dist = 3.2;
+  } else if (who === 'psovod' || who === 'ovciak') {              // psovod a nemecký ovčiak (src/dog.js); ovciak = kamera na psa
+    msg.textContent = 'Načítavam model…'; const D = await import('./src/dog.js'); await Promise.all([need('officer'), loadFaces(), D.loadDog()]); if (my !== show.n) return;
+    const team = new D.DogTeam({ route: [{ x: -0.3, z: 0, yaw: 0, wait: 1e9 }] });
+    subject = { kind: 'team', team, root: team.o.root, restore: () => team.dispose() }; if (who === 'ovciak') { tgtY = 0.42; dist = 2.1; tgtX = 0.2; } else { tgtY = 0.9; dist = 3.4; tgtX = 0; }
+  } else if (who === 'soldier') {                 // zdrojový model pre Blender (blender/build.sh): z neho vznikol Officer.glb
+    msg.textContent = 'Načítavam model…';
+    const g = await (ready.soldier ||= loader.loadAsync('models/Soldier.glb')); if (my !== show.n) return;
+    const model = cloneSkinned(g.scene); model.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; } });
+    const root = new THREE.Group(); root.add(model); model.rotation.y = 0.5; scene.add(root);
+    const mixer = new THREE.AnimationMixer(model), act = {};
+    for (const clip of g.animations) act[clip.name] = mixer.clipAction(clip);
+    subject = { kind: 'crew', root, mixer, act, playing: null }; tgtY = 1.0; dist = 3.2;
+  } else if (PROC[who]) {
+    msg.textContent = 'Staviam…';
+    const r = await PROC[who](); if (my !== show.n) { r.restore?.(); return; }
+    const g = new THREE.Group(); g.add(r.obj); scene.add(g);
+    r.obj.traverse((m) => { if (m.isMesh && m.castShadow === false && !m.material?.transparent && !m.material?.isShaderMaterial) m.castShadow = true; });
+    const f = plant(r.obj);
+    subject = { kind: 'proc', root: g, tick: r.tick, restore: r.restore }; tgtY = r.y ?? f.y; dist = r.dist ?? f.dist;
+  } else if (VEH.includes(who)) {
+    msg.textContent = 'Načítavam model…';
+    const gl = await loader.loadAsync(`models/vehicles/${who}.glb`); if (my !== show.n) return;
+    const junk = []; gl.scene.traverse((o) => { if (/^(gr|sun|cam)(\.\d+)?$/.test(o.name)) junk.push(o); }); junk.forEach((o) => o.removeFromParent());
+    const g = new THREE.Group(); const m = cloneSkinned(gl.scene); g.add(m); scene.add(g);
+    g.updateMatrixWorld(true);
+    const heli = who.startsWith('mi');
+    const lb = new THREE.Box3().setFromObject(m, true), ls = lb.getSize(new THREE.Vector3()), lc = lb.getCenter(new THREE.Vector3());
+    prep(g, true, heli ? 2 : 0);
+    if (!heli && (who === 'truck' || who === 'apc') && !modelLights(g, who)) addVehicleLights(g, who, lb, lc, ls);
+    if (who === 'zhiguli') zhiguliLook(g);
+    registerVehicle(who, g);
+    if (heli) g.position.y = 1.5 - lb.min.y;
+    subject = { kind: 'vehicle', g, root: g, rotor: m.getObjectByName('rotor'), tail: m.getObjectByName('tail_rotor') };
+    tgtY = ls.y * 0.45 + (heli ? 1.5 : 0); dist = Math.max(ls.x, ls.z) * (heli ? 0.8 : 0.95) + 1.5;
+  }
+  cur.who = who; msg.textContent = '';
+  applyAll();
+}
+
+function setAnim(anim) {
+  cur.anim = anim;
+  const s = subject; if (!s) return;
+  if (s.kind === 'crew') {
+    const a = s.act[{ walk: 'Walk', run: 'Run' }[anim] || 'Idle'] || s.act.Idle;
+    if (s.playing && s.playing !== a) s.playing.fadeOut(0.25);
+    a.reset().fadeIn(0.25).play(); s.playing = a;
+  }
+  for (const i of s.kind === 'crowdpair' ? s.ins : s.kind === 'crowd' ? [s.inm] : []) {
+    const name = anim === 'idle' ? i.p.idle : anim === 'walk' ? i.ladder.clips[0].name : anim;
+    for (const n of Object.keys(i.act)) i.act[n].setEffectiveWeight(0);
+    const a = i.action(name) || i.action(i.p.idle);
+    a.setLoop(THREE.LoopRepeat, Infinity); a.clampWhenFinished = false; a.reset(); a.paused = false; a.setEffectiveWeight(1); a.play();
+  }
+  if (s.kind === 'inmate') {
+    const i = s.i; for (const n of Object.keys(i.act)) { i.act[n].setEffectiveWeight(0); i.w[n] = 0; }
+    const name = { idle: 'Idle', walk: 'Walk', handsup: 'HandsUp', prone: 'ProneHands' }[anim] || 'Idle';
+    const a = i.act[name] || i.act.Idle; i.w[a.getClip().name] = 1; a.setEffectiveWeight(1);
+    if (['HandsUp', 'ProneHands'].includes(name) && i.act[name]) { i.play(name); i.act[name].time = i.act[name].getClip().duration; }
+    if (name === 'ProneHands' && i.act.Prone) { i.act.ProneHands.setEffectiveWeight(1); }
+  }
+}
+
+let yaw = 0.9, pitch = 0.12, dist = 3.2, auto = false, tgtX = 0;
+let drag = null;
+canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'grabbing'; });
+canvas.addEventListener('pointerup', () => { drag = null; canvas.style.cursor = 'grab'; });
+canvas.addEventListener('pointermove', (e) => { if (!drag) return; yaw -= (e.clientX - drag.x) * 0.008; pitch = Math.max(-0.2, Math.min(1.3, pitch + (e.clientY - drag.y) * 0.006)); drag = { x: e.clientX, y: e.clientY }; });
+canvas.addEventListener('wheel', (e) => { e.preventDefault(); dist = Math.max(0.3, Math.min(40, dist * (1 + Math.sign(e.deltaY) * 0.1))); }, { passive: false });
+addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.type === 'show') { cur.anim = d.anim || 'idle'; show(d.who).then(() => setAnim(cur.anim)); }
+  if (d.type === 'anim') setAnim(d.anim);
+  if (d.type === 'spin') auto = !!d.on;
+  if (d.type === 'cam') { if (d.yaw != null) yaw = d.yaw; if (d.pitch != null) pitch = d.pitch; if (d.dist != null) dist = d.dist; if (d.y != null) tgtY = d.y; }
+  if (d.type === 'shot') requestAnimationFrame(() => parent.postMessage({ type: 'shot', url: canvas.toDataURL('image/png') }, '*'));
+});
+
+let last = performance.now(), time = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+  if (auto) yaw += dt * 0.5;
+  const s = subject;
+  if (s) {
+    if (s.kind === 'officer') {
+      const o = s.o, sp = { idle: 0, walk: CFG.walk, run: CFG.run }[cur.anim] ?? 0;
+      o.vel.set(Math.sin(o.yaw) * sp, 0, Math.cos(o.yaw) * sp);
+      o.aimPoint.set(Math.sin(o.yaw) * 10, 1.3, Math.cos(o.yaw) * 10); o.aimDir.set(Math.sin(o.yaw), 0, Math.cos(o.yaw));
+      o.aim = cur.anim === 'aim' ? 1 : 0;
+      o.animate(dt); o.pose(dt); o.tickWeapon(dt);
+    } else if (s.kind === 'inmate') {
+      const i = s.i;
+      if (cur.anim === 'idle' || cur.anim === 'walk') {
+        const w = cur.anim === 'walk' ? 1 : 0;
+        i.w.Walk += (w - i.w.Walk) * 0.2; i.w.Idle += ((1 - w) - i.w.Idle) * 0.2;
+        i.act.Walk.setEffectiveWeight(i.w.Walk); i.act.Idle.setEffectiveWeight(i.w.Idle);
+        i.act.Walk.setEffectiveTimeScale(cur.anim === 'walk' ? 1 : 0.1);
+      }
+      i.mixer.update(dt); i.root.updateMatrixWorld(true);
+    } else if (s.kind === 'lineup') {
+      const sp = { walk: CFG.walk, run: CFG.run }[cur.anim] ?? 0;
+      for (const o of s.os) { o.vel.set(0, 0, sp); o.aimPoint.set(o.pos.x, 1.3, 10); o.aimDir.set(0, 0, 1); o.aim = cur.anim === 'aim' ? 1 : 0; o.animate(dt); o.pose(dt); o.tickWeapon(dt); }
+    } else if (s.kind === 'crew') {
+      s.mixer.update(dt);
+    } else if (s.kind === 'crowd') {
+      s.inm.mixer.update(dt); s.inm.root.updateMatrixWorld(true); s.inm.upright();   // (the game's posture fix: see Inmate.upright)
+    } else if (s.kind === 'crowdpair') {
+      for (const i of s.ins) { i.mixer.update(dt); i.root.updateMatrixWorld(true); i.upright(); s.C.curlFingers(i.fingers, 1, window.__fist ?? 0); }
+    } else if (s.kind === 'ug') {
+      s.U.pose(s.off, dt, { yaw: 0.5, pos: new THREE.Vector3(0, 0, 0), mode: 'rifle', hood: cur.anim === 'hood' ? 'on' : 'chest', speed: cur.anim === 'walk' ? 1.3 : 0 });
+    } else if (s.kind === 'team') {
+      const m = s.team, sp = { walk: 1.25, run: 2.9 }[cur.anim] ?? 0; if (cur.anim === 'bark' && m.dog.barks === 0 && m.dog.barkT < 0) m.bark(1);
+      m.update(dt, { walk: sp || (m.speed > 0.05 ? 0 : null), stand: cur.anim === 'stand' || cur.anim === 'bark' }); m.shift(new THREE.Vector3(-0.3 - m.o.pos.x, 0, -m.o.pos.z));
+    } else if (s.kind === 'proc') {
+      s.tick?.(dt, time);
+    } else if (s.kind === 'vehicle') {
+      if (s.rotor) s.rotor.rotation.y += dt * 22;
+      if (s.tail) s.tail.rotation.x += dt * 45;
+    }
+  }
+  const t = new THREE.Vector3(tgtX, tgtY, 0);
+  camera.position.set(tgtX + Math.sin(yaw) * Math.cos(pitch) * dist, tgtY + Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
+  camera.lookAt(t); camera.updateMatrixWorld();
+  sun.position.copy(t).addScaledVector(SUN_DIR, SUN_DIST); sun.target.position.copy(t); sun.target.updateMatrixWorld();
+  render(time);
+}
+requestAnimationFrame(frame);
+parent.postMessage({ type: 'ready' }, '*');
+// Postavy (postavy.html): the policeman himself, near or far. mode: face | 34 | profile | bust | mouth | body
+let studio = null;
+function pose(mode) {
+  const o = subject?.o; if (!o?.bust) return; if (!studio) { studio = new THREE.HemisphereLight(0xffffff, 0x9a948a, 2.2); scene.add(studio); camera.fov = 30; camera.updateProjectionMatrix(); }
+  o.root.updateMatrixWorld(true); const h = o.rig.head.getWorldPosition(new THREE.Vector3()).y + 0.075, f = o.yaw;
+  const [y, d, t] = { face: [0, 0.8, h - 0.01], 34: [0.7, 0.8, h - 0.01], profile: [Math.PI / 2, 0.8, h - 0.01], bust: [0, 1.5, h - 0.14], mouth: [0, 0.42, h - 0.07], body: [0.25, 4.1, 0.95] }[mode] ?? [0, 1.5, h - 0.14];
+  yaw = f + y; pitch = mode === 'body' ? 0.05 : 0; dist = d; tgtY = t; tgtX = 0;
+}
+window.__tuner = { get subject() { return subject; }, pose, speak: faceSpeak, spin(on) { auto = on; }, show, setAnim, scene, camera, cam(y, p, d, h, x = 0) { yaw = y; pitch = p; dist = d; tgtY = h; tgtX = x; } };     // (ladenie a snímky zo skriptu)
+const q = new URLSearchParams(location.search).get('who');
+if (q) show(q).then(() => setAnim(new URLSearchParams(location.search).get('anim') || 'idle'));
+</script>
+</body></html>

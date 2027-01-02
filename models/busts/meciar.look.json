@@ -1,0 +1,51 @@
+{
+ "tweak": {
+  "emit": 0.95,
+  "lit": 0.2,
+  "warp": {
+   "noseDown": 0.005,
+   "lipLen": 0.2331,
+   "chinLen": 0.05,
+   "chinWide": 0.0784
+  },
+  "blush": {
+   "under": 0.5
+  }
+ },
+ "trial": 32,
+ "like": 0.4622,
+ "judge": 3.61,
+ "J": 0.3539,
+ "gen": {
+  "texfx": {
+   "a": 1.4,
+   "c": 1.2,
+   "S": 24,
+   "sat": 0.8
+  },
+  "heal": {
+   "amount": 0.25,
+   "nz0": 0.3,
+   "nz1": 0.6,
+   "fine_t": 0.11,
+   "spec_t": 0.1,
+   "t": 0.06,
+   "chroma": 0.6,
+   "even": 1.0,
+   "even_s0": 45,
+   "even_pow": 2.0,
+   "temple_low": 1.0,
+   "temple_flat": 1.0,
+   "alar_fine": 0.04
+  },
+  "look": {
+   "emit": 0.95,
+   "lit": 0.2,
+   "warp.noseDown": 0.005,
+   "warp.lipLen": 0.2331,
+   "warp.chinLen": 0.05,
+   "warp.chinWide": 0.0784,
+   "blush.under": 0.5
+  }
+ }
+}

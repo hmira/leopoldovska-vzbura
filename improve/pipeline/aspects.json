@@ -1,0 +1,12 @@
+{
+  "about": "Aspekty pipeline. auto = skóre vie spočítať hra sama zo scény (census); review = hodnotí slučka pohľadom na snímku. target = kedy je aspekt hotový.",
+  "target": 8,
+  "stages": ["zachytené", "ohodnotené", "úloha", "opravené", "overené"],
+  "aspects": {
+    "textures": { "name": "Textúry", "auto": true, "hint": "rozlíšenie, hustota texelov, chýbajúce mapy, opakovanie" },
+    "lod": { "name": "Level of detail", "auto": true, "hint": "trojuholníky podľa vzdialenosti, hranatosť zblízka, draw cally" },
+    "realism": { "name": "Realizmus", "auto": false, "hint": "materiály, svetlo, špina, mierka, dobová vernosť" },
+    "posture": { "name": "Postoj postáv", "auto": false, "hint": "póza, kolená, chodidlá na zemi, ruky na zbrani" },
+    "other": { "name": "Iné", "auto": false, "hint": "čokoľvek, čo hráč poznačil" }
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "about": "Navrhovaná storyline kampane Leopoldovská vzbura. Kapitoly idú chronologicky od januára do 28. marca 1990 a končia epilógom. status: hotové = hrateľné v hre, rozpracované = existuje, ale nesedí so storyline, návrh = zatiaľ iba na papieri. canon = id faktov z canon.json, backlog = id úloh z backlog.json.",
+  "title": "Dvanásť hodín do Pohybu",
+  "logline": "Marec 1990. Štyri mesiace po revolúcii sa v leopoldovskom Hrade zabarikáduje vyše dvesto väzňov, ktorých obišla Havlova amnestia. Hráč je radový príslušník útvaru rýchleho nasadenia, ktorý vidí, ako sa z rokovaní stáva zásah – a na konci ho hra nesúdi podľa počtu zásahov, ale podľa toho, koľko ľudí na oboch stranách odíde živých.",
+  "hero": {
+    "name": "rtm. Pavol Kňazovič",
+    "role": "príslušník ÚRN, 27 rokov, z Hlohovca – väznicu pozná z detstva iba ako hradby za Váhom",
+    "arc": "Na začiatku verí, že stačí poslúchať rozkazy. Cez rokovania, bránu a strechu zistí, že rozkaz „Pohyb“ je len začiatok a o výsledku rozhoduje to, čo urobí on sám."
+  },
+  "partner": {
+    "name": "nstrm. Imrich „Imro“ Bajza",
+    "role": "skúsený psovod, ktorý slúžil vo väznici ešte za starého režimu; vie, kde vedú kanály a kotolňa"
+  },
+  "inmate": {
+    "name": "Rudolf „Rudo“ Hanzel",
+    "role": "väzeň odsúdený podľa § 41, amnestia sa ho netýka. Nie je vodca, len jeden z mnohých – hráč ho stretáva v každej kapitole a jeho osud záleží od hráčových rozhodnutí."
+  },
+  "rules": [
+    "Mená skutočných ľudí (Mečiar, Sacher, Sámel, Polgári) iba v televízii, rozhlase, megafóne a epilógu – nikdy ako ovládateľná alebo strieľateľná postava.",
+    "Repliky skutočných ľudí sú parafráza toho, čo uvádzajú zdroje, nie vymyslené citáty; v titulkoch označené ako „podľa dobových správ“.",
+    "Každá kapitola má cieľ deeskalácie (zadržať, zachrániť, upokojiť), nie počet zásahov (b10).",
+    "Sporné body (dátum začiatku, trvanie zásahu, príčina smrti väzňa) hra vyberie jednu verziu a v epilógu to prizná."
+  ],
+  "acts": [
+    {
+      "id": "a0",
+      "name": "Prológ",
+      "when": "27. 3. 1990, večer",
+      "summary": "Televízne noviny. Minister vnútra hovorí o ultimáte – zajtra sa rozhodne.",
+      "levels": [
+        {
+          "id": "prolog",
+          "n": 0,
+          "title": "Televízne noviny",
+          "sub": "Mečiar na obrazovke",
+          "status": "hotové",
+          "where": "Kasárne ÚRN v Bratislave, spoločenská miestnosť, čiernobiely televízor Tesla",
+          "when": "27. 3. 1990, 19:30",
+          "goal": "Úvodná scéna (2–3 min.), čiastočne hrateľná: hráč sa voľne pohybuje po miestnosti, počúva správy a rozhovory kolegov, nakoniec si vyzdvihne výstroj.",
+          "scene": [
+            "Tma. Znelka večerných správ, šum televízora. Kamera ide z detailu obrazovky do miestnosti: dym z cigariet, desať mužov v teplákoch, na stole kocky cukru a fľaša kofoly.",
+            "MODERÁTOR (v TV): Už takmer mesiac pokračuje vzbura vo väznici v Leopoldove. Väzni, na ktorých sa nevzťahuje januárová amnestia, sa zabarikádovali v budove zvanej Hrad.",
+            "Archívny záber v TV: transparent na streche „AMNESTIU VŠETKÝM, ALEBO NIKOMU“, dym nad hradbami.",
+            "Na obrazovke tlačová konferencia, za stolom slovenský minister vnútra Vladimír Mečiar. Hráč ho vidí iba na obrazovke, zrnitý obraz, mikrofóny s logami ČST a STV.",
+            "MEČIAR (v TV, parafráza podľa dobových správ): Rokovali sme dlho a s dobrou vôľou. Štát nemôže ustúpiť vydieraniu. Termín, ktorý sme stanovili, platí – ak sa situácia do 28. marca nevyrieši, poriadok sa obnoví.",
+            "KOLEGA ŠTEFKO (k televízoru): Tak to je jasné. Zajtra ideme my.",
+            "BAJZA (od okna, potichu): Ja tam slúžil. Hrad má steny meter hrubé. Kto tam vlezie prvý, ten vylezie posledný.",
+            "Hráč ovláda Kňazoviča: môže pristúpiť k TV (dlhší záznam s federálnym ministrom Sacherom), k mape väznice na nástenke (prvý pohľad na bránu VIII a Hrad) alebo k Bajzovi (rozhovor o kanáloch – predznamená kapitolu Kanál K-7).",
+            "Do miestnosti vojde veliteľ čaty: „Páni, zajtra ráno o piatej nástup. Výstroj: obušok, štít, plynová maska. Zbrane zostávajú v sklade.“",
+            "Stlmený zvuk TV pokračuje počasím. Strih na čierne: DVANÁSŤ HODÍN DO POHYBU."
+          ],
+          "play": [
+            "Voľný pohyb po miestnosti v prvej osobe, televízor s celým vysielaním (znelka, moderátor, archívny záber, tlačovka, počasie).",
+            "Nepovinné interakcie [E]: mapa väznice na nástenke, rozhovor s Bajzom (kanál K-7), rozhovor so Štefkom.",
+            "Po správach príde veliteľ s rozkazmi; hráč si vyzdvihne výstroj pri skrinke → záverečná karta a pokračovanie na Príjazd."
+          ],
+          "canon": [
+            "f02",
+            "f04",
+            "f07",
+            "f10"
+          ],
+          "backlog": [
+            "b02",
+            "b13",
+            "b03"
+          ],
+          "tech": "level-prolog.html + src/prolog.js: vlastná miestnosť na renderi hry (core.js), kolegovia sú modely policajtov posadené cez kosti. Minister je na obrazovke iba ako generická silueta s titulkom, nie podobizeň.",
+          "url": "level-prolog.html"
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "name": "I. Príprava",
+      "when": "28. 3. 1990, ráno",
+      "summary": "Príjazd cez Hlohovskú bránu, nácvik na dvore a prieskum pod múrom.",
+      "levels": [
+        {
+          "id": "film",
+          "n": "F",
+          "title": "Čo sme im sľúbili",
+          "sub": "Film: Mečiar a Langoš",
+          "status": "hotové",
+          "where": "Kancelária krízového štábu v leopoldovskej väznici",
+          "when": "28. 3. 1990, 6:30",
+          "goal": "Filmová scéna bez hráča (80 s): Mečiar chce silu, Langoš dodržať slovo. Zazvoní telefón, strih.",
+          "scene": [
+            "MEČIAR: Tak čo navrhuješ? Budeme sa s nimi srať donekonečna?",
+            "LANGOŠ: Navrhujem, aby sme dodržali, čo sme im sľúbili.",
+            "MEČIAR: Sú to väzni, Langoš. Nie parlamentní poslanci. Nemôžu si diktovať—",
+            "LANGOŠ: A štát nemôže zas takto klamať!",
+            "MEČIAR: Ak stratíme kontrolu nad väznicou, stratíme autoritu všade.",
+            "LANGOŠ: A keď tam pošleme ozbrojencov, čo zostane z tej demokracie, o ktorej celý čas hovoríme?",
+            "MEČIAR: Takže ich máme nechať, nech si robia, čo chcú?",
+            "LANGOŠ: Rokujme. Ešte stále môžme zabrániť tomu, aby sa tam začali sekať.",
+            "MEČIAR: Ty stále veríš, že niečo vyriešia rokovania. S hentakými trkvasmi. Drbe ti?",
+            "LANGOŠ: A ty stále by si len chcel vidieť silu.",
+            "MEČIAR: Ty chceš, aby štát vyzeral demokraticky. Treba, aby aj fungoval.",
+            "LANGOŠ: Demokracia, ktorá funguje len vtedy, keď všetci čušia, pre mňa nie je demokracia.",
+            "MEČIAR: To je tvoj problém.",
+            "LANGOŠ: Pán minister. Fakt ma počúvaj.",
+            "MEČIAR: Áno?",
+            "MEČIAR: Rozumiem.",
+            "MEČIAR: Dajte mi vedieť, keď sa niečo zmení."
+          ],
+          "play": [
+            "Kapitola kampane medzi Prológom a Príjazdom, beží naživo v engine hry (nie video), počíta sa do postupu.",
+            "Prehrá sa ako film (2,39 : 1). Medzerník pauza, šípky ±5 s, T titulky, F celá obrazovka."
+          ],
+          "canon": [],
+          "backlog": [],
+          "tech": "level-film.html + src/film.js (engine), src/film_script.js (časy, hra, zábery), src/film_room.js, src/film_post.js, src/actor.js (telá). Hlasy a pery: tools/film (script.json → voice.py → lips.py), export do mp4: tools/film/shoot.mjs. Dialóg je vymyslený, hlasy syntetické."
+        },
+        {
+          "id": "arrival",
+          "n": 1,
+          "title": "Príjazd",
+          "sub": "Hlohovská brána",
+          "status": "hotové",
+          "url": "./?level=prijazd",
+          "where": "Cesta od Hlohovca, hrádza cez suchú priekopu, tunel Hlohovskej brány, cesta vnútri pevnosti",
+          "when": "28. 3. 1990, 6:40",
+          "goal": "40 sekúnd na mieste spolujazdca v dodávke VB: hráč sa rozhliada z kabíny, dodávka prejde cez hradnú bránu a zastaví pri čakajúcej čate. Potom vystúpi a hlási sa u veliteľa.",
+          "scene": [
+            "VELÍN (rádio): Sokol, tu Velín. Kde ste? Ostatné posádky už stoja.",
+            "HUDEC (vodič): Velín, Sokol. Sme pred Hlohovskou bránou, o dve minúty sme na mieste.",
+            "Stráž pri bráne máva, dodávka spomalí a prejde tunelom brány z rokov 1665–1669.",
+            "HUDEC: Tak a sme v tom. Bez flinty, s obuškom. Ako na futbal. BAJZA: Na futbale ti nikto nepríde s nabrúsenou lyžicou.",
+            "Za bránou čaká päť kolegov a veliteľ čaty; druhá dodávka už stojí pri ceste.",
+            "VELITEĽ: Termín vypršal, ale hore ešte rokujú. Rozkaz na zásah zatiaľ nemáme. Dovtedy dvor bloku C."
+          ],
+          "play": [
+            "Jazda po koľajniciach 20 s, pohľad z prvej osoby, myšou rozhliadanie po kabíne (vodič, zrkadlá, palubná doska).",
+            "[E] alebo po 4 s automaticky: vystúpenie, prechod do pohľadu cez rameno.",
+            "Dôjsť k veliteľovi → rozkazy → koniec kapitoly."
+          ],
+          "canon": [
+            "f13",
+            "f21"
+          ],
+          "backlog": [
+            "b16"
+          ],
+          "tech": "src/level_arrival.js v hlavnej hre (skutočná pevnosť z Blendera), procedurálna dodávka VB. main.js: level.cine preberá kameru a vypína ovládanie hráča."
+        },
+        {
+          "id": "yard",
+          "n": 2,
+          "title": "Dvor",
+          "sub": "Výcvik",
+          "status": "hotové",
+          "url": "./",
+          "where": "Vonkajší dvor väznice, mimo Hradu",
+          "when": "28. 3. 1990, 8:00",
+          "goal": "Nácvik zákrokov s partnerom; prvé stretnutie s Rudom, ktorý sa vzdá – hráč sa učí zadržať bez zranenia.",
+          "scene": [
+            "Autobusy ÚRN zastavia pred bránou Gonzaga. Za hradbami stúpa dym, z Hradu počuť skandovanie.",
+            "VELITEĽ: Kým rokujú, cvičíme. Nikto nevstúpi do objektu bez rozkazu."
+          ],
+          "play": [
+            "Existujúci výcvikový dvor.",
+            "Navrhnutá zmena: namiesto bedne zadržanie väzňa, ktorý vyšiel s rukami hore (b04, b10)."
+          ],
+          "canon": [
+            "f13",
+            "f14"
+          ],
+          "backlog": [
+            "b04",
+            "b10",
+            "b16"
+          ]
+        },
+        {
+          "id": "canal",
+          "n": 3,
+          "title": "Kanál K-7",
+          "sub": "Pod múrom",
+          "status": "hotové",
+          "url": "level-underground.html",
+          "where": "Odvodňovací kanál pod hradbou",
+          "when": "28. 3. 1990, 11:15",
+          "goal": "Prieskum s Bajzom: zistiť, či sa dá do Hradu dostať zospodu, a nájsť nastražené plynové fľaše.",
+          "scene": [
+            "SOKOL-1 (Pali): Poklop dole. Svetlo mám, prístroj mám. Aj tú flintu, čo nám vraj nedajú.",
+            "SOKOL-2 (Imro Bajza) ho vedie vysielačkou, kanál pozná ešte zo služby na Hrade.",
+            "Väzni spustia cez vpusty hadice s acetylénom. VELÍN: Okamžite prístroj! A nestrieľajte, stačí jedna iskra!",
+            "V plazivke pod zrúteným stropom: Hrnček, sviečka… Toto nekopali včera. Kopali to mesiace."
+          ],
+          "play": [
+            "Existujúci level (plazenie, tma, kanál).",
+            "Hlasy a zvuky z ElevenLabs: dych cez prístroj, voda, rebrík, kukla, mreže, strop."
+          ],
+          "canon": [
+            "f06",
+            "f11",
+            "f21"
+          ],
+          "backlog": [
+            "b06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "name": "II. Rokovania",
+      "when": "28. 3. 1990, poludnie – 17:00",
+      "summary": "Hodiny čakania pred bránou VIII. Hráč počúva megafón a rozhoduje sa, komu veriť.",
+      "levels": [
+        {
+          "id": "megafon",
+          "n": "–",
+          "title": "Megafón",
+          "sub": "Rokovania",
+          "status": "návrh",
+          "where": "Priestor pred bránou VIII, kordón policajtov a vojakov, vrtuľník nad hlavou",
+          "when": "28. 3. 1990, 12:00–17:00",
+          "goal": "Hrateľné čakanie: udržať kordón, zabrániť provokácii z vlastných radov, vyzbierať informácie o rukojemníkoch od väzňov pri okne.",
+          "scene": [
+            "Z Hradu: „Buď pôjdeme na amnestiu všetci, alebo nikto!“ Transparenty na streche.",
+            "MEGAFÓN (vyjednávač, vymyslená postava): Žiadame vás, aby ste prepustili ľudí, ktorí s vami nechcú byť.",
+            "Z rádia v aute veliteľa idú správy o rokovaniach ministrov Sachera a Mečiara, termín vyprší.",
+            "RUDO (z okna): Nás sa amnestia netýka. Čo stratíme?",
+            "Okolo 17:00 v rádiu jediné slovo: „Pohyb.“"
+          ],
+          "play": [
+            "Kordón: držať väzňov aj vlastných ľudí v pokoji (meter napätia).",
+            "Rozhovory pri okne: Rudo prezradí, kde sú rukojemníci – ak ho hráč neponíži.",
+            "Rozhodnutia ovplyvnia, koľko rukojemníkov je v kapitole Strecha už vopred v bezpečí."
+          ],
+          "canon": [
+            "f07",
+            "f08",
+            "f09",
+            "f10",
+            "f12"
+          ],
+          "backlog": [
+            "b13",
+            "b08",
+            "b11",
+            "b07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "name": "III. Pohyb",
+      "when": "28. 3. 1990, 17:00–20:00",
+      "summary": "Prelomenie brány, postup cez dym, kotolňa, horiaca strecha, chodby Hradu a posledná budova.",
+      "levels": [
+        {
+          "id": "gate",
+          "n": 4,
+          "title": "Brána VIII",
+          "sub": "Barikáda",
+          "status": "rozpracované",
+          "url": "./?level=brana",
+          "where": "Brána VIII a nádvorie pred Hradom",
+          "when": "28. 3. 1990, 17:00",
+          "goal": "Po vytrhnutí vrát preraziť barikádu, uhasiť plynové fľaše, zadržať väzňov bez zbytočnej sily.",
+          "scene": [
+            "Hasičské auto vytrhne zvarené vráta oceľovým lanom. Prach, vodné delo, psy. Väzni s bodcami a Molotovovými koktailmi."
+          ],
+          "play": [
+            "Existujúci level Brána; doplniť vytrhnutie vrát lanom na začiatku a súmrak (b07)."
+          ],
+          "canon": [
+            "f11",
+            "f12",
+            "f13",
+            "f14"
+          ],
+          "backlog": [
+            "b06",
+            "b09",
+            "b12"
+          ]
+        },
+        {
+          "id": "boiler",
+          "n": 5,
+          "title": "Kotolňa",
+          "sub": "Zásah",
+          "status": "hotové",
+          "url": "./?level=kotolna",
+          "where": "Kotolňa a dielne pri Hrade",
+          "when": "28. 3. 1990, 17:30",
+          "goal": "Vyčistiť dielne, kde si väzni vyrábali zbrane, a otvoriť cestu na schodisko Hradu.",
+          "play": [
+            "Existujúci level Kotolňa."
+          ],
+          "canon": [
+            "f06",
+            "f14"
+          ],
+          "backlog": [
+            "b09"
+          ]
+        },
+        {
+          "id": "roof",
+          "n": 6,
+          "title": "Strecha Hradu",
+          "sub": "Rukojemníci",
+          "status": "hotové",
+          "where": "Horiaca strecha Hradu (ubikácie III. a IV. oddielu)",
+          "when": "28. 3. 1990, 18:00",
+          "goal": "Strelec ÚRN na streche susednej budovy s puškou s optikou a gumenými projektilmi kryje strechu Hradu, kým priletí vrtuľník s výsadkármi: zastaviť hádzanie ohňa na krídlo, nedovoliť zapáliť dvoch rukojemníkov, nestrieľať do muža na rímse (Rudo).",
+          "scene": [
+            "Šikmá strecha v plameňoch, dym, svetlomet vrtuľníka.",
+            "RUDO: Choď preč, lebo skočím!",
+            "Ak hráč v Megafóne Rudovi veril, Rudo zíde. Ak nie, padá – odkaz na jediného mŕtveho väzňa (f16)."
+          ],
+          "play": [
+            "Časový limit horenia strechy.",
+            "Záchrana rukojemníkov ako hlavný cieľ (b05).",
+            "Rozhovor namiesto zákroku pri Rudovi."
+          ],
+          "canon": [
+            "f15",
+            "f16",
+            "f22"
+          ],
+          "backlog": [
+            "b05",
+            "b06"
+          ],
+          "url": "level-strecha.html",
+          "tech": "level-strecha.html + src/strecha.js (+ src/strecha_people.js): vlastná stránka na renderi hry. Assety models/strecha/*.glb vyrobil ChatGPT Astra 6.3 (gpt-6.3-astra cez Codex CLI, Blender skripty), väzni sú modely davu (models/crowd)."
+        },
+        {
+          "id": "chodby",
+          "n": 7,
+          "title": "Zabarikádovaní",
+          "sub": "Chodby Hradu",
+          "status": "hotové",
+          "where": "Chodby a cely Hradu (ubikácie III. a IV. oddielu)",
+          "when": "28. 3. 1990, 18:30",
+          "goal": "Zásahová jednotka prechádza chodbami Hradu, kde sa posledná skupina zabarikádovala posteľami a skrinkami. Zásahové výbušky, štít a obušok, žiadne ostré strelivo. Posledné dvere sa otvoriť nedajú, jednotka ich vyláme aj so zárubňou zo steny až na tehly.",
+          "scene": [
+            "Barikáda z postelí a matracov, väzni za ňou hádžu, čo majú po ruke.",
+            "Výbuška na konci chodby C: rozžeravený obdĺžnik svetla, siluety, letiace dosky.",
+            "SOKOL-2: Tak ich vylomíme aj so zárubňou. Čakany sem! Sekať okolo, až na tehlu."
+          ],
+          "play": [
+            "Výbušky ponad barikádu alebo obchvat cez dieru medzi celami.",
+            "Vysekanie muriva okolo zárubne a vypáčenie dverí v rytme čaty.",
+            "Kto sa vzdá, toho spútať: môže sa trhnúť, po putách ho treba prehľadať od ramien po topánky; nezúčastneného z umyvárne poslať von.",
+            "Vyvádzanie po jednom z miestnosti, ktorá sa plní dymom: držať ho pod pazuchou (trhá sa, dáva hlavičky, sadá si), na rohu ho odovzdať kolegovi, vrátiť sa a pomôcť tomu, čo ostal s ostatnými sám.",
+            "Ulička policajtov: väzni bežia von s rukami na hlave, občas niektorý niečo skúsi."
+          ],
+          "canon": [
+            "f04",
+            "f08",
+            "f12",
+            "f14"
+          ],
+          "backlog": [],
+          "url": "level-chodby.html",
+          "tech": "level-chodby.html + src/chodby*.js: vlastná stránka na renderi hry. Budova, múr z jednotlivých tehál a textúry vznikajú v kóde, väzni sú modely davu (models/crowd)."
+        },
+        {
+          "id": "vpad",
+          "n": 8,
+          "title": "Vpád do budovy",
+          "sub": "Štyri poschodia",
+          "status": "hotové",
+          "where": "Štvorpodlažná ubytovacia budova II. oddelenia pri dvore",
+          "when": "28. 3. 1990, 19:00",
+          "goal": "SOKOL-1 so SOKOL-2 a SOKOL-3 prejde budovu poschodie po poschodí: vylomí zatarasený vchod a dvere, rozoberie barikády, počká, kým hasiči uhasia požiar na prvom poschodí, a zadrží väzňov bez krviprelievania.",
+          "scene": [
+            "Väzni utekajú chodbou a po schodoch hore, za sebou nechávajú barikády z nábytku.",
+            "Oheň cez celú chodbu. Hasičské auto zastaví pod oknami a prúdom vody ho uhasí.",
+            "Spoločenská miestnosť s ping-pongovým stolom, skriňami a stoličkami podľa dobového záberu."
+          ],
+          "play": [
+            "Kopanie do dverí a barikád (X), privolanie hasičov (E), slzný plyn (T), varovná paľba.",
+            "Dve schodiská, zavalené striedavo: každé poschodie treba prejsť celé.",
+            "20 väzňov, cieľom je zadržať, nie zraniť; záchytný bod na každom poschodí."
+          ],
+          "canon": [
+            "f12",
+            "f14",
+            "f22"
+          ],
+          "backlog": [],
+          "url": "./?level=vpad",
+          "tech": "src/level_vpad.js + src/vpad_*.js (stavba, svetlo, oheň, hasiči) + src/nav3.js (chôdza na viacerých poschodiach). Budova vzniká v kóde, nábytok a hasičské auto z Blenderu (blender/vpad_props.py, blender/vehicles_firetruck.py), svetlo interiéru je predpočítané (tools/vpad_light.py), väzni sú modely davu (models/crowd)."
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "name": "IV. Ráno potom",
+      "when": "28. 3. 1990, noc – apríl 1990",
+      "summary": "Zadržaní, spočítané škody a tá istá obrazovka ako na začiatku.",
+      "levels": [
+        {
+          "id": "transport",
+          "n": 9,
+          "title": "Transport",
+          "sub": "Zadržaní",
+          "status": "návrh",
+          "where": "Dvor pred Hradom, autobusy na prevoz",
+          "when": "28. 3. 1990, 22:00",
+          "goal": "Krátka, tichá kapitola: odprevadiť spútaných väzňov k autobusom. Hráč vidí výsledok svojich rozhodnutí – kto je zranený, kto nie. Žiadny boj.",
+          "scene": [
+            "Popol padá ako sneh. BAJZA: Tak. Zajtra o tom budú písať noviny. O nás nie."
+          ],
+          "play": [
+            "Prechádzka, rozhovory, súhrnné skóre deeskalácie (b10)."
+          ],
+          "canon": [
+            "f15",
+            "f16"
+          ],
+          "backlog": [
+            "b10"
+          ]
+        },
+        {
+          "id": "epilog",
+          "n": 10,
+          "title": "Epilóg",
+          "sub": "Televízne noviny II",
+          "status": "rozpracované",
+          "where": "Tá istá spoločenská miestnosť ako v prológu",
+          "when": "apríl 1990 → 1993",
+          "goal": "Uzavrieť rámec: tá istá TV, správy o škodách a odvolaní Sámela ministrom Mečiarom, potom existujúci historický epilóg (útek 1991, súd 1993, zdroje).",
+          "scene": [
+            "Rovnaký záber ako v prológu, ale miestnosť je prázdna. V TV: Hrad vyhorel, päť z jedenástich budov zničených.",
+            "MODERÁTOR: Minister vnútra Vladimír Mečiar dnes odvolal veliteľa zásahu plukovníka Sámela.",
+            "Kňazovič vypne televízor. Čierna. Nasleduje existujúci historický epilóg."
+          ],
+          "play": [
+            "Existujúci epilóg (src/epilogue.js) + nový televízny rámec."
+          ],
+          "canon": [
+            "f17",
+            "f18",
+            "f19",
+            "f20"
+          ],
+          "backlog": [
+            "b14"
+          ]
+        }
+      ]
+    }
+  ]
+}

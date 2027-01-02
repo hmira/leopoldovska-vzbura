@@ -1,0 +1,338 @@
+{
+ "about": "Historický kánon: čo sa naozaj stalo v Leopoldove v roku 1990. Hra sa k nemu približuje cyklus po cykle. 'game' hovorí, ako dobre to hra dnes ukazuje: missing | partial | done. 'disputed' = zdroje sa nezhodujú, hra si vyberie jednu verziu a v epilógu to priznáva.",
+ "sources": {
+  "V": {
+   "title": "Rok 1990: Vrcholí vzbura väzňov v Leopoldove (vtedy.sk, archív TASR)",
+   "url": "https://www.vtedy.sk/vzbura-vazni-leopoldov-znb-nvu"
+  },
+  "Z": {
+   "title": "Zo spomienok pamätníkov: Vzbura v Leopoldove pred 35 rokmi (ZVJS)",
+   "url": "https://www.zvjs.sk/sk/aktuality/zo-spomienok-pamatnikov-vzbura-v-leopoldove-pred-35-rokmi"
+  },
+  "T": {
+   "title": "Pred 25 rokmi väzni v Leopoldove zapálili strechu (TASR)",
+   "url": "https://www.teraz.sk/slovensko/vzbura-leopoldov-vaznica-vyrocie-25/127085-clanok.html"
+  },
+  "E": {
+   "title": "Leopoldov prison uprising (Wikipedia EN)",
+   "url": "https://en.wikipedia.org/wiki/Leopoldov_prison_uprising"
+  },
+  "C": {
+   "title": "Vzpoura vězňů v Leopoldově (Wikipedie CS)",
+   "url": "https://cs.wikipedia.org/wiki/Vzpoura_v%C4%9Bz%C5%88%C5%AF_v_Leopoldov%C4%9B"
+  },
+  "N": {
+   "title": "30 rokov od najkrvavejšieho úteku z väznice (noviny.sk)",
+   "url": "https://www.noviny.sk/krimi/645116-30-rokov-od-najkrvavejsieho-uteku-z-vaznice-sedem-vaznov-pripravilo-o-zivot-piatich-dozorcov"
+  },
+  "H": {
+   "title": "Building of fortress of Leopoldov (Vojenský historický ústav)",
+   "url": "https://www.vhu.sk/8699-sk/building-of-fortress-of-leopoldov-historia-budovania-pevnosti-leopoldova/"
+  },
+  "S": {
+   "title": "Brány a bastióny väznice v Leopoldove dostali mená (SITA)",
+   "url": "https://sita.sk/slovensko/clanok/1106226-brany-a-bastiony-vaznice-v-leopoldove-dostali-mena/"
+  },
+  "K": {
+   "title": "Leopoldov Prison, Slovakia (kriminalistika.eu)",
+   "url": "https://www.kriminalistika.eu/muzeumzla/leopoldov/leopoldov_a.html"
+  },
+  "P": {
+   "title": "S. Polnar: Leopoldov 1990 (Vojenská história 4/2024, Vojenský historický ústav)",
+   "url": "https://www.vhu.sk/data/att/f1c/21334.e4955a.pdf"
+  }
+ },
+ "facts": [
+  {
+   "id": "f01",
+   "when": "23. 12. 1989",
+   "act": "Predohra",
+   "text": "Hladovky po Nežnej revolúcii. Väzni si vynútia stretnutie so štátnymi predstaviteľmi a predložia 19 požiadaviek, hlavne všeobecnú amnestiu.",
+   "src": [
+    "Z"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f02",
+   "when": "1. 1. 1990",
+   "act": "Predohra",
+   "text": "Amnestia prezidenta Václava Havla. Nevzťahuje sa na najťažšie prípady, ani na odsúdených podľa § 41 (obzvlášť nebezpečná recidíva).",
+   "src": [
+    "V",
+    "T",
+    "E",
+    "C"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f03",
+   "when": "4.–6. 1. 1990",
+   "act": "Predohra",
+   "text": "Prvé nepokoje. Asi 700 príslušníkov zboru s podporou ZNB znovu vstúpi do objektov bez použitia sily.",
+   "src": [
+    "Z"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f04",
+   "when": "1. 3. alebo 15. 3. 1990",
+   "act": "Vzbura",
+   "text": "217 väzňov sa zabarikáduje v budove zvanej Hrad, vyhlási hladovku a vytlačí dozorcov z ubytovacej časti.",
+   "src": [
+    "V",
+    "T",
+    "E",
+    "C"
+   ],
+   "disputed": "Začiatok: 1. marca (V, T) vs. 15. marca (E, C).",
+   "game": "missing"
+  },
+  {
+   "id": "f05",
+   "when": "marec 1990",
+   "act": "Vzbura",
+   "text": "Vo väznici je asi 2 500 (pred amnestiou) / 1 500 (po nej) väzňov; vzbúrencov pribúda až na ~1 000.",
+   "src": [
+    "V",
+    "T",
+    "Z",
+    "E",
+    "C"
+   ],
+   "disputed": "1 000 (C) vs. 1 006 (E).",
+   "game": "partial",
+   "note": "V hre je dav 21 väzňov."
+  },
+  {
+   "id": "f06",
+   "when": "marec 1990",
+   "act": "Vzbura",
+   "text": "Zvárači zvaria vstupné brány zvnútra; v dielňach si väzni vyrobia nože a bodce z tyčí.",
+   "src": [
+    "C"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f07",
+   "when": "marec 1990",
+   "act": "Vzbura",
+   "text": "Heslo vzbúrencov: „Buď pôjdeme na amnestiu všetci, alebo nikto!“ Transparenty a nápisy na strechách.",
+   "src": [
+    "C"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f08",
+   "when": "marec 1990",
+   "act": "Vzbura",
+   "text": "Vodca Tibor Polgári sa vyhlási za riaditeľa väznice; asi 150 nezúčastnených väzňov drží ako rukojemníkov.",
+   "src": [
+    "E",
+    "C"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f09",
+   "when": "marec 1990",
+   "act": "Vzbura",
+   "text": "Požiadavky: amnestia pre všetkých (neskôr odpustenie 2/3 trestu), zrušenie § 41, koniec prísnej izolácie, dozorcov nahradiť vojakmi základnej služby.",
+   "src": [
+    "V",
+    "Z",
+    "C"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f10",
+   "when": "marec 1990",
+   "act": "Rokovania",
+   "text": "Rokujú federálny minister vnútra Sacher, slovenský minister vnútra Mečiar a poslanec Langoš. Štát dá termín 28. marca na novelu trestného zákona.",
+   "src": [
+    "Z",
+    "C"
+   ],
+   "game": "missing"
+  },
+  {
+   "id": "f11",
+   "when": "28. 3. 1990 ráno",
+   "act": "28. marec",
+   "text": "Väzni zapália strechu Hradu a pri bráne VIII nastražia a zapália plynové fľaše.",
+   "src": [
+    "V",
+    "T"
+   ],
+   "game": "partial",
+   "note": "Mapa má požiare, ale nie horiacu strechu Hradu ani bránu VIII."
+  },
+  {
+   "id": "f12",
+   "when": "28. 3. 1990",
+   "act": "28. marec",
+   "text": "Zásah riadi námestník ministra vnútra plk. Andrej Sámel. Po hodinách rokovaní príde rozkaz „Pohyb“ (~17:00). Zvarené vráta pred objektom 19 vytrhne hasičské auto oceľovým lanom, na iné dvere sa použije trhavina.",
+   "src": [
+    "P",
+    "Z",
+    "E",
+    "C"
+   ],
+   "disputed": "Bránu podľa E a C otvorila plastická trhavina, podľa štúdie P ju pri vrátach zavrhli. Trvanie: do 19:30 (P) / 2,5 h (E) / 3 h po 6 h rokovaní (V, T) / 17:00–20:00 (Z).",
+   "game": "missing"
+  },
+  {
+   "id": "f13",
+   "when": "28. 3. 1990",
+   "act": "28. marec",
+   "text": "Zasahujú: 512 policajtov so 80 psami, 62 príslušníkov útvaru rýchleho nasadenia, 350 príslušníkov väzenskej stráže, 350 vojakov vnútra, 150 výsadkárov, pohraničníci; obrnené transportéry, vodné delá, vrtuľníky.",
+   "src": [
+    "E",
+    "C",
+    "Z"
+   ],
+   "disputed": "6 OT (E) vs. 12 OT (C).",
+   "game": "partial",
+   "note": "Hráč je dvojčlenný tím; chýbajú psy, OT, vodné delá, vrtuľník."
+  },
+  {
+   "id": "f14",
+   "when": "28. 3. 1990",
+   "act": "28. marec",
+   "text": "Väzni bojujú Molotovovými koktailmi, bodcami, nožmi, mačetami, sekerami, žiletkami. Dozorcovia podľa nových pravidiel nemajú strelné zbrane: obušky, putá, slzný plyn. Útvar rýchleho nasadenia má brokovnice aj ostré náboje a niekoľkých väzňov zasiahne do nôh.",
+   "src": [
+    "P",
+    "E",
+    "C"
+   ],
+   "game": "partial",
+   "note": "Hráč má vz. 58; zbrane mal len útvar rýchleho nasadenia. Väzni hádžu kamene, boj zblízka je len v Zabarikádovaných."
+  },
+  {
+   "id": "f15",
+   "when": "28. 3. 1990",
+   "act": "28. marec",
+   "text": "Boj muža proti mužovi. Výsadkári zabránia väzňom upáliť dvoch rukojemníkov na streche. Porazení väzni sú vyzlečení, spútaní a prevezení do iných väzníc.",
+   "src": [
+    "E",
+    "C",
+    "Z"
+   ],
+   "game": "partial",
+   "note": "Strecha Hradu: rukojemníci na streche, vrtuľník s výsadkármi; boj muža proti mužovi sa nehrá."
+  },
+  {
+   "id": "f16",
+   "when": "28. 3. 1990 večer",
+   "act": "Následky",
+   "text": "Jeden mŕtvy väzeň: našli ho v podkroví objektu 19, vykrvácal z hlbokej rany na stehne. Zasiahli ho aj broky, ale tie ho nezabili. Zranených je 29 väzňov a 11 policajtov a vojakov.",
+   "disputed": "Príčina smrti podľa jedného zdroja vlastná trhavina, podľa archívu TASR pád z horiacej strechy, podľa štúdie P hlboká rana, ktorá preťala stehennú tepnu. Líšia sa aj počty zranených zasahujúcich.",
+   "src": [
+    "P",
+    "V",
+    "T",
+    "Z",
+    "E",
+    "C"
+   ],
+   "game": "done",
+   "note": "V epilógu (src/epilogue.js)."
+  },
+  {
+   "id": "f17",
+   "when": "po 28. 3. 1990",
+   "act": "Následky",
+   "text": "Hrad vyhorel, zničených 5 z 11 budov, škoda 27–30 mil. Kčs. Mečiar po kritike médií odvolá Sámela.",
+   "src": [
+    "V",
+    "T",
+    "E",
+    "C"
+   ],
+   "game": "done",
+   "note": "V epilógu (src/epilogue.js)."
+  },
+  {
+   "id": "f18",
+   "when": "23. 11. 1991",
+   "act": "Epilóg",
+   "text": "Polgári a šiesti ďalší väzni pri úteku zabijú piatich dozorcov a dvoch ťažko zrania; o 1–2 dni ich chytia pri Piešťanoch.",
+   "src": [
+    "C",
+    "T",
+    "N",
+    "E"
+   ],
+   "disputed": "Slovenské zdroje (C, T, N) uvádzajú 5 zabitých dozorcov, iba EN Wikipédia 4. Hra preberá 5.",
+   "game": "done",
+   "note": "V epilógu (src/epilogue.js)."
+  },
+  {
+   "id": "f19",
+   "when": "1992–1993",
+   "act": "Epilóg",
+   "text": "Súd so 73 obžalovanými; 21. 4. 1993 odsúdených 61 na 18 mesiacov až 14,5 roka (spolu 345 rokov 10 mesiacov), 5 oslobodených. Polgári, Uriga a Harvan dostanú doživotie.",
+   "src": [
+    "C",
+    "E",
+    "T",
+    "Z"
+   ],
+   "game": "done",
+   "note": "V epilógu (src/epilogue.js)."
+  },
+  {
+   "id": "f20",
+   "when": "dodnes",
+   "act": "Epilóg",
+   "text": "Najväčšia väzenská vzbura v dejinách Československa. Väznica funguje ďalej. Inšpirovala film Amnestie (2019).",
+   "src": [
+    "E",
+    "C",
+    "Z"
+   ],
+   "game": "done",
+   "note": "V epilógu (src/epilogue.js)."
+  },
+  {
+   "id": "f21",
+   "when": "1665–1856",
+   "act": "Miesto",
+   "text": "Hviezdicová pevnosť z rokov 1665–1669 na pravom brehu Váhu oproti Hlohovcu, tvarom podobná Novým Zámkom, so šiestimi bastiónmi a dvoma bránami (Alessandrina, Gonzaga). Na väznicu ju prestavali v rokoch 1855–56; vo vnútri pribudla kuchyňa, práčovňa a továrenské budovy.",
+   "src": [
+    "H",
+    "S",
+    "K",
+    "E"
+   ],
+   "game": "partial",
+   "note": "Šesťbastiónová pevnosť, valy, suchá priekopa, brána s priekopou; model podľa fotiek. Druhú bránu hra nemá.",
+   "disputed": "Rok prestavby 1855 (Wikipedia, kriminalistika.eu) vs 1856 (SITA); koniec stavby 1669 vs. nikdy nedokončená (VHÚ)."
+  },
+  {
+   "id": "f22",
+   "when": "28. 3. 1990",
+   "act": "Miesto",
+   "text": "Väzni zapálili strechu „Hradu“ (ubikácie III. a IV. oddielu). Z jedenástich budov päť vyhorelo, výrobné haly boli zničené; škody vyše 27 mil. Kčs.",
+   "src": [
+    "E",
+    "K",
+    "T"
+   ],
+   "game": "partial",
+   "note": "Vyhorená hala s prepadnutou strechou z vlnitých plechov.",
+   "disputed": "Škody 27 mil. (Wikipedia, TASR) vs. 30 mil. Kčs (kriminalistika.eu)."
+  }
+ ],
+ "tone": [
+  "Žiadne hrdinstvo ani démonizácia: na oboch stranách sú ľudia v chaose prvých mesiacov po revolúcii.",
+  "Násilie ukázať ako ťarchu, nie ako zábavu: hra odmeňuje upokojenie, zadržanie a záchranu rukojemníkov, nie počet zásahov.",
+  "Mená skutočných ľudí (Polgári, Sámel, Mečiar, Sacher) iba v rádiu, správach a epilógu; postavy v hre sú vymyslené. Výnimka: filmová scéna „Čo sme im sľúbili“ (level-film.html) s Mečiarom a Langošom, vždy označená ako hraná, s vymysleným dialógom a syntetickými hlasmi.",
+  "Všetok text v slovenčine, dobový jazyk ZNB a ZVJS z roku 1990."
+ ]
+}

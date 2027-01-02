@@ -1,0 +1,3900 @@
+{
+ "character": "meciar",
+ "name": "Mečiar",
+ "at": "2026-12-20T19:14:41-08:00",
+ "judge_model": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+ "likeness_model": "ArcFace (InsightFace buffalo_l)",
+ "likeness_ceiling": [
+  0.57,
+  0.86
+ ],
+ "stages": [
+  {
+   "id": "s0",
+   "title": "Tvar",
+   "what": "Astra busta (rig, mimika) natiahnutá na tvar hlavy z fotiek (FLAME + Hunyuan3D, mk.py/wrap.py). Textúra je ešte pôvodná, nie z fotiek.",
+   "glb": "flame/h4/meciar.glb",
+   "raw": false,
+   "at": "2026-12-20T19:14:41-08:00",
+   "likeness": {
+    "mean": 0.371,
+    "per_view": {
+     "0": 0.422,
+     "30": null,
+     "-30": null,
+     "55": null,
+     "-55": 0.321
+    }
+   },
+   "broken": {
+    "judge": 4.1,
+    "judge_views": 3.1,
+    "judge_close": 4.8,
+    "calc": {
+     "overall": {
+      "blotch": 5.3,
+      "streak": 6.44,
+      "seam": 5.82,
+      "total": 5.85
+     },
+     "close": {
+      "blotch": 2.02,
+      "streak": 6.05,
+      "seam": 2.84,
+      "total": 3.64
+     },
+     "per_close": [
+      3.51,
+      3.33,
+      3.08,
+      2.83,
+      4.52,
+      2.23,
+      5.2,
+      5.46,
+      3.17,
+      3.01
+     ]
+    }
+   },
+   "close": [
+    {
+     "name": "pravé oko",
+     "img": "s0/c0.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "očné viečko je nespojité, vidieť škriatiny a geometrické zlomy"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "oko má nesúrodé tvarovanie, zubaté okraje a nesúlad s okolitou pokožkou"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté a nespojité okraje viečka, zlomené textúry"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "pokožka okolo oka",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrené a roztiahnuté textúry okolo oka, záplava farieb"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "pokožka",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny a nepravidelnosti, pôsobia ako škvrny alebo modriny"
+      }
+     ],
+     "calc": 3.51
+    },
+    {
+     "name": "ľavé oko",
+     "img": "s0/c1.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "oko je nesúmerné, horné viečko je nesprávne tvarované a prekrýva časť zornice"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "geometria okolo oka má ostré záhyby a nesúrodé zvrásnenie pokožky"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrany viečka sú zubaté, nie sú hladké ako by mali byť"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "pokožka",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra pokožky okolo oka je rozmazaná, stráca detail"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "pokožka",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny pod okom, ktoré vyzerajú ako škvrny, nie ako tieň"
+      }
+     ],
+     "calc": 3.33
+    },
+    {
+     "name": "pravý kútik oka",
+     "img": "s0/c2.jpg",
+     "judge": 7.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "očné viečko je nesúrodé, zrak je nesúrodý, zjavne chýba geometria viečka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "okolo oka sú záhyby a zvrásnenia, ktoré vyzerali by ako nesprávne deformované"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný záhyb alebo šev na koži pod okom, neprírodný prechod"
+      }
+     ],
+     "calc": 3.08
+    },
+    {
+     "name": "ľavý kútik oka",
+     "img": "s0/c3.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "spodné viečko a okraj oka majú zlomené geometrické hrany, vyzera to ako roztrhané"
+      },
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "rásy na spodnom viečku sú zubaté a neprírodné"
+      },
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "okolo oka sú viditeľné malé geometrické záhyby a nesúlad povrchu"
+      }
+     ],
+     "calc": 2.83
+    },
+    {
+     "name": "nos zdola",
+     "img": "s0/c4.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "FrontCloseUp",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 3,
+       "note": "vnútorné časti nosných dier majú neprírodné, zubaté hrany a zvrásnené textúry"
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "oči",
+       "type": "eye",
+       "severity": 3,
+       "note": "spodné viečka sú nesúmerné, s neprírodnými záhybmi a zlomenými okrajmi"
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "pokožka okolo nosa",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra sa roztiahla a rozmazala v blízkosti nosných krídel"
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "pokožka na čele",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé, nepravidelné škvrny, ktoré pôsobia ako škvrny alebo znečistenie"
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "pokožka na spodnej časti tváre",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné zlomy v odtienoch pokožky pod spodnými rty"
+      }
+     ],
+     "calc": 4.52
+    },
+    {
+     "name": "ústa",
+     "img": "s0/c5.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "ústa",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrenie textúry okolo pery, záhyby vyzerajú nesúrodne"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "neprirodzené zvlnenie kože pod nosom, ako by bol zlomený"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny pod spodnou perou, vyzerajú ako špinavé skvrny"
+      },
+      {
+       "view": "front",
+       "where": "pokožka",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné prechody medzi textúrovými oblasťami na brade"
+      }
+     ],
+     "calc": 2.23
+    },
+    {
+     "name": "pravé ucho a líce",
+     "img": "s0/c6.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozmazaná, stráca detaily"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "blotch",
+       "severity": 2,
+       "note": "neprírodné škvrny na koži pod uchom"
+      },
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi vlásami a kožou"
+      }
+     ],
+     "calc": 5.2
+    },
+    {
+     "name": "ľavé ucho a líce",
+     "img": "s0/c7.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "close-up",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha má zrnitý a rozostrený vzhľad, ako by bola nesprávne projekovaná"
+      },
+      {
+       "view": "close-up",
+       "where": "krk",
+       "type": "blotch",
+       "severity": 1,
+       "note": "na krku sú viditeľné drobné zrnité škvrny, ktoré nevyzerajú ako prírodná pokožka"
+      }
+     ],
+     "calc": 5.46
+    },
+    {
+     "name": "pravá čeľusť",
+     "img": "s0/c8.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.17
+    },
+    {
+     "name": "ľavá čeľusť",
+     "img": "s0/c9.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.01
+    }
+   ],
+   "views": [
+    {
+     "name": "spredu",
+     "img": "s0/o0.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný horizontálny prechod textúry na čele"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "mierne zvrásnený povrch nosa, neprírodná tvár"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "neprirodzené očné biele, chýba hĺbka a lesk"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "smear",
+       "severity": 1,
+       "note": "mierne rozmazané textúry na brade"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný prechod medzi kožou a golierom"
+      },
+      {
+       "view": "front",
+       "where": "vlasy",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý okraj vlasov na čele"
+      }
+     ]
+    },
+    {
+     "name": "zľava 45°",
+     "img": "s0/o1.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "jemná farebná hranica na čele, pôsobí ako nesprávne zlúčené textúry"
+      },
+      {
+       "view": "front",
+       "where": "ušné lalôčky",
+       "type": "geometry",
+       "severity": 2,
+       "note": "mierne zvrásnené alebo zlomené geometrie okolo uší"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "jagged",
+       "severity": 1,
+       "note": "mierne schodovité okraje na spodnej časti brady"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "mierne neprírodné záblesky v očnom biele, nie úplne realistické"
+      }
+     ]
+    },
+    {
+     "name": "sprava 45°",
+     "img": "s0/o2.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na čele má jemné roztiahnutie, ako by bola nesprávne projekovaná"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný jemný farebný prechod na brade, pôsobí ako šev textúry"
+      },
+      {
+       "view": "front",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "ucho má mierne neprírodný tvar, mierne zahnuté dozadu"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 1,
+       "note": "hranica medzi kožou a golierom má jemné schodiskovité zubatiny"
+      }
+     ]
+    },
+    {
+     "name": "zdola",
+     "img": "s0/o3.jpg",
+     "judge": 0.0,
+     "defects": []
+    },
+    {
+     "name": "ľavý profil",
+     "img": "s0/o4.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "uši",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozostrená a neprírodná"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod medzi kožou a golierom"
+      },
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "blotch",
+       "severity": 1,
+       "note": "malé tmavé škvrny na tvári, vyzerajú ako špinavé"
+      },
+      {
+       "view": "side",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi vlasy a kožou"
+      }
+     ]
+    },
+    {
+     "name": "pravý profil",
+     "img": "s0/o5.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozťažená textúra na líci a čele"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "neprírodný tvar a zlomené hrany ucha"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom"
+      },
+      {
+       "view": "side",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "neprírodná forma a umiestnenie očného viečka"
+      },
+      {
+       "view": "side",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "zjednodušený tvar nosa bez detailov"
+      },
+      {
+       "view": "side",
+       "where": "brada",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozťažená textúra na brade"
+      },
+      {
+       "view": "side",
+       "where": "košeľa",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý okraj límečka"
+      },
+      {
+       "view": "side",
+       "where": "koža",
+       "type": "blotch",
+       "severity": 1,
+       "note": "nepravidelné skvrny na tvári"
+      }
+     ]
+    },
+    {
+     "name": "zozadu zľava",
+     "img": "s0/o6.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom, príliš ostrý"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnená geometria ucha, neprírodná tvár"
+      }
+     ]
+    },
+    {
+     "name": "zozadu sprava",
+     "img": "s0/o7.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom, príliš ostrý"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "ucho má neprírodný tvar, hrany sú príliš hladké a zjednodušené"
+      },
+      {
+       "view": "back",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 1,
+       "note": "hrana vlasov je zubatá, chýba antialiasing"
+      }
+     ]
+    }
+   ],
+   "img": {
+    "overall": "s0/overall.jpg",
+    "close": "s0/close.jpg",
+    "uv": "s0/uv.jpg"
+   }
+  },
+  {
+   "id": "s1",
+   "title": "Zapečenie fotiek",
+   "what": "mvbake.py: pleť zložená z fotiek premietnutých na tvar — reálna fotka spredu (m10, váha 60), reálny profil (m2), 4 vygenerované bočné pohľady (±45°, ±75°). edge_sigma 100, fpow 3.",
+   "glb": "flame/z_rm2/mv.glb",
+   "raw": false,
+   "at": "2026-12-20T19:14:41-08:00",
+   "likeness": {
+    "mean": 0.484,
+    "per_view": {
+     "0": 0.554,
+     "30": 0.48,
+     "-30": 0.501,
+     "55": 0.444,
+     "-55": 0.442
+    }
+   },
+   "broken": {
+    "judge": 3.8,
+    "judge_views": 2.8,
+    "judge_close": 4.6,
+    "calc": {
+     "overall": {
+      "blotch": 5.27,
+      "streak": 6.68,
+      "seam": 5.86,
+      "total": 5.94
+     },
+     "close": {
+      "blotch": 2.0,
+      "streak": 6.71,
+      "seam": 2.86,
+      "total": 3.86
+     },
+     "per_close": [
+      3.5,
+      3.32,
+      3.19,
+      3.07,
+      4.88,
+      3.22,
+      5.16,
+      5.44,
+      3.48,
+      3.29
+     ]
+    }
+   },
+   "close": [
+    {
+     "name": "pravé oko",
+     "img": "s1/c0.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "oko je nesúrodé, s neprírodným tvarom a zlomenými viečkami"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "geometrické zvrásnenie a zlomené okraje viečka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža okolo oka",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrené a roztiahnuté textúry okolo oka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "rasy",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté a neprírodné okraje rás"
+      }
+     ],
+     "calc": 3.5
+    },
+    {
+     "name": "ľavé oko",
+     "img": "s1/c1.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "eye",
+       "severity": 3,
+       "note": "očné viečko a mihalnice sú nesúrodne zlomené a prekrývajú sa s očnou guličkou"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "očná gulička má neprírodné zlomené hrany a zvislé štruktúry"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrany očnej guličky sú zubaté a nepravidelné"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra okolo očnej guličky je rozostrená a roztiahnutá"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "color",
+       "severity": 2,
+       "note": "neprírodné farebné prechody na očnej guličke a okolí"
+      }
+     ],
+     "calc": 3.32
+    },
+    {
+     "name": "pravý kútik oka",
+     "img": "s1/c2.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "očné viečko a mihalnice sú geometricky nesúrodé, vytvárajú neprírodný výrez"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "okolo oka viditeľné zvrásnenie a nesúlad povrchu, ako by sa koža prehýbala nesprávne"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrany mihalníc sú zubaté a neprírodné, chýba antialiasing"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža okolo oka",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra kože sa rozmyva a prechádza do oka, bez jasnej hranice"
+      }
+     ],
+     "calc": 3.19
+    },
+    {
+     "name": "ľavý kútik oka",
+     "img": "s1/c3.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "spodné viečko a okraj oka majú zlomené geometrické hrany, vyzerá to ako roztrhané"
+      },
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrenie textúry okolo oka, záhyby pleti sú rozmazané, nie sú detailné"
+      },
+      {
+       "view": "close_eye",
+       "where": "pleť okolo oka",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny pod okom, vyzerajú ako špinavé skvrny, nie ako prírodné tieňovanie"
+      }
+     ],
+     "calc": 3.07
+    },
+    {
+     "name": "nos zdola",
+     "img": "s1/c4.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "front_close",
+       "where": "nos",
+       "type": "smear",
+       "severity": 3,
+       "note": "textúra nosa je roztiahnutá a rozmazaná, stráca detaily"
+      },
+      {
+       "view": "front_close",
+       "where": "očné viečka",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrany viečok majú schodiskový efekt, nevyzerajú hladko"
+      },
+      {
+       "view": "front_close",
+       "where": "pokožka okolo nosa",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny, ktoré vyzerali ako špinavé alebo poškodené"
+      },
+      {
+       "view": "front_close",
+       "where": "pokožka na čele",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné zlomy v odtienoch, ako by sa textúra nespojila"
+      },
+      {
+       "view": "front_close",
+       "where": "spodné pery",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnenie, neprírodná tvorba pleti"
+      }
+     ],
+     "calc": 4.88
+    },
+    {
+     "name": "ústa",
+     "img": "s1/c5.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup",
+       "where": "pokožka okolo úst",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrené textúry, záplava farieb, strata detailu pleti"
+      },
+      {
+       "view": "closeup",
+       "where": "spodné pery",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté okraje, neprírodné schodiskovité prechody"
+      },
+      {
+       "view": "closeup",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "zvrásnená a nesúrodne tvarovaná pokožka, záhyby bez fyzikálnej príčiny"
+      },
+      {
+       "view": "closeup",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny, ktoré pôsobia ako špinavé alebo poškodené"
+      },
+      {
+       "view": "closeup",
+       "where": "pokožka pod nosom",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné zlomy v odtienoch, nespojitosti textúry"
+      }
+     ],
+     "calc": 3.22
+    },
+    {
+     "name": "pravé ucho a líce",
+     "img": "s1/c6.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "close-up",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozmazaná, stráca detaily a pôsobí neprírodenne"
+      },
+      {
+       "view": "close-up",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemná farebná hranica medzi uchom a krkom, naznačuje nesúlad textúr"
+      }
+     ],
+     "calc": 5.16
+    },
+    {
+     "name": "ľavé ucho a líce",
+     "img": "s1/c7.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 5.44
+    },
+    {
+     "name": "pravá čeľusť",
+     "img": "s1/c8.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.48
+    },
+    {
+     "name": "ľavá čeľusť",
+     "img": "s1/c9.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "closeup_neck",
+       "where": "krk",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra krku má rozmazané, neprírodné prechody v odtieňoch"
+      },
+      {
+       "view": "closeup_neck",
+       "where": "košeľa",
+       "type": "jagged",
+       "severity": 1,
+       "note": "okraj košele má viditeľné schodiskovité hrany"
+      }
+     ],
+     "calc": 3.29
+    }
+   ],
+   "views": [
+    {
+     "name": "spredu",
+     "img": "s1/o0.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľná zvislá čiara na čele, pôsobí ako textúrový šev"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubatý prechod medzi kožou a oblekom, špeciálne vpravo"
+      },
+      {
+       "view": "front",
+       "where": "uši",
+       "type": "geometry",
+       "severity": 2,
+       "note": "uši majú neprírodný tvar, zjavne zjednodušené polygonálne plochy"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemná horizontálna čiara na hrbte nosa, pravdepodobne textúrový šev"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "očné biele sú príliš rovnaké, chýba detail žiliek a prirodzeného lesku"
+      }
+     ]
+    },
+    {
+     "name": "zľava 45°",
+     "img": "s1/o1.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na čele má jemné roztiahnuté stopy, ako keby bola nesprávne projekovaná"
+      },
+      {
+       "view": "side",
+       "where": "ušné lalôčky",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometria ušného lalôčka je trochu zvrhnutá, nie je hladká"
+      },
+      {
+       "view": "side",
+       "where": "spodná časť tváre",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod na brade, ako by sa stretávali dva materiály"
+      },
+      {
+       "view": "side",
+       "where": "očné viečka",
+       "type": "eye",
+       "severity": 1,
+       "note": "očné viečko nie je úplne hladké, viditeľná jemná nesúladnosť textúry"
+      }
+     ]
+    },
+    {
+     "name": "sprava 45°",
+     "img": "s1/o2.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na čele má jemné roztiahnutie, ako by bola nesprávne projekovaná"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "na brade viditeľná tmavšia škvrna, ktorá nevyzerá ako prírodná farba pleti"
+      },
+      {
+       "view": "front",
+       "where": "ušné lalôčky",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný ostrý prechod medzi ušným lalôčkom a tvárou, zlomená textúra"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnená geometria na hrbte nosa, nie je hladká"
+      },
+      {
+       "view": "front",
+       "where": "očné viečka",
+       "type": "eye",
+       "severity": 1,
+       "note": "horné viečko má mierne neprírodný tvar, ako by bolo zlomené"
+      }
+     ]
+    },
+    {
+     "name": "zdola",
+     "img": "s1/o3.jpg",
+     "judge": 0.0,
+     "defects": []
+    },
+    {
+     "name": "ľavý profil",
+     "img": "s1/o4.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "ucho má neprírodný tvar, zvislá hrana"
+      },
+      {
+       "view": "side",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrený textúrny prechod na čele"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný škvrn na prechode kože a obleku"
+      },
+      {
+       "view": "side",
+       "where": "očné viečko",
+       "type": "eye",
+       "severity": 1,
+       "note": "neprirodzený tvar viečka, záhyb chýba"
+      },
+      {
+       "view": "side",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 1,
+       "note": "hrubý polygon na hroti nosa"
+      },
+      {
+       "view": "side",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi vlasy a kožou"
+      }
+     ]
+    },
+    {
+     "name": "pravý profil",
+     "img": "s1/o5.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na tvári má jemné rozmazané stopy, najmä okolo lície"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný jemný farebný prechod na krku, kde sa stretávajú textúry"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne nepravidelný tvar ucha, mierne zvlnené okraje"
+      },
+      {
+       "view": "side",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "očné viečko má mierne neprírodný tvar, mierne zahnuté"
+      }
+     ]
+    },
+    {
+     "name": "zozadu zľava",
+     "img": "s1/o6.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom, mierne nesúrodé osvetlenie"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zjednodušená geometria ucha, chýba detail"
+      }
+     ]
+    },
+    {
+     "name": "zozadu sprava",
+     "img": "s1/o7.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod medzi kožou a oblekom"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnená geometria ucha"
+      }
+     ]
+    }
+   ],
+   "img": {
+    "overall": "s1/overall.jpg",
+    "close": "s1/close.jpg",
+    "uv": "s1/uv.jpg"
+   }
+  },
+  {
+   "id": "s2",
+   "title": "Stiahnutie",
+   "what": "deflate.py: hlava stiahnutá o 7 mm (9 mm vpredu) — tvar z Hunyuan3D bol nafúknutý.",
+   "glb": "flame/best7/df/meciar.glb",
+   "raw": false,
+   "at": "2026-12-20T19:14:41-08:00",
+   "likeness": {
+    "mean": 0.484,
+    "per_view": {
+     "0": 0.539,
+     "30": 0.488,
+     "-30": null,
+     "55": 0.461,
+     "-55": 0.448
+    }
+   },
+   "broken": {
+    "judge": 3.6,
+    "judge_views": 3.1,
+    "judge_close": 4.0,
+    "calc": {
+     "overall": {
+      "blotch": 5.63,
+      "streak": 6.86,
+      "seam": 6.03,
+      "total": 6.17
+     },
+     "close": {
+      "blotch": 2.01,
+      "streak": 6.75,
+      "seam": 2.77,
+      "total": 3.84
+     },
+     "per_close": [
+      3.5,
+      3.27,
+      3.3,
+      3.06,
+      5.01,
+      3.22,
+      5.08,
+      5.1,
+      3.47,
+      3.45
+     ]
+    }
+   },
+   "close": [
+    {
+     "name": "pravé oko",
+     "img": "s2/c0.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "neprírodné, zlomené očné viečko a chýbajúce detaily okolo zornice"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "geometrické zvrásnenie okolo oka, ako by sa koža prekrývala alebo zlomila"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté, nepravidelné okraje očného viečka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža okolo oka",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrené a roztiahnuté textúry kože, zvlášť nad očným viečkom"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé, neprírodné škvrny na koži, ako by boli škvrny alebo modriny"
+      }
+     ],
+     "calc": 3.5
+    },
+    {
+     "name": "ľavé oko",
+     "img": "s2/c1.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "neprírodné, zlomené očné viečko a chýbajúce detaily okolo zornice"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrené a roztiahnuté textúry okolo oka, závažné artefakty"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometrické zvrásnenie a nesúrodé tvary viečka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté, schodiskovité okraje viečka a mihalníc"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža okolo oka",
+       "type": "blotch",
+       "severity": 2,
+       "note": "neprírodné tmavé škvrny a záhyby, pripomínajúce škvrny alebo modriny"
+      }
+     ],
+     "calc": 3.27
+    },
+    {
+     "name": "pravý kútik oka",
+     "img": "s2/c2.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "očné viečko a okolie sú zvrásnené a nesúrodé, pôsobí to ako zlomené geometrické štruktúry"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrenie textúry okolo oka, zvlášť nad očným viečkom, vytvára neprírodné šmúhy"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometrické zvrásnenie a nesúrodé tvarovanie očného viečka, nevyzerá hladko"
+      }
+     ],
+     "calc": 3.3
+    },
+    {
+     "name": "ľavý kútik oka",
+     "img": "s2/c3.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "spodné viečko a okolie oka majú neprírodné, rozostrené a roztiahnuté textúry, pripomínajúce artefakt"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrené a roztiahnuté textúry okolo oka, pripomínajúce smazanie alebo nesprávne UV mapovanie"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža okolo oka",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé, nepravidelné škvrny okolo oka, pripomínajúce špinu alebo modriny"
+      }
+     ],
+     "calc": 3.06
+    },
+    {
+     "name": "nos zdola",
+     "img": "s2/c4.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 5.01
+    },
+    {
+     "name": "ústa",
+     "img": "s2/c5.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup",
+       "where": "pokožka okolo úst",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrené textúry, záhyby pokožky vyzerajú ako rozmazané"
+      },
+      {
+       "view": "closeup",
+       "where": "spodné pery",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod, pôsobí ako umelý šev"
+      },
+      {
+       "view": "closeup",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "nepravidelné tmavé škvrny, vyzerajú ako špinavé skvrny"
+      },
+      {
+       "view": "closeup",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "neprirodzené zvlnenie povrchu, ako by bol zvrásnený"
+      },
+      {
+       "view": "closeup",
+       "where": "pokožka na tvári",
+       "type": "color",
+       "severity": 1,
+       "note": "miestne odchýlky odstínu, vyzerá ako nesprávne osvetlenie"
+      }
+     ],
+     "calc": 3.22
+    },
+    {
+     "name": "pravé ucho a líce",
+     "img": "s2/c6.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 5.08
+    },
+    {
+     "name": "ľavé ucho a líce",
+     "img": "s2/c7.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "close-up",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozostrená a neprírodná"
+      },
+      {
+       "view": "close-up",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "viditeľný prechod medzi kožou a oblekom"
+      }
+     ],
+     "calc": 5.1
+    },
+    {
+     "name": "pravá čeľusť",
+     "img": "s2/c8.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.47
+    },
+    {
+     "name": "ľavá čeľusť",
+     "img": "s2/c9.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "closeup_neck",
+       "where": "krk",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrený textúrový prechod na krku, pôsobí ako rozmazaná škvrna"
+      },
+      {
+       "view": "closeup_neck",
+       "where": "košeľa",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý okraj medzi košeľou a kožou, viditeľné schodiskovité hrany"
+      }
+     ],
+     "calc": 3.45
+    }
+   ],
+   "views": [
+    {
+     "name": "spredu",
+     "img": "s2/o0.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný horizontálny prechod textúry na čele"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubatý okraj brady pri prechode na oblek"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnená geometria na hrbte nosa"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "mierne neprírodné tvarovanie viečok"
+      }
+     ]
+    },
+    {
+     "name": "zľava 45°",
+     "img": "s2/o1.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra sa na čele zjavne roztiahla, viditeľné šmykánie"
+      },
+      {
+       "view": "front",
+       "where": "ušné lalôčky",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometria ušného lalôčka je zjednodušená, stráca detail"
+      },
+      {
+       "view": "front",
+       "where": "spodná časť tváre",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod na brade, pripomína šev"
+      },
+      {
+       "view": "front",
+       "where": "vlasová hranica",
+       "type": "jagged",
+       "severity": 1,
+       "note": "hranica vlasov má zubatý vzhľad, chýba antialiasing"
+      },
+      {
+       "view": "front",
+       "where": "očné viečka",
+       "type": "eye",
+       "severity": 1,
+       "note": "viečka sú príliš ploché, chýba realistický tvar"
+      }
+     ]
+    },
+    {
+     "name": "sprava 45°",
+     "img": "s2/o2.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na čele má jemné roztiahnutie, ako by bola nesprávne projekovaná"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "na brade viditeľná tmavšia skvrna, pôsobí ako škvrna alebo chyba v textúre"
+      },
+      {
+       "view": "front",
+       "where": "ušné lalôčky",
+       "type": "geometry",
+       "severity": 1,
+       "note": "lalôčky majú mierne neprírodný tvar, ako by boli zjednodušené"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod medzi kožou a golierom, nie je úplne hladký"
+      }
+     ]
+    },
+    {
+     "name": "zdola",
+     "img": "s2/o3.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný zlom na hranici nosa a tváre"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "neprirodzené očné biele, chýba detail zornice"
+      },
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 1,
+       "note": "mierne rozmazané textúry na čele"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubaté okraje brady pri pohľade zhora"
+      }
+     ]
+    },
+    {
+     "name": "ľavý profil",
+     "img": "s2/o4.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozmazaná, chýba detail"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod medzi kožou a oblekom"
+      },
+      {
+       "view": "side",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod vlasov na čele"
+      },
+      {
+       "view": "side",
+       "where": "očné viečko",
+       "type": "eye",
+       "severity": 1,
+       "note": "neprirodzený tvar viečka, chýba detail"
+      }
+     ]
+    },
+    {
+     "name": "pravý profil",
+     "img": "s2/o5.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na tvári má jemné rozmazané stopy, najmä okolo lície"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "malý geometrický zárez na vnútornom okraji ucha"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod medzi kožou a golierom"
+      }
+     ]
+    },
+    {
+     "name": "zozadu zľava",
+     "img": "s2/o6.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "chrbát hlavy",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra vlasov má mierne rozmazané a neprírodné prechody"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "ucho má neprírodný tvar, chýba detailná anatomická štruktúra"
+      },
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod medzi kožou a golierom, nie je úplne hladký"
+      }
+     ]
+    },
+    {
+     "name": "zozadu sprava",
+     "img": "s2/o7.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom, mierne nesúrodý tón"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zahnutý okraj ucha, neprírodná forma"
+      },
+      {
+       "view": "back",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi vlasy a kožou na týle"
+      }
+     ]
+    }
+   ],
+   "img": {
+    "overall": "s2/overall.jpg",
+    "close": "s2/close.jpg",
+    "uv": "s2/uv.jpg"
+   }
+  },
+  {
+   "id": "s3",
+   "title": "Detail",
+   "what": "texfx.py: zosilnené vrásky a záhyby (identita z fotky), obočie z fotky stmavené, viečka vyčistené.",
+   "glb": "flame/best7/meciar.glb",
+   "raw": false,
+   "at": "2026-12-20T19:14:41-08:00",
+   "likeness": {
+    "mean": 0.498,
+    "per_view": {
+     "0": 0.535,
+     "30": 0.508,
+     "-30": 0.5,
+     "55": 0.477,
+     "-55": 0.471
+    }
+   },
+   "broken": {
+    "judge": 4.4,
+    "judge_views": 3.4,
+    "judge_close": 5.3,
+    "calc": {
+     "overall": {
+      "blotch": 6.67,
+      "streak": 6.47,
+      "seam": 6.06,
+      "total": 6.4
+     },
+     "close": {
+      "blotch": 2.35,
+      "streak": 6.64,
+      "seam": 3.0,
+      "total": 4.0
+     },
+     "per_close": [
+      3.67,
+      3.5,
+      3.15,
+      3.18,
+      5.67,
+      3.55,
+      5.15,
+      5.15,
+      3.49,
+      3.45
+     ]
+    }
+   },
+   "close": [
+    {
+     "name": "pravé oko",
+     "img": "s3/c0.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "oko má nesúrodé, nespojené očné viečka a neprírodné, zlomené tvarovanie okolo zornice"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "geometria okolo oka je deformovaná, s ostrými záhybmi a nesúrodými hranami"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrany očného viečka sú zubaté a neprírodné, ako schodiskové"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža okolo oka",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra kože okolo oka je rozmazaná a nezreteľná, bez detailov"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "blotch",
+       "severity": 2,
+       "note": "na koži sú tmavé, neprírodné škvrny, ako škvrny alebo šmyk"
+      }
+     ],
+     "calc": 3.67
+    },
+    {
+     "name": "ľavé oko",
+     "img": "s3/c1.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "neprírodné, zlomené očné viečko a nepravidelné chĺpkovanie"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "geometrické zlomenie okolo zornice, zvislé záhyby"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté okraje na hornom viečku a chĺpkoch"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozťažené textúry na okolí oka, šmýkavé prechody"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "blotch",
+       "severity": 2,
+       "note": "neprírodné tmavé skvrny pod okom, ako škvrny alebo modriny"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "color",
+       "severity": 2,
+       "note": "nesúlad farieb na bielej časti oka, šedivé a zelenkavé odlesky"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "seam",
+       "severity": 1,
+       "note": "viditeľné švy na prechode medzi viečkom a kožou"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "other",
+       "severity": 1,
+       "note": "chýbajúce detaily na spodnom viečku, plochá textúra"
+      }
+     ],
+     "calc": 3.5
+    },
+    {
+     "name": "pravý kútik oka",
+     "img": "s3/c2.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "spodné viečko je nespojité, očná gulička vyčnieva neprírodenne"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "okolo oka sú viditeľné geometrické záhyby a zvrásnenia"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra kože okolo oka je rozmazaná a neprírodenne vyhladená"
+      }
+     ],
+     "calc": 3.15
+    },
+    {
+     "name": "ľavý kútik oka",
+     "img": "s3/c3.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "spodné viečko a okraj oka sú geometricky zlomené, sú viditeľné hrany a záhyby"
+      },
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "okolo oka sú závažné geometrické deformácie, pripomínajúce zlomené mesh"
+      },
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra okolo oka je roztiahnutá a rozostrená, pripomínajúca smazanie"
+      },
+      {
+       "view": "close_eye",
+       "where": "koža",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny okolo oka, pripomínajúce modriny alebo špinu"
+      },
+      {
+       "view": "close_eye",
+       "where": "koža",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné zlomy v tóne kože, najmä pod okom"
+      }
+     ],
+     "calc": 3.18
+    },
+    {
+     "name": "nos zdola",
+     "img": "s3/c4.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "FrontCloseUp",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 3,
+       "note": "Nos má neprírodné, zvlnené a zvrásnené povrchy, ako by bol deformovaný alebo vykreslený s nízkym počtom polygonov."
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "oči",
+       "type": "eye",
+       "severity": 3,
+       "note": "Očné viečka sú nesúmerné a zvrásnené, s neprírodnými záhybmi a záhybmi okolo očí."
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "pokožka",
+       "type": "smear",
+       "severity": 2,
+       "note": "Na pokožke okolo nosa a úst sú viditeľné rozmazané textúry, ako by boli nesprávne mapované."
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "pokožka",
+       "type": "blotch",
+       "severity": 2,
+       "note": "Na tvári sú tmavé škvrny a nepravidelnosti, ktoré vyzerali ako škvrny alebo znečistenie, nie ako prírodné pigmentácia."
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "ústa",
+       "type": "geometry",
+       "severity": 2,
+       "note": "Ústa majú neprírodné, zvlnené kontúry a záhyby, čo naznačuje chybu v geometrii alebo textúre."
+      },
+      {
+       "view": "FrontCloseUp",
+       "where": "pokožka",
+       "type": "seam",
+       "severity": 1,
+       "note": "Na čele a okolo očí sú viditeľné jemné švy alebo prechody, ktoré naznačujú problémy s textúrou alebo UV mapovaním."
+      }
+     ],
+     "calc": 5.67
+    },
+    {
+     "name": "ústa",
+     "img": "s3/c5.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup",
+       "where": "ústa",
+       "type": "smear",
+       "severity": 3,
+       "note": "textúra pery je rozmazaná a neprírodná, stráca detaily"
+      },
+      {
+       "view": "closeup",
+       "where": "pokožka okolo úst",
+       "type": "blotch",
+       "severity": 3,
+       "note": "nepravidelné tmavé škvrny, vyzerajú ako špinavé alebo poškodené"
+      },
+      {
+       "view": "closeup",
+       "where": "brada",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra je rozmazaná, chýba detail pleti"
+      },
+      {
+       "view": "closeup",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "nos má neprírodný tvar, vyzerá zploštený a deformovaný"
+      },
+      {
+       "view": "closeup",
+       "where": "pokožka",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné prechody medzi textúrami, zvlášť okolo úst"
+      }
+     ],
+     "calc": 3.55
+    },
+    {
+     "name": "pravé ucho a líce",
+     "img": "s3/c6.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozmazaná, stráca detaily záhybov"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "blotch",
+       "severity": 1,
+       "note": "malé tmavšie škvrny na koži pod uchom, neprírodné"
+      }
+     ],
+     "calc": 5.15
+    },
+    {
+     "name": "ľavé ucho a líce",
+     "img": "s3/c7.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "ear_closeup",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na vnútornej strane ucha je rozťažená a neprírodná"
+      },
+      {
+       "view": "ear_closeup",
+       "where": "krk",
+       "type": "blotch",
+       "severity": 1,
+       "note": "malé nepravidelné tmavšie škvrny na koži pod uchom"
+      }
+     ],
+     "calc": 5.15
+    },
+    {
+     "name": "pravá čeľusť",
+     "img": "s3/c8.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.49
+    },
+    {
+     "name": "ľavá čeľusť",
+     "img": "s3/c9.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "closeup_neck",
+       "where": "krk",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra krku má rozmazané, neprírodné prechody v odtieňoch pleti"
+      },
+      {
+       "view": "closeup_neck",
+       "where": "košeľa",
+       "type": "jagged",
+       "severity": 1,
+       "note": "hranica košele pod krkom má zubatý, nehladký prechod"
+      }
+     ],
+     "calc": 3.45
+    }
+   ],
+   "views": [
+    {
+     "name": "spredu",
+     "img": "s3/o0.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný horizontálny prechod textúry na čele"
+      },
+      {
+       "view": "front",
+       "where": "tvár",
+       "type": "blotch",
+       "severity": 1,
+       "note": "malé tmavé škvrny na tvári, pripomínajúce špinu"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "mierne neprírodné odtiene očí, chýba detailná reflexia"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi kožou a golierom"
+      }
+     ]
+    },
+    {
+     "name": "zľava 45°",
+     "img": "s3/o1.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra sa na čele zvisle roztiahla, vytvára umelý pás"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "ucho má neprírodný tvar, hrany sú zlomené, nie je hladké"
+      },
+      {
+       "view": "side",
+       "where": "brada",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod na brade, ako by sa textúra nespojila"
+      },
+      {
+       "view": "side",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrana vlasov je zubatá, nie je hladká, zárez do pleti"
+      },
+      {
+       "view": "side",
+       "where": "nos",
+       "type": "color",
+       "severity": 1,
+       "note": "nos má neprírodný odlesk, farebná nekonzistencia"
+      },
+      {
+       "view": "side",
+       "where": "očné viečko",
+       "type": "eye",
+       "severity": 1,
+       "note": "horné viečko je príliš ploché, chýba detailná záhyb"
+      }
+     ]
+    },
+    {
+     "name": "sprava 45°",
+     "img": "s3/o2.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra sa na čele zjavne roztiahla a vyzerá ako prekreslená"
+      },
+      {
+       "view": "front",
+       "where": "spodná časť tváre",
+       "type": "blotch",
+       "severity": 2,
+       "note": "neprírodné tmavé škvrny pod bradou, ako špinavé skvrny"
+      },
+      {
+       "view": "front",
+       "where": "ušné lalôčky",
+       "type": "geometry",
+       "severity": 2,
+       "note": "ušné lalôčky majú neprírodný tvar, ako by boli zlomené alebo zvrásnené"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod medzi kožou a golierom, viditeľná hranica"
+      },
+      {
+       "view": "front",
+       "where": "očné viečka",
+       "type": "eye",
+       "severity": 1,
+       "note": "horné viečko má neprírodný tvar, ako by bolo zlomené alebo nesprávne modelované"
+      }
+     ]
+    },
+    {
+     "name": "zdola",
+     "img": "s3/o3.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný horizontálny prechod textúry na čele"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "mierne zvrásnené povrchy okolo nosa, neprírodné zvlnenie"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "mierne nesúmerné očné dierky, ľavé očné viečko má neprirodzený tvar"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 1,
+       "note": "mierne tmavšie skvrny na brade, pôsobia ako nečistoty"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný prechod medzi kožou a golierom, viditeľná hranica"
+      }
+     ]
+    },
+    {
+     "name": "ľavý profil",
+     "img": "s3/o4.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozostrená a neprírodná"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod medzi kožou a oblekom"
+      },
+      {
+       "view": "side",
+       "where": "čelo",
+       "type": "blotch",
+       "severity": 1,
+       "note": "malá tmavšia škvrna na čele"
+      },
+      {
+       "view": "side",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnená geometria na hrbte nosa"
+      }
+     ]
+    },
+    {
+     "name": "pravý profil",
+     "img": "s3/o5.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný zárez na tvári pod okom"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "hrubé zubaté okraje ucha"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi kožou a golierom"
+      },
+      {
+       "view": "side",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 1,
+       "note": "mierne rozmazaná textúra na čele"
+      }
+     ]
+    },
+    {
+     "name": "zozadu zľava",
+     "img": "s3/o6.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod medzi kožou a oblekom"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "neprirodzená tvár ucha, zlomené detaily"
+      },
+      {
+       "view": "back",
+       "where": "vlasová hranica",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi vlasy a kožou"
+      }
+     ]
+    },
+    {
+     "name": "zozadu sprava",
+     "img": "s3/o7.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom, mierne nesúrodé osvetlenie"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zjednodušená geometria ucha, stráca detaily"
+      }
+     ]
+    }
+   ],
+   "img": {
+    "overall": "s3/overall.jpg",
+    "close": "s3/close.jpg",
+    "uv": "s3/uv.jpg"
+   }
+  },
+  {
+   "id": "s4",
+   "title": "Retuš = v hre",
+   "what": "heal.py: frekvenčná separácia na šikmých plochách, spánkoch, pred ušami a na krídlach nosa; tón bokov hlavy vyrovnaný (šev). Toto je nasadená busta.",
+   "glb": "/models/busts/meciar.glb",
+   "raw": false,
+   "at": "2026-12-20T19:14:41-08:00",
+   "likeness": {
+    "mean": 0.463,
+    "per_view": {
+     "0": 0.512,
+     "30": 0.469,
+     "-30": 0.471,
+     "55": 0.401,
+     "-55": 0.462
+    }
+   },
+   "broken": {
+    "judge": 4.1,
+    "judge_views": 3.4,
+    "judge_close": 4.7,
+    "calc": {
+     "overall": {
+      "blotch": 5.68,
+      "streak": 6.42,
+      "seam": 5.84,
+      "total": 5.98
+     },
+     "close": {
+      "blotch": 2.01,
+      "streak": 6.75,
+      "seam": 2.79,
+      "total": 3.85
+     },
+     "per_close": [
+      3.66,
+      3.49,
+      3.15,
+      3.15,
+      5.26,
+      3.32,
+      4.8,
+      4.81,
+      3.42,
+      3.43
+     ]
+    }
+   },
+   "close": [
+    {
+     "name": "pravé oko",
+     "img": "s4/c0.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "neprírodné, zlomené očné viečko a nekonzistentná textúra oka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrenie a roztiahnutie textúry okolo oka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometrické zvrásnenie a nesúlad okolo očného viečka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny a neprírodné zafarbenie kože okolo oka"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné prechody a nesúlad textúry na koži"
+      }
+     ],
+     "calc": 3.66
+    },
+    {
+     "name": "ľavé oko",
+     "img": "s4/c1.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "neprírodné, zlomené očné viečko a nekonzistentná textúra okolo zornice"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrené a roztiahnuté textúry okolo oka, zvlášť na spodnom viečku"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté, schodiskovité okraje očného viečka a mihalníc"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometrické zvrásnenie okolo oka, ako by bolo zlomené alebo zvrhnuté"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "color",
+       "severity": 2,
+       "note": "nesúlad farieb na bielej časti oka, zelenkavé a šedé odlesky"
+      }
+     ],
+     "calc": 3.49
+    },
+    {
+     "name": "pravý kútik oka",
+     "img": "s4/c2.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "očné viečko a okolie sú geometricky deformované, vytvára sa dojem roztrhnutia alebo chýbajúcej geometrie"
+      },
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "okolo oka sú viditeľné neprírodné záhyby a zvrásnenia pokožky, ako by sa model prekrýval sám so sebou"
+      },
+      {
+       "view": "close_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrany očného viečka sú zubaté a neprírodné, chýba hladký prechod"
+      },
+      {
+       "view": "close_eye",
+       "where": "pokožka okolo oka",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra pokožky okolo oka je rozmazaná, smerom k čelu sa prejavuje ako rozmazaný šmúh"
+      },
+      {
+       "view": "close_eye",
+       "where": "očné viečko",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný ostrý prechod medzi horným a dolným viečkom, ako by boli dva samostatné objekty"
+      }
+     ],
+     "calc": 3.15
+    },
+    {
+     "name": "ľavý kútik oka",
+     "img": "s4/c3.jpg",
+     "judge": 7.0,
+     "defects": [
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "spodné viečko a okolie oka sú geometricky deformované, zlomené a neprírodné"
+      },
+      {
+       "view": "close_eye",
+       "where": "oko",
+       "type": "geometry",
+       "severity": 3,
+       "note": "okolo oka sú viditeľné záhyby a zvrásnenia pokožky, ktoré vyzerali by ako zlomené alebo zvrhnuté"
+      },
+      {
+       "view": "close_eye",
+       "where": "pokožka",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrené a rozmazané textúry okolo oka, zvlášť v hornej časti"
+      },
+      {
+       "view": "close_eye",
+       "where": "pokožka",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé, neprírodné škvrny pod okom, pripomínajúce modriny alebo špinu"
+      },
+      {
+       "view": "close_eye",
+       "where": "pokožka",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné hrany a prechodové škvrny medzi textúrami na tvári"
+      }
+     ],
+     "calc": 3.15
+    },
+    {
+     "name": "nos zdola",
+     "img": "s4/c4.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "Front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 3,
+       "note": "Geometrické zvrásnenie a nesúlad textúry v oblasti nosa"
+      },
+      {
+       "view": "Front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 3,
+       "note": "Rozostrené a nesúrodne vykreslené očné viečka a pohľad"
+      },
+      {
+       "view": "Front",
+       "where": "tvár",
+       "type": "smear",
+       "severity": 2,
+       "note": "Rozmazané textúry na tvári, zvlášť okolo nosa a úst"
+      },
+      {
+       "view": "Front",
+       "where": "ústa",
+       "type": "seam",
+       "severity": 2,
+       "note": "Viditeľné prechody a nesúlad farby na spodnej púpovej hranici"
+      },
+      {
+       "view": "Front",
+       "where": "čelo",
+       "type": "blotch",
+       "severity": 2,
+       "note": "Neprírodné tmavé škvrny na čele, ako špinavé skvrny"
+      },
+      {
+       "view": "Front",
+       "where": "tvár",
+       "type": "color",
+       "severity": 1,
+       "note": "Nerovnomerné odtiene pleti, najmä na tvári a brade"
+      }
+     ],
+     "calc": 5.26
+    },
+    {
+     "name": "ústa",
+     "img": "s4/c5.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup",
+       "where": "ústa",
+       "type": "smear",
+       "severity": 3,
+       "note": "textúra pery je rozmazaná a neprírodná, stráca detaily"
+      },
+      {
+       "view": "closeup",
+       "where": "pokožka okolo úst",
+       "type": "blotch",
+       "severity": 2,
+       "note": "nepravidelné tmavé škvrny, vyzerajú ako špinavé skvrny"
+      },
+      {
+       "view": "closeup",
+       "where": "pokožka",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné farebné prechody a škvrny, ako by boli zlúčené textúry"
+      }
+     ],
+     "calc": 3.32
+    },
+    {
+     "name": "pravé ucho a líce",
+     "img": "s4/c6.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra ucha je rozmazaná, chýba detailná štruktúra"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 1,
+       "note": "hranice medzi kožou a vlásami majú schodovitý efekt"
+      }
+     ],
+     "calc": 4.8
+    },
+    {
+     "name": "ľavé ucho a líce",
+     "img": "s4/c7.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 4.81
+    },
+    {
+     "name": "pravá čeľusť",
+     "img": "s4/c8.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.42
+    },
+    {
+     "name": "ľavá čeľusť",
+     "img": "s4/c9.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "closeup_neck",
+       "where": "krk",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra na krku má zrnitý a rozostrený vzhľad, ako by bola nesprávne projekovaná"
+      },
+      {
+       "view": "closeup_neck",
+       "where": "košeľa",
+       "type": "jagged",
+       "severity": 1,
+       "note": "hranica medzi košeľou a krkom má viditeľné schodiskovité zubaté okraje"
+      }
+     ],
+     "calc": 3.43
+    }
+   ],
+   "views": [
+    {
+     "name": "spredu",
+     "img": "s4/o0.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný horizontálny prechod textúry na čele"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubatý okraj brady pri prechode na oblek"
+      },
+      {
+       "view": "front",
+       "where": "uši",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnené alebo zlomené geometrie uší"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod medzi kožou a golierom"
+      }
+     ]
+    },
+    {
+     "name": "zľava 45°",
+     "img": "s4/o1.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný zvislý prechod textúry na čele"
+      },
+      {
+       "view": "front",
+       "where": "uši",
+       "type": "geometry",
+       "severity": 2,
+       "note": "ušný lalôčok má neprírodný tvar, zlomený okraj"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi kožou a golierom"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "horné viečko má príliš ostrý tvar, chýba detail"
+      }
+     ]
+    },
+    {
+     "name": "sprava 45°",
+     "img": "s4/o2.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "main",
+       "where": "tvár",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi textúrou pleti a vlásňami na čele"
+      },
+      {
+       "view": "main",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "neprirodzený lesk a hraničný prechod na spodnom viečku"
+      },
+      {
+       "view": "main",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 1,
+       "note": "mierne schodiskovité okraje medzi kožou a golierom"
+      },
+      {
+       "view": "main",
+       "where": "vlasy",
+       "type": "geometry",
+       "severity": 1,
+       "note": "plochý, neprírodný prechod na čelovej hranici vlasov"
+      }
+     ]
+    },
+    {
+     "name": "zdola",
+     "img": "s4/o3.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "tvár",
+       "type": "seam",
+       "severity": 3,
+       "note": "viditeľné prechody medzi textúrami na tvári, škodí realistike"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "nos má neprírodné zvlnenie, nie je hladký"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "očné biele sú príliš rovnaké, bez detailov, vyzerajú ako ploché"
+      },
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrenie textúry na čele, zvlášť pri pohľade zhora"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé skvrny na brade, vyzerajú ako špinavé alebo poškodené"
+      },
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "color",
+       "severity": 1,
+       "note": "náhle zmena farby medzi tvárou a krkom, neprírodný prechod"
+      },
+      {
+       "view": "front",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi vlasy a pokožkou, chýba antialiasing"
+      },
+      {
+       "view": "front",
+       "where": "očné viečka",
+       "type": "eye",
+       "severity": 1,
+       "note": "viečka sú príliš ploché, chýba im objem a detaily"
+      }
+     ]
+    },
+    {
+     "name": "ľavý profil",
+     "img": "s4/o4.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "uši",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometria ucha je zjednodušená a neprírodná, chýba detail"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom, mierne nesúrodý tón"
+      },
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "smear",
+       "severity": 1,
+       "note": "mierne rozmazané textúry na tvári, najmä okolo čela a lície"
+      },
+      {
+       "view": "side",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "očné viečko a okraj oka majú neprírodný tvar, mierne zlomené"
+      }
+     ]
+    },
+    {
+     "name": "pravý profil",
+     "img": "s4/o5.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "smear",
+       "severity": 2,
+       "note": "textúra tváre má jemné rozmazané stopy, najmä okolo lície"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný jemný farebný prechod medzi kožou a golierom"
+      },
+      {
+       "view": "side",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "očné biele je trochu príliš hladké, chýba detailná textúra"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "ucho má mierne neprírodný tvar, mierne zvlnené okraje"
+      }
+     ]
+    },
+    {
+     "name": "zozadu zľava",
+     "img": "s4/o6.jpg",
+     "judge": 2.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom, mierne nesúrodé osvetlenie"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zjednodušená geometria ucha, chýbajú drobné detaily"
+      }
+     ]
+    },
+    {
+     "name": "zozadu sprava",
+     "img": "s4/o7.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi kožou a oblekom"
+      },
+      {
+       "view": "back",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "neprírodný tvar ucha, plochý"
+      },
+      {
+       "view": "back",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubatý prechod medzi vlasy a kožou"
+      },
+      {
+       "view": "back",
+       "where": "koža",
+       "type": "blotch",
+       "severity": 1,
+       "note": "nepravidelné zafarbenie na spodnej časti krku"
+      }
+     ]
+    }
+   ],
+   "img": {
+    "overall": "s4/overall.jpg",
+    "close": "s4/close.jpg",
+    "uv": "s4/uv.jpg"
+   }
+  },
+  {
+   "id": "x4",
+   "title": "Kontrola: bez úprav za behu",
+   "what": "Tá istá busta ako „Retuš“, ale bez úprav za behu (warp tváre, nozdry, uši, evenSkin, emisívna pleť, vlasy, oblek, skryté obočie): ukazuje, čo z výsledku robí hra a čo textúra.",
+   "glb": "/models/busts/meciar.glb",
+   "raw": true,
+   "at": "2026-12-20T19:14:41-08:00",
+   "likeness": {
+    "mean": 0.168,
+    "per_view": {
+     "0": 0.179,
+     "30": 0.11,
+     "-30": 0.17,
+     "55": 0.174,
+     "-55": 0.208
+    }
+   },
+   "broken": {
+    "judge": 3.9,
+    "judge_views": 3.6,
+    "judge_close": 4.2,
+    "calc": {
+     "overall": {
+      "blotch": 3.35,
+      "streak": 4.51,
+      "seam": 3.64,
+      "total": 3.83
+     },
+     "close": {
+      "blotch": 2.26,
+      "streak": 6.39,
+      "seam": 1.56,
+      "total": 3.4
+     },
+     "per_close": [
+      5.45,
+      2.32,
+      3.21,
+      3.11,
+      3.04,
+      2.97,
+      3.92,
+      3.94,
+      2.3,
+      3.02
+     ]
+    }
+   },
+   "close": [
+    {
+     "name": "pravé oko",
+     "img": "x4/c0.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 3,
+       "note": "ostre zubaté okraje viečok a mihalníc, neprírodné štruktúry"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očná duhovka",
+       "type": "geometry",
+       "severity": 3,
+       "note": "duhovka má nepravidelný tvar, zvislé záhyby a zlomené okraje"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné biele",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrené a roztiahnuté textúry okolo zornice, záblesky sú neprírodné"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očný oblúk",
+       "type": "geometry",
+       "severity": 2,
+       "note": "geometrické záhyby a zárezy v koži okolo oka, neprírodné zvrásnenie"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné mihalnice",
+       "type": "jagged",
+       "severity": 2,
+       "note": "mihalnice sú zlomené, nepravidelné, niektoré končia v polovici"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očný vek",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné zlomy a prechodové čiary na vnútornom veku"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očná časť",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé skvrny a záplavy okolo oka, pôsobia ako škvrny alebo zápal"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očná duhovka",
+       "type": "color",
+       "severity": 2,
+       "note": "neprírodné farebné prechody a záblesky v duhovke"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očná časť",
+       "type": "other",
+       "severity": 1,
+       "note": "textúra kože má neprírodné zrnitosť a záplavy, ako by bola vykreslená"
+      }
+     ],
+     "calc": 5.45
+    },
+    {
+     "name": "ľavé oko",
+     "img": "x4/c1.jpg",
+     "judge": 8.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "jagged",
+       "severity": 3,
+       "note": "ostre zubaté okraje viečok a mihalníc, neprírodné štruktúry"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očná duhovka",
+       "type": "geometry",
+       "severity": 3,
+       "note": "duhovka má nepravidelný tvar, zjavne deformovaná"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné biele",
+       "type": "smear",
+       "severity": 2,
+       "note": "rozostrené a rozmazané textúry okolo zornice"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "eye",
+       "severity": 2,
+       "note": "chýbajúce alebo nesprávne vykreslené mihalnice na spodnom viečku"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné okolie",
+       "type": "blotch",
+       "severity": 2,
+       "note": "neprírodné tmavé škvrny pod okom, pôsobia ako škvrny alebo modriny"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné viečko",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľné hrany a prechod medzi textúrami na viečkach"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné okolie",
+       "type": "color",
+       "severity": 1,
+       "note": "neprirodzené odstíny pleti okolo oka, nezhodujú sa s okolitou pokožkou"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očné okolie",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnená alebo zvlnená pokožka okolo oka, neprírodná topológia"
+      }
+     ],
+     "calc": 2.32
+    },
+    {
+     "name": "pravý kútik oka",
+     "img": "x4/c2.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.21
+    },
+    {
+     "name": "ľavý kútik oka",
+     "img": "x4/c3.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "eye",
+       "severity": 3,
+       "note": "neprírodná, nesúrodá textúra oka a viečok, zlomené očné viečko"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "oko",
+       "type": "smear",
+       "severity": 3,
+       "note": "rozostrená textúra okolo oka, záplava farby"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "očný oblúk",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté, schodovité okraje očných chĺpkov"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "blotch",
+       "severity": 2,
+       "note": "neprírodné tmavé škvrny pod okom"
+      },
+      {
+       "view": "closeup_eye",
+       "where": "koža",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod na koži pod okom"
+      }
+     ],
+     "calc": 3.11
+    },
+    {
+     "name": "nos zdola",
+     "img": "x4/c4.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "neprirodzené zvlnenie povrchu okolo nosa"
+      },
+      {
+       "view": "front",
+       "where": "tvár",
+       "type": "blotch",
+       "severity": 2,
+       "note": "červené škvrny na tvári, vyzerajú ako chyba textúry"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "neprírodné záblesky v očnom biele, závesné okraje"
+      },
+      {
+       "view": "front",
+       "where": "pokožka",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemné prechody farieb na tvári, viditeľné pri zväčšení"
+      },
+      {
+       "view": "front",
+       "where": "brvá",
+       "type": "jagged",
+       "severity": 1,
+       "note": "hrany vlasov brv sú zubaté, chýba antialiasing"
+      }
+     ],
+     "calc": 3.04
+    },
+    {
+     "name": "ústa",
+     "img": "x4/c5.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup",
+       "where": "nos",
+       "type": "smear",
+       "severity": 3,
+       "note": "textúra nosa je rozťažená a rozmazaná, stráca detaily"
+      },
+      {
+       "view": "closeup",
+       "where": "tvár",
+       "type": "blotch",
+       "severity": 2,
+       "note": "červené škvrny na tvári, vyzerajú ako škvrny alebo poškodenie textúry"
+      },
+      {
+       "view": "closeup",
+       "where": "ústa",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný prechod medzi rúrkou a pokožkou, neprírodný hraničný efekt"
+      },
+      {
+       "view": "closeup",
+       "where": "pokožka",
+       "type": "geometry",
+       "severity": 2,
+       "note": "mäkké zvrásnenia pokožky sú prehnané, vyzerajú ako deformácie"
+      }
+     ],
+     "calc": 2.97
+    },
+    {
+     "name": "pravé ucho a líce",
+     "img": "x4/c6.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.92
+    },
+    {
+     "name": "ľavé ucho a líce",
+     "img": "x4/c7.jpg",
+     "judge": 0.0,
+     "defects": [],
+     "calc": 3.94
+    },
+    {
+     "name": "pravá čeľusť",
+     "img": "x4/c8.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "closeup_neck",
+       "where": "krk",
+       "type": "geometry",
+       "severity": 3,
+       "note": "viditeľná geometrická záhyba alebo záhyb v koži, neprírodná záhyba"
+      },
+      {
+       "view": "closeup_neck",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubatý prechod medzi kožou a oblekom, nehladký okraj"
+      }
+     ],
+     "calc": 2.3
+    },
+    {
+     "name": "ľavá čeľusť",
+     "img": "x4/c9.jpg",
+     "judge": 4.0,
+     "defects": [
+      {
+       "view": "neck_closeup",
+       "where": "krk",
+       "type": "blotch",
+       "severity": 3,
+       "note": "tmavá, neprírodná škvrna na krku, vyzerá ako špinavá alebo poškodená textúra"
+      },
+      {
+       "view": "neck_closeup",
+       "where": "krk",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný zlom v textúre alebo normále na strane krku, tvorí umelý prechod"
+      },
+      {
+       "view": "neck_closeup",
+       "where": "košeľa",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubatý, schodovitý okraj košele pri kontakte s pokožkou"
+      }
+     ],
+     "calc": 3.02
+    }
+   ],
+   "views": [
+    {
+     "name": "spredu",
+     "img": "x4/o0.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "krk",
+       "type": "hole",
+       "severity": 3,
+       "note": "koža vyčuľuje cez oblek, viditeľné škriatky a zlomené geometrie"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "zorničky sú ploché, bez hĺbky, neprírodné odlesky"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 2,
+       "note": "nos má neprírodné zvlnenie, záhyby sú prehnané a nekonzistentné"
+      },
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľná farebná hranica medzi bradou a krkom"
+      },
+      {
+       "view": "front",
+       "where": "vlasy",
+       "type": "jagged",
+       "severity": 2,
+       "note": "hrany vlasov sú schodiskovité, bez antialiasingu"
+      },
+      {
+       "view": "front",
+       "where": "košeľa",
+       "type": "geometry",
+       "severity": 2,
+       "note": "kravata a golier majú zvrásnené, nesúrodé tvary"
+      },
+      {
+       "view": "front",
+       "where": "tvár",
+       "type": "blotch",
+       "severity": 1,
+       "note": "tmavé škvrny pod očami, vyzerajú ako škvrny, nie tieň"
+      },
+      {
+       "view": "front",
+       "where": "čelo",
+       "type": "smear",
+       "severity": 1,
+       "note": "textúra čela je mierne roztiahnutá, záhyby sú neprírodné"
+      }
+     ]
+    },
+    {
+     "name": "zľava 45°",
+     "img": "x4/o1.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "hole",
+       "severity": 3,
+       "note": "viditeľné preniknutie kože cez oblečenie"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "geometry",
+       "severity": 3,
+       "note": "geometrický záhyb alebo zárez v oblasti krku"
+      },
+      {
+       "view": "side",
+       "where": "oči",
+       "type": "eye",
+       "severity": 2,
+       "note": "neprirodzený tvar alebo textúra očného viečka"
+      },
+      {
+       "view": "side",
+       "where": "vlasová čiara",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubatý prechod vlasov na čele"
+      },
+      {
+       "view": "side",
+       "where": "košeľa",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný šev alebo náhly prechod farby na golieri"
+      },
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "blotch",
+       "severity": 1,
+       "note": "malá tmavšia skvrna na tvári, neprírodná"
+      },
+      {
+       "view": "side",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnený alebo zlomený tvar nosa"
+      },
+      {
+       "view": "side",
+       "where": "uši",
+       "type": "geometry",
+       "severity": 1,
+       "note": "neprirodzený tvar ucha, mierne zlomený"
+      }
+     ]
+    },
+    {
+     "name": "sprava 45°",
+     "img": "x4/o2.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "tvár",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny na brade a pod okom, vyzerajú ako špinavé skvrny"
+      },
+      {
+       "view": "front",
+       "where": "košeľa",
+       "type": "jagged",
+       "severity": 1,
+       "note": "zubaté okraje límečka pri krku"
+      },
+      {
+       "view": "front",
+       "where": "oko",
+       "type": "eye",
+       "severity": 1,
+       "note": "mierne nesúrodé očné viečka, neprírodný tvar"
+      }
+     ]
+    },
+    {
+     "name": "zdola",
+     "img": "x4/o3.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "front",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavé škvrny na brade, vyzerajú ako špinavé skvrny"
+      },
+      {
+       "view": "front",
+       "where": "nos",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod na hrbte nosa, pôsobí ako šv"
+      },
+      {
+       "view": "front",
+       "where": "oči",
+       "type": "eye",
+       "severity": 1,
+       "note": "očné biele sú príliš rovnaké, chýba detailná textúra"
+      }
+     ]
+    },
+    {
+     "name": "ľavý profil",
+     "img": "x4/o4.jpg",
+     "judge": 6.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "hole",
+       "severity": 3,
+       "note": "viditeľná diera v koži pod límcovou štruktúrou"
+      },
+      {
+       "view": "side",
+       "where": "límec",
+       "type": "geometry",
+       "severity": 3,
+       "note": "zubaté a nespojené hrany límca, zlomená geometria"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 2,
+       "note": "zjednodušená a neprírodná tvarová geometria ucha"
+      },
+      {
+       "view": "side",
+       "where": "tvár",
+       "type": "seam",
+       "severity": 2,
+       "note": "viditeľný farebný prechod na tvári pod okom"
+      },
+      {
+       "view": "side",
+       "where": "vlasy",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubaté okraje vlasov pri prechode na kožu"
+      },
+      {
+       "view": "side",
+       "where": "nos",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zjednodušený tvar nosa, strata detailu"
+      }
+     ]
+    },
+    {
+     "name": "pravý profil",
+     "img": "x4/o5.jpg",
+     "judge": 3.0,
+     "defects": [
+      {
+       "view": "side",
+       "where": "brada",
+       "type": "blotch",
+       "severity": 2,
+       "note": "tmavá škvrna pod bradou, vyzerá ako špinavá alebo poškodená textúra"
+      },
+      {
+       "view": "side",
+       "where": "krk",
+       "type": "seam",
+       "severity": 1,
+       "note": "jemný farebný prechod na krku, pôsobí ako nesprávne zosmierená textúra"
+      },
+      {
+       "view": "side",
+       "where": "ucho",
+       "type": "geometry",
+       "severity": 1,
+       "note": "mierne zvrásnená geometria za uchom, neprírodný tvar"
+      }
+     ]
+    },
+    {
+     "name": "zozadu zľava",
+     "img": "x4/o6.jpg",
+     "judge": 0.0,
+     "defects": []
+    },
+    {
+     "name": "zozadu sprava",
+     "img": "x4/o7.jpg",
+     "judge": 2.0,
+     "defects": [
+      {
+       "view": "back",
+       "where": "krk",
+       "type": "jagged",
+       "severity": 2,
+       "note": "zubatý prechod medzi kožou a oblekom"
+      },
+      {
+       "view": "back",
+       "where": "vlasy",
+       "type": "geometry",
+       "severity": 1,
+       "note": "malé ostré špičky na spodnej hranici vlasov"
+      }
+     ]
+    }
+   ],
+   "img": {
+    "overall": "x4/overall.jpg",
+    "close": "x4/close.jpg",
+    "uv": "x4/uv.jpg"
+   }
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-20T16:59:28-08:00",
+   "scores": {
+    "s0": [
+     0.36,
+     4.4,
+     3.57
+    ],
+    "s1": [
+     0.486,
+     4.1,
+     3.79
+    ],
+    "s2": [
+     0.479,
+     3.9,
+     3.8
+    ],
+    "s3": [
+     0.508,
+     4.6,
+     3.96
+    ],
+    "s4": [
+     0.427,
+     4.4,
+     3.77
+    ],
+    "x4": [
+     0.156,
+     4.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "at": "2026-12-20T19:14:41-08:00",
+   "scores": {
+    "s0": [
+     0.371,
+     4.1,
+     3.64
+    ],
+    "s1": [
+     0.484,
+     3.8,
+     3.86
+    ],
+    "s2": [
+     0.484,
+     3.6,
+     3.84
+    ],
+    "s3": [
+     0.498,
+     4.4,
+     4.0
+    ],
+    "s4": [
+     0.463,
+     4.1,
+     3.85
+    ],
+    "x4": [
+     0.168,
+     3.9,
+     3.4
+    ]
+   }
+  }
+ ]
+}

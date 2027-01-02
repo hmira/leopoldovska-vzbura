@@ -1,0 +1,11 @@
+{
+ "Walk": 0.4507,
+ "WalkSwagger": 1.3962,
+ "WalkHeavy": 0.4723,
+ "WalkOld": 0.6878,
+ "WalkLimp": 1.4605,
+ "WalkBrisk": 2.1473,
+ "WalkBack": 1.7573,
+ "Run": 1.8257,
+ "BackOff": 1.4978
+}

@@ -1,0 +1,143 @@
+{
+ "note": "Starter: rodené slovenské hlasy z knižnice ElevenLabs, model eleven_v4, jazyk sk. A pokojne, B rozkaz, C výkrik v boji. Vyber hlas pre každú postavu.",
+ "lines": {
+  "a": "Pali, pozri sa tam vpredu, ten dym nad strechami. To je Hrad.",
+  "b": "Kým nepríde, cvičíte na dvore bloku C. Zadržať, nie zbiť. Jasné?",
+  "c": "Na zem! Ruky za hlavu! Okamžite, lebo strieľam!"
+ },
+ "voices": {
+  "x": "eleven_v4"
+ },
+ "configs": [
+  {
+   "id": "tibor",
+   "label": "Tibor · starší, hlboký, západ",
+   "voice_id": "cplwxUXg1o6YMGPOYRbt",
+   "takes": {
+    "x-a": "models/voice/cast/tibor-a.mp3",
+    "x-b": "models/voice/cast/tibor-b.mp3",
+    "x-c": "models/voice/cast/tibor-c.mp3"
+   }
+  },
+  {
+   "id": "juraj",
+   "label": "Juraj · sebavedomý, nižší",
+   "voice_id": "YFuubNpqt7R79QfFQslw",
+   "takes": {
+    "x-a": "models/voice/cast/juraj-a.mp3",
+    "x-b": "models/voice/cast/juraj-b.mp3",
+    "x-c": "models/voice/cast/juraj-c.mp3"
+   }
+  },
+  {
+   "id": "tomas",
+   "label": "Tomáš H · sebavedomý, TV",
+   "voice_id": "4t8KB4zQBYNMJ6SS6Wq2",
+   "takes": {
+    "x-a": "models/voice/cast/tomas-a.mp3",
+    "x-b": "models/voice/cast/tomas-b.mp3",
+    "x-c": "models/voice/cast/tomas-c.mp3"
+   }
+  },
+  {
+   "id": "rastislav",
+   "label": "Rastislav · stredný vek",
+   "voice_id": "eDJf0GpIpTn83RQxRVGh",
+   "takes": {
+    "x-a": "models/voice/cast/rastislav-a.mp3",
+    "x-b": "models/voice/cast/rastislav-b.mp3",
+    "x-c": "models/voice/cast/rastislav-c.mp3"
+   }
+  },
+  {
+   "id": "richard",
+   "label": "Richard · stredný vek, jasný",
+   "voice_id": "T4CPtAHlrClEH8iCFo2h",
+   "takes": {
+    "x-a": "models/voice/cast/richard-a.mp3",
+    "x-b": "models/voice/cast/richard-b.mp3",
+    "x-c": "models/voice/cast/richard-c.mp3"
+   }
+  },
+  {
+   "id": "dusan",
+   "label": "Dušan · pokojný rozprávač",
+   "voice_id": "5wX6BPiNfXvFj6d0MzVa",
+   "takes": {
+    "x-a": "models/voice/cast/dusan-a.mp3",
+    "x-b": "models/voice/cast/dusan-b.mp3",
+    "x-c": "models/voice/cast/dusan-c.mp3"
+   }
+  },
+  {
+   "id": "robert",
+   "label": "Róbert · pokojný",
+   "voice_id": "6rk8rlIOhttOJJKu51QC",
+   "takes": {
+    "x-a": "models/voice/cast/robert-a.mp3",
+    "x-b": "models/voice/cast/robert-b.mp3",
+    "x-c": "models/voice/cast/robert-c.mp3"
+   }
+  },
+  {
+   "id": "jaro",
+   "label": "Jaro · neutrálny",
+   "voice_id": "DXwrzy2wtKORwDTbsMwk",
+   "takes": {
+    "x-a": "models/voice/cast/jaro-a.mp3",
+    "x-b": "models/voice/cast/jaro-b.mp3",
+    "x-c": "models/voice/cast/jaro-c.mp3"
+   }
+  },
+  {
+   "id": "andrej",
+   "label": "Andrej · vyvážený",
+   "voice_id": "bYqmvVkXUBwLwYpGHGz3",
+   "takes": {
+    "x-a": "models/voice/cast/andrej-a.mp3",
+    "x-b": "models/voice/cast/andrej-b.mp3",
+    "x-c": "models/voice/cast/andrej-c.mp3"
+   }
+  },
+  {
+   "id": "lister",
+   "label": "Lister · rozhlasový",
+   "voice_id": "OjH3kd1hF4veZngfTzH0",
+   "takes": {
+    "x-a": "models/voice/cast/lister-a.mp3",
+    "x-b": "models/voice/cast/lister-b.mp3",
+    "x-c": "models/voice/cast/lister-c.mp3"
+   }
+  },
+  {
+   "id": "matus",
+   "label": "Matúš · hlboký, charizmatický",
+   "voice_id": "vIM1QkIBjuLR9bZWoBj3",
+   "takes": {
+    "x-a": "models/voice/cast/matus-a.mp3",
+    "x-b": "models/voice/cast/matus-b.mp3",
+    "x-c": "models/voice/cast/matus-c.mp3"
+   }
+  },
+  {
+   "id": "martin",
+   "label": "Martin · východ",
+   "voice_id": "vDsYEDLGOSpA5tM21hus",
+   "takes": {
+    "x-a": "models/voice/cast/martin-a.mp3",
+    "x-b": "models/voice/cast/martin-b.mp3",
+    "x-c": "models/voice/cast/martin-c.mp3"
+   }
+  },
+  {
+   "id": "daniel",
+   "label": "Daniel · mladší, čistá slovenčina",
+   "voice_id": "Dof3TAuZ495JeVxdyxoQ",
+   "takes": {
+    "x-a": "models/voice/cast/daniel-a.mp3",
+    "x-b": "models/voice/cast/daniel-b.mp3",
+    "x-c": "models/voice/cast/daniel-c.mp3"
+   }
+  }
+ ]
+}

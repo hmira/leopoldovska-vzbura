@@ -1,0 +1,457 @@
+<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vzbura"><link rel="manifest" href="src/app/manifest.webmanifest"><link rel="apple-touch-icon" href="src/app/icon-180.png"></head><body>
+<title>Leopoldovská vzbura</title>
+<script>(() => { const l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d1114'/%3E%3Cpath d='M5 24V8h5v11.5h8.5V24H5zm15.5-16h6.5v3.5h-6.5V8zm0 6.2h6.5v3.5h-6.5v-3.5zm0 6.3h6.5V24h-6.5v-3.5z' fill='%23f0b232'/%3E%3C/svg%3E"; document.head.appendChild(l); })();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+/* Full-bleed WebGL scene with a tactical HUD on the edges; a title card on the left before deploy. Single dark look by choice. */
+:root {
+  --night: #0d1114;
+  --steel: #1a2227;
+  --panel: rgba(13, 17, 20, .62);
+  --fog: #9aa4ab;
+  --paper: #ebe6da;
+  --hazard: #f0b232;
+  --rust: #d8643a;
+  --ok: #8fc46a;
+  --mate: #6fb2e6;
+  --line: rgba(235, 230, 218, .16);
+  --display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--night); color: var(--paper); font-family: var(--mono); }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+body.playing.overhead #game { cursor: none; }
+kbd { font: inherit; font-size: 10px; color: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 4px; border-radius: 2px; background: rgba(235, 230, 218, .06); }
+
+.hud { position: fixed; inset: 0; pointer-events: none; font-size: 12px; letter-spacing: .04em; opacity: 0; transition: opacity .35s; }
+body.playing .hud { opacity: 1; }
+body.nohud .hud { opacity: 0 !important; pointer-events: none !important; }
+#hudToast { position: fixed; left: 50%; bottom: calc(134px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 6px); z-index: 45; pointer-events: none; padding: 6px 13px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--paper); border-left: 2px solid var(--hazard); max-width: min(440px, calc(100vw - 32px)); text-align: center; opacity: 0; transition: opacity .26s ease-out, transform .26s ease-out; }
+#hudToast.on { opacity: 1; transform: translate(-50%, 0); }
+body.touch #hudToast { bottom: calc(226px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 24px); }
+#fadeVeil { position: fixed; inset: 0; z-index: 90; background: #070a0d; pointer-events: none; opacity: 1; transition: opacity .4s ease-out; }
+#fadeVeil.clear { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #fadeVeil { transition: none; } }
+.corner { position: absolute; display: grid; gap: 8px; }
+.tl { top: calc(16px + env(safe-area-inset-top, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); }
+.bl { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: calc(16px + env(safe-area-inset-left, 0px)); }
+.br { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); justify-items: end; }
+.tr { top: calc(16px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); justify-items: end; }
+.label { text-transform: uppercase; letter-spacing: .14em; color: var(--fog); font-size: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+.op { display: flex; align-items: baseline; gap: 10px; }
+.stamp { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; }
+.op .sub { color: var(--fog); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.obj { padding: 10px 12px; width: 250px; }
+.obj h2 { margin: 0 0 6px; font: 600 12px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--hazard); }
+.obj ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.obj li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 11px; transition: color .3s; }
+.obj li::before { content: ""; width: 9px; height: 9px; border: 1px solid var(--fog); }
+.obj li.done { color: var(--fog); text-decoration: line-through; text-decoration-color: rgba(154, 164, 171, .6); }
+.obj li.done::before { background: var(--ok); border-color: var(--ok); box-shadow: 0 0 8px rgba(143, 196, 106, .6); }
+.obj em { font-style: normal; color: var(--hazard); font-variant-numeric: tabular-nums; }
+
+.compass { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); width: 320px; display: grid; justify-items: center; gap: 1px; }
+.compass .window { position: relative; width: 100%; height: 26px; overflow: hidden; border-bottom: 1px solid rgba(235, 230, 218, .14); -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+#compassTrack { position: absolute; left: 50%; top: 0; height: 100%; will-change: transform; }
+#compassTrack span { position: absolute; top: 3px; transform: translateX(-50%); font: 600 12px var(--display); letter-spacing: .08em; text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+#compassTrack span.minor::after { content: ""; position: absolute; left: 50%; top: 3px; width: 1px; height: 6px; background: rgba(235, 230, 218, .42); }
+.compass .needle { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; border: 4px solid transparent; border-bottom-color: var(--paper); transform: translateX(-50%); opacity: .75; }
+#compassMate { position: absolute; left: 50%; bottom: 2px; width: 7px; height: 7px; margin-left: -3.5px; background: var(--mate); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+#compassObj { position: absolute; left: 50%; top: 1px; width: 8px; height: 6px; margin-left: -4px; background: var(--hazard); clip-path: polygon(50% 100%, 0 0, 100% 0); filter: drop-shadow(0 0 3px rgba(240, 178, 50, .75)); }
+#compassDeg { font-size: 9px; letter-spacing: .12em; color: var(--fog); font-variant-numeric: tabular-nums; text-shadow: 0 1px 2px rgba(0, 0, 0, .9); }
+
+.stats { font-variant-numeric: tabular-nums; color: var(--fog); padding: 8px 10px; display: grid; justify-items: end; gap: 2px; }
+.stats b { color: var(--paper); font-weight: 500; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 9px; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.chip kbd { color: var(--night); background: var(--hazard); border: 0; }
+
+#radio { position: absolute; left: calc(16px + env(safe-area-inset-left, 0px)); top: 52%; transform: translateY(-50%); margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; width: 300px; max-width: calc(100vw - 32px); }
+#radio li { padding: 6px 10px; background: var(--panel); border-left: 2px solid var(--mate); font-size: 11px; display: grid; gap: 2px; animation: rin .25s ease-out; transition: opacity .9s; }
+#radio li b { font: 600 11px var(--display); letter-spacing: .16em; color: #9ccdf0; }
+#radio li.old { opacity: 0; }
+body.bigsubs #radio { width: 350px; }
+body.bigsubs #radio li { font-size: 13.5px; padding: 8px 12px; line-height: 1.4; }
+body.bigsubs #radio li b { font-size: 13.5px; }
+body.bigsubs #tip { font-size: 13.5px; padding: 7px 14px; }
+body.bigsubs #hudToast { font-size: 13px; padding: 7px 14px; }
+body.touch.bigsubs #radio { max-width: 52vw; }
+body.touch.bigsubs #radio li { font-size: 12.5px; padding: 6px 9px; }
+@keyframes rin { from { transform: translateX(-12px); opacity: 0; } }
+
+.squad { gap: 6px; }
+.sq { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "n s" "r r" "bar bar"; column-gap: 10px; row-gap: 2px; padding: 8px 10px; width: 220px; }
+.sq b { grid-area: n; font: 700 15px var(--display); letter-spacing: .1em; }
+.sq span { grid-area: s; justify-self: end; color: var(--fog); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; align-self: center; }
+.sq em { grid-area: r; font-style: normal; color: var(--ok); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.sq .bar { grid-area: bar; height: 3px; background: var(--line); margin-top: 4px; }
+.sq .bar u { display: block; height: 100%; background: var(--paper); text-decoration: none; transition: width .15s; }
+#sq2 { border-left: 2px solid var(--mate); }
+#sq2[data-mode="hold"] em, #sq2[data-mode="goto"] em { color: var(--hazard); }
+.cmds { color: var(--fog); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; display: flex; gap: 4px 6px; align-items: center; flex-wrap: wrap; max-width: 220px; line-height: 1.45; }
+
+.weapon { padding: 10px 12px; min-width: 200px; justify-items: end; transition: border-color .2s; pointer-events: auto; cursor: pointer; }
+.weapon.low { border-color: rgba(240, 178, 50, .48); }
+.weapon.reloading { border-color: rgba(240, 178, 50, .72); }
+.weapon.reloading #ammoLabel { color: var(--hazard); }
+.ammo { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: .85; font-variant-numeric: tabular-nums; transition: color .2s; }
+#ammo { display: inline-block; will-change: transform; transition: transform .09s ease-out; }
+#ammo.kick { transform: scale(1.12) translateY(-1px); transition: none; }
+.ammo small { font-size: 20px; color: var(--fog); font-weight: 500; }
+.ammo.low { color: var(--hazard); }
+.ammo.crit { color: var(--rust); animation: ammopulse 1.1s ease-in-out infinite; }
+@keyframes ammopulse { 50% { opacity: .68; } }
+#pips { display: grid; grid-template-columns: repeat(30, 4px); gap: 2px; }
+#pips i { height: 10px; background: var(--paper); }
+#pips i.spent { background: rgba(235, 230, 218, .16); }
+.reload { width: 100%; height: 4px; background: var(--line); overflow: hidden; }
+.reload i { display: block; height: 100%; width: 0; background: var(--hazard); transition: width .05s linear; }
+.weapon.reloading .reload i { box-shadow: 0 0 8px rgba(240, 178, 50, .75); }
+
+.hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); color: var(--fog); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; max-width: calc(100vw - 520px); text-align: center; line-height: 1.45; }
+.hint span { white-space: nowrap; }
+.lockhint { position: absolute; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); padding: 6px 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; text-align: center; max-width: calc(100vw - 32px); }
+#tip { position: absolute; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 0); padding: 6px 13px; font-size: 11px; letter-spacing: .06em; color: var(--paper); border-left: 2px solid var(--hazard); max-width: min(440px, calc(100vw - 32px)); text-align: center; transition: opacity .3s ease-out, transform .3s ease-out; }
+#tip[hidden] { display: none; }
+#tip.fade { opacity: 0; transform: translate(-50%, 4px); }
+body.touch #tip { top: auto; bottom: calc(188px + env(safe-area-inset-bottom, 0px)); max-width: calc(100vw - 24px); font-size: 10.5px; }
+#dmgEdge { position: fixed; inset: 0; pointer-events: none; z-index: 35; opacity: 0; transition: opacity .65s ease-out; background: radial-gradient(circle at var(--dx, 50%) var(--dy, 50%), rgba(216, 52, 36, .55) 0%, rgba(180, 26, 18, .28) 28%, rgba(120, 12, 8, 0) 64%); }
+#dmgEdge.on { opacity: 1; transition: none; }
+#gasEdge { position: fixed; inset: 0; pointer-events: none; z-index: 34; opacity: 0; background: radial-gradient(ellipse at center, rgba(210, 218, 206, 0) 46%, rgba(198, 210, 194, .44) 84%, rgba(186, 200, 182, .62) 100%); }
+#controlsModal { position: fixed; inset: 0; z-index: 60; background: rgba(8, 11, 14, .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
+#controlsModal[hidden] { display: none; }
+.ctrlcard { max-width: 560px; width: 100%; box-sizing: border-box; max-height: min(86vh, 640px); overflow-y: auto; padding: 18px 20px; display: grid; gap: 14px; }
+.ctrlhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.ctrlhead h2 { margin: 0; font: 700 20px var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--hazard); display: flex; align-items: center; gap: 8px; }
+.ctrlhead button { font: 700 18px var(--mono); color: var(--fog); background: transparent; border: 1px solid var(--line); width: 30px; height: 30px; cursor: pointer; display: grid; place-items: center; }
+.ctrlhead button:hover { color: var(--paper); border-color: var(--paper); }
+.ctrlhead button:focus-visible, .set input[type=range]:focus-visible, #brief button:focus-visible, #brief a:focus-visible, #banner a:focus-visible, #banner button:focus-visible { outline: 2px solid var(--hazard); outline-offset: 2px; }
+.ctrlgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.ctrlgrp { display: grid; gap: 5px; align-content: start; }
+.ctrlgrp h3 { margin: 0 0 2px; font: 600 12px var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--paper); }
+.ctrlgrp div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 11px; color: var(--fog); border-bottom: 1px solid rgba(235, 230, 218, .06); padding-bottom: 3px; }
+.ctrlgrp span:last-child { text-align: right; }
+.ctrltouch { display: none; gap: 8px; font-size: 11.5px; color: var(--fog); line-height: 1.5; }
+.ctrltouch b { color: var(--paper); font-weight: 500; }
+body.touch .ctrlgrid { display: none; }
+body.touch .ctrltouch { display: grid; }
+@media (max-width: 520px) { .ctrlgrid { grid-template-columns: 1fr; } .ctrlcard { padding: 14px 14px; } }
+.obj li.active { color: var(--paper); }
+.obj li.active::before { border-color: var(--hazard); box-shadow: 0 0 6px rgba(240, 178, 50, .45); }
+.ghostbtn { font: 700 15px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--fog); background: transparent; border: 1px solid var(--line); padding: 8px 14px 6px; cursor: pointer; }
+.ghostbtn:hover { color: var(--paper); border-color: var(--paper); }
+.ghostbtn:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.ghostbtn[hidden] { display: none; }
+
+#perf { position: fixed; top: calc(116px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); z-index: 40; pointer-events: none; padding: 8px 10px; min-width: 180px; font-size: 10.5px; font-variant-numeric: tabular-nums; display: grid; gap: 3px; color: var(--fog); }
+#perf[hidden] { display: none; }
+#perf .phead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-bottom: 2px; }
+#perf .phead b { font: 700 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
+#perf .phead kbd { font-size: 9px; }
+#perf .prow { display: flex; justify-content: space-between; gap: 12px; }
+#perf .prow b { color: var(--paper); font-weight: 500; }
+#perf .prow b.gpu { max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; }
+#perf .prow b.ok { color: var(--ok); }
+#perf .prow b.warn { color: var(--hazard); }
+#perf .prow b.bad { color: var(--rust); }
+body.level #perf { top: calc(176px + env(safe-area-inset-top, 0px)); }
+body.touch #perf { top: calc(84px + env(safe-area-inset-top, 0px)); right: max(10px, env(safe-area-inset-right, 0px)); }
+body.touch.level #perf { top: calc(168px + env(safe-area-inset-top, 0px)); }
+
+#marker { position: absolute; left: 0; top: 0; display: grid; justify-items: center; gap: 1px; margin: -30px 0 0 -40px; width: 80px; }
+#marker i { width: 10px; height: 8px; background: var(--mate); clip-path: polygon(50% 100%, 0 0, 100% 0); }
+#marker b { font: 600 11px var(--display); letter-spacing: .14em; color: #9ccdf0; text-shadow: 0 1px 3px #000; }
+#marker small { font-size: 9px; opacity: .8; text-shadow: 0 1px 3px #000; }
+#marker.edge i { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); height: 10px; }
+#ping { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 2px solid var(--mate); border-radius: 50%; animation: ping 1s ease-out infinite; }
+@keyframes ping { from { box-shadow: 0 0 0 0 rgba(111, 178, 230, .7); } to { box-shadow: 0 0 0 14px rgba(111, 178, 230, 0); } }
+
+#rec { position: absolute; top: calc(64px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: none; gap: 10px; align-items: center; font-size: 11px; letter-spacing: .12em; color: rgba(235, 230, 218, .82); text-shadow: 0 0 3px rgba(0,0,0,.9); }
+body.chestcam:not(.overhead) #rec { display: flex; }
+#rec b { color: #e0453a; animation: recblink 1s steps(1) infinite; }
+@keyframes recblink { 50% { opacity: 0; } }
+#reticle { position: absolute; left: 0; top: 0; width: 0; height: 0; --gap: 8px; transition: opacity .15s; }
+#reticle.sprint { opacity: .52; }
+#reticle.aiming i:not(.x) { background: #fff9ec; }
+#reticle i { position: absolute; background: var(--paper); box-shadow: 0 0 2px rgba(0,0,0,.9); }
+#reticle .d { width: 2px; height: 2px; left: -1px; top: -1px; }
+#reticle .n, #reticle .s { width: 2px; height: 8px; left: -1px; }
+#reticle .e, #reticle .w { height: 2px; width: 8px; top: -1px; }
+#reticle .n { top: calc(-1 * var(--gap) - 8px); }
+#reticle .s { top: var(--gap); }
+#reticle .w { left: calc(-1 * var(--gap) - 8px); }
+#reticle .e { left: var(--gap); }
+#reticle .x { width: 2px; height: 11px; left: -1px; top: -5.5px; background: var(--hazard); box-shadow: 0 0 3px rgba(0,0,0,.95); opacity: 0; transition: opacity .12s ease-out; }
+#reticle.hit .x { opacity: 1; transition: none; }
+#reticle .x1 { transform: rotate(45deg) translateY(-10px); }
+#reticle .x2 { transform: rotate(-45deg) translateY(-10px); }
+#reticle .x3 { transform: rotate(135deg) translateY(-10px); }
+#reticle .x4 { transform: rotate(-135deg) translateY(-10px); }
+
+#banner { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); text-align: center; padding: 16px 26px; animation: bin .5s ease-out; pointer-events: auto; display: grid; gap: 6px; justify-items: center; max-width: calc(100vw - 32px); }
+#banner[hidden] { display: none; }
+#banner .next-btn:not(.alt), #banner .next-btn:not(.alt):hover { background: var(--hazard); color: var(--night); }   /* one clear way on, the rest quiet */
+#banner .next-btn.alt { background: none; border-color: var(--line); }
+#banner b { display: block; font: 800 34px var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--ok); }
+#banner span { color: var(--fog); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+#banner .bstats { color: var(--paper); font-size: 11.5px; letter-spacing: .08em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+#banner .bactions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.nextbtn { display: inline-flex; align-items: center; gap: 6px; font: 700 15px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); background: rgba(143, 196, 106, .16); border: 1px solid var(--ok); padding: 8px 16px 6px; text-decoration: none; cursor: pointer; }
+.nextbtn:hover { background: var(--ok); color: var(--night); }
+.nextbtn.alt { background: rgba(240, 178, 50, .14); border-color: var(--hazard); }
+.nextbtn.alt:hover { background: var(--hazard); color: var(--night); }
+.nextbtn:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.nextbtn[hidden] { display: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+@keyframes bin { from { opacity: 0; transform: translate(-50%, -10px); } }
+
+/* ───── title card ───── */
+#brief { position: fixed; inset: 0; z-index: 48; display: grid; align-items: start; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-top: max(20px, env(safe-area-inset-top, 0px)); padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(90deg, rgba(13, 17, 20, .95) 0, rgba(13, 17, 20, .82) 470px, rgba(13, 17, 20, .05) 100%); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+body.playing #brief { display: none; }
+.card { max-width: 440px; width: 100%; box-sizing: border-box; margin: auto 0; display: grid; gap: 15px; padding-left: clamp(0px, 4vw, 52px); }
+.eyebrow { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--hazard); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 10vw, 112px); line-height: .82; margin: 0; letter-spacing: .02em; text-transform: uppercase; }
+.tag { margin-top: -6px; font: 500 15px var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--fog); }
+.lede { margin: 0; line-height: 1.6; font-size: 12.5px; max-width: 48ch; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 11.5px; }
+.keys dt { white-space: nowrap; }
+.keys dd { margin: 0; color: var(--fog); }
+.touchkeys, .touchonly { display: none; }
+body.touch .touchkeys { display: grid !important; }
+body.touch .deskonly { display: none; }
+body.touch .touchonly { display: inline; }
+details.settings { border-top: 1px solid var(--line); padding-top: 10px; }
+details.settings summary { cursor: pointer; font: 600 13px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--fog); }
+details.settings summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.set { display: grid; grid-template-columns: 120px 1fr 40px; align-items: center; gap: 10px; margin-top: 10px; font-size: 11px; color: var(--fog); }
+.set input[type=range] { accent-color: var(--hazard); width: 100%; }
+.setnote { margin-top: 4px; font-size: 9.5px; color: var(--fog); opacity: .82; letter-spacing: .04em; line-height: 1.4; }
+.setreset { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: flex-start; }
+.setreset button { font: 500 10.5px var(--mono); letter-spacing: .06em; color: var(--fog); background: transparent; border: 1px solid var(--line); padding: 5px 10px; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.setreset button:hover { color: var(--paper); border-color: var(--rust); }
+.setreset button.armed { color: var(--paper); background: rgba(216, 100, 58, .22); border-color: var(--rust); }
+.seg { display: flex; gap: 6px; }
+.seg button { font: 500 11px var(--mono); color: var(--fog); background: transparent; border: 1px solid var(--line); padding: 4px 10px; cursor: pointer; }
+.seg button[aria-pressed="true"] { color: var(--night); background: var(--paper); border-color: var(--paper); }
+.seg button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.load { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: center; font-size: 10.5px; color: var(--fog); letter-spacing: .1em; text-transform: uppercase; }
+#loadpct { color: var(--paper); font-variant-numeric: tabular-nums; }
+#loadbar { height: 4px; background: var(--line); grid-column: 1 / -1; overflow: hidden; }
+#loadbar i { display: block; height: 100%; width: 0; background: var(--hazard); transition: width .18s ease-out; box-shadow: 0 0 8px rgba(240, 178, 50, .45); }
+#loadSub { grid-column: 1 / -1; font-size: 9.5px; color: var(--fog); letter-spacing: .06em; text-transform: none; opacity: .88; font-variant-numeric: tabular-nums; }
+body.loaded .load { display: none; }
+#crowdLoad { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; font-size: 10px; color: var(--fog); letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+#crowdLoad[hidden] { display: none; }
+#crowdBar { height: 2px; background: var(--line); grid-column: 1 / -1; overflow: hidden; }
+#crowdBar i { display: block; height: 100%; width: 0; background: var(--mate); transition: width .2s ease-out; }
+#deploy { justify-self: start; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--night); background: var(--hazard); border: 0; padding: 12px 34px 10px; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 12px) 100%, 0 100%); }
+#deploy:disabled { background: var(--steel); color: var(--fog); cursor: progress; }
+#deploy:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.levels a { position: relative; font: 600 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--paper); text-decoration: none; border: 1px solid var(--line); padding: 7px 22px 6px 10px; display: grid; gap: 1px; min-width: 0; background: rgba(13, 17, 20, .35); transition: border-color .15s, color .15s; }
+.levels a small { font: 400 9.5px var(--mono); letter-spacing: .06em; text-transform: none; color: var(--fog); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.levels a:hover { color: var(--hazard); border-color: var(--hazard); }
+.levels a[aria-current] { color: var(--night); background: var(--paper); border-color: var(--paper); }
+.levels a[aria-current] small { color: rgba(13, 17, 20, .68); }
+.levels a.done { border-color: rgba(143, 196, 106, .55); }
+.levels a.done::after { content: "✓"; position: absolute; right: 7px; top: 6px; color: var(--ok); font-weight: 800; font-size: 12px; }
+.levels a[aria-current].done::after { color: #2b5a14; }
+.levels a:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.progstrip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--fog); }
+.progstrip b { color: var(--paper); font-weight: 500; font-variant-numeric: tabular-nums; }
+.progstrip .ok { color: var(--ok); }
+.campdone { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 11px; border: 1px solid rgba(240, 178, 50, .55); background: rgba(240, 178, 50, .12); }
+.campdone[hidden] { display: none; }
+.campdone b { font: 700 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hazard); }
+.campdone button { font: 700 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--night); background: var(--hazard); border: 0; padding: 5px 10px 4px; cursor: pointer; }
+.campdone button:hover { background: var(--paper); }
+.campdone button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.fine { font-size: 10.5px; color: var(--fog); line-height: 1.6; max-width: 54ch; margin: 0; }
+#status { color: var(--rust); }
+@media (max-width: 1040px) { .compass { width: 240px; } }
+@media (max-width: 860px) { .hint { display: none; } }
+@media (max-width: 760px) { #radio { top: auto; bottom: 210px; transform: none; } .compass { width: 180px; } }
+body.touch .compass { top: auto; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: none; width: 148px; opacity: .82; }
+body.touch #compassDeg { display: none; }
+@media (max-height: 680px) { #radio { top: auto; bottom: 196px; transform: none; } }
+@media (max-width: 640px) { .obj, .squad .cmds, #pips { display: none; } .ammo { font-size: 40px; } .sq { width: 160px; } .weapon { min-width: 0; } }
+@media (max-width: 520px) {
+  .card { gap: 12px; }
+  h1 { font-size: clamp(48px, 13vw, 64px); }
+  .set { grid-template-columns: 104px 1fr auto; gap: 8px; }
+  .seg { flex-wrap: wrap; }
+  .seg button { padding: 5px 8px; }
+  #deploy { font-size: 19px; padding: 10px 24px 8px; }
+  .nextbtn, .ghostbtn { font-size: 13.5px; padding: 7px 12px 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .hud, #radio li { transition: none; animation: none; } }
+</style>
+
+<canvas id="game" tabindex="0"></canvas>
+
+<div class="hud" aria-hidden="true">
+  <div class="corner tl">
+    <div class="op"><span class="stamp">Leopoldovská vzbura</span><span class="sub">Blok C · 08:00</span></div>
+    <section class="obj panel">
+      <h2>Výcvik</h2>
+      <ol>
+        <li data-obj="hits">Zasiahni bedňu so zásobami <em id="objHits">0/10</em></li>
+        <li data-obj="overhead">Pohľad zhora <kbd>V</kbd></li>
+        <li data-obj="hold">Prikáž SOKOLU-2 zostať <kbd>F</kbd></li>
+        <li data-obj="goto">Pošli SOKOLA-2 na miesto <kbd>G</kbd></li>
+        <li data-obj="reload">Prebi zbraň <kbd>R</kbd></li>
+      </ol>
+    </section>
+  </div>
+  <div class="compass"><div class="window"><div id="compassTrack"></div><i class="needle"></i><b id="compassMate" title="SOKOL-2"></b><b id="compassObj" title="Hlavný cieľ"></b></div><span id="compassDeg">000°</span></div>
+  <div class="corner tr">
+    <div class="stats panel"><div>Zásahy bedne <b id="hits">0</b></div><div>Presnosť <b id="acc">–</b></div></div>
+    <div class="chip panel"><span id="modeName">Cez rameno</span><kbd>V</kbd><kbd>K</kbd></div>
+  </div>
+  <ul id="radio"></ul>
+  <div class="corner bl squad">
+    <div class="sq panel" id="sq1"><b>SOKOL-1</b><span>Ty</span><em id="sq1Status">Vedieš</em><i class="bar"><u id="sq1Ammo"></u></i></div>
+    <div class="sq panel" id="sq2" data-mode="follow"><b>SOKOL-2</b><span>Parťák</span><em id="sq2Status">Pri tebe</em><i class="bar"><u id="sq2Ammo"></u></i></div>
+    <div class="cmds"><kbd>F</kbd> stoj / za mnou <kbd>G</kbd> choď, kam mierim</div>
+  </div>
+  <div class="corner br weapon panel" id="weaponPanel" title="Kliknutím alebo klávesom B prepneš režim paľby">
+    <div class="label" id="ammoLabel">vz. 58 · dávky</div>
+    <div class="ammo" id="ammoBox"><span id="ammo">30</span><small> / ∞</small></div>
+    <div id="pips"></div>
+    <div class="reload"><i id="reloadBar"></i></div>
+  </div>
+  <div class="lockhint panel" id="lockHint" hidden>Klikni a hra zachytí myš · alebo drž tlačidlo myši a ťahaj</div>
+  <div class="lockhint panel" id="interact" hidden style="bottom:22%;top:auto"></div>
+  <div class="panel" id="tip" hidden role="status" aria-live="polite"></div>
+  <div class="hint"><span><kbd>WASD</kbd> chôdza</span><span><kbd>Shift</kbd> beh</span><span><kbd>C</kbd> podrep</span><span><kbd>PTM</kbd> mierenie</span><span><kbd>E</kbd> dvere</span><span><kbd>X</kbd> vykopnúť</span><span><kbd>Q</kbd> rameno</span><span><kbd>K</kbd> hrudná kamera</span><span><kbd>M</kbd> zvuk</span></div>
+  <div id="marker"><b>SOKOL-2</b><small id="mdist">2 m</small><i></i></div>
+  <div id="ping" hidden></div>
+  <div id="rec"><b>● REC</b><span>SOKOL-1 · HRUDNÁ KAMERA</span><span id="recTime">00:00:00</span></div>
+  <div id="reticle"><i class="d"></i><i class="n"></i><i class="s"></i><i class="e"></i><i class="w"></i><i class="x x1"></i><i class="x x2"></i><i class="x x3"></i><i class="x x4"></i></div>
+  <div id="banner" class="panel" hidden><b>Výcvik splnený</b><span>Ďalej: prieskum kanála pod múrom, kým sa vyjednáva</span><div class="bstats" id="bannerStats"></div><div class="bactions"><a class="nextbtn" href="level-underground.html">Pokračovať: Kanál K-7 →</a><button type="button" class="ghostbtn" id="bannerStay">Zostať na dvore</button><button type="button" class="ghostbtn" id="bannerRestart">Zopakovať misiu</button></div></div>
+</div>
+<div id="gasEdge" aria-hidden="true"></div>
+<div id="dmgEdge" aria-hidden="true"></div>
+<div id="hudToast" class="panel" aria-live="polite"></div>
+<div id="fadeVeil" aria-hidden="true"></div>
+
+<div id="controlsModal" hidden role="dialog" aria-modal="true" aria-labelledby="ctrlTitle">
+  <div class="ctrlcard panel">
+    <div class="ctrlhead"><h2 id="ctrlTitle">Ovládanie <kbd>F1</kbd></h2><button type="button" id="ctrlClose" aria-label="Zavrieť">×</button></div>
+    <div class="ctrlgrid">
+      <section class="ctrlgrp">
+        <h3>Pohyb</h3>
+        <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Chôdza</span></div>
+        <div><span><kbd>Shift</kbd></span><span>Beh</span></div>
+        <div><span><kbd>C</kbd></span><span>Podrep zap / vyp</span></div>
+        <div><span><kbd>Medzerník</kbd></span><span>Skok / výstup</span></div>
+      </section>
+      <section class="ctrlgrp">
+        <h3>Akcia</h3>
+        <div><span><kbd>ĽTM</kbd> / <kbd>PTM</kbd></span><span>Streľba / mierenie</span></div>
+        <div><span><kbd>B</kbd></span><span>Režim paľby (dávky / jednotlivé)</span></div>
+        <div><span><kbd>R</kbd></span><span>Prebiť zbraň</span></div>
+        <div><span><kbd>E</kbd></span><span>Otvoriť dvere / okno · zastaviť krvácanie raneného</span></div>
+        <div><span><kbd>X</kbd></span><span>Kop (dvere / barikáda)</span></div>
+        <div><span><kbd>T</kbd></span><span>Slzotvorný plyn</span></div>
+      </section>
+      <section class="ctrlgrp">
+        <h3>Tím SOKOL</h3>
+        <div><span><kbd>F</kbd></span><span>Parťák: stoj / za mnou</span></div>
+        <div><span><kbd>G</kbd></span><span>Choď, kam mierim</span></div>
+      </section>
+      <section class="ctrlgrp">
+        <h3>Zobrazenie &amp; systém</h3>
+        <div><span><kbd>V</kbd> / <kbd>K</kbd> / <kbd>Q</kbd></span><span>Zhora / 1P / rameno</span></div>
+        <div><span><kbd>H</kbd></span><span>Filmový režim (bez HUD)</span></div>
+        <div><span><kbd>F3</kbd></span><span>Diagnostika výkonu</span></div>
+        <div><span><kbd>M</kbd> / <kbd>Esc</kbd></span><span>Zvuk / pauza</span></div>
+      </section>
+    </div>
+    <div class="ctrltouch">
+      <div><b>Ľavá polovica:</b> joystick. Až na okraj = beh. Potiahni nad zámok a pusti: beží sám.</div>
+      <div><b>Pravá polovica:</b> rozhliadanie ťahaním prsta, aj keď držíš streľbu.</div>
+      <div><b>Ozubené koleso</b> v menu: citlivosť, veľkosť, automatický šprint, pomoc s mierením a vlastné rozloženie tlačidiel.</div>
+    </div>
+  </div>
+</div>
+
+<aside id="perf" class="panel" hidden aria-label="Diagnostika výkonu">
+  <div class="phead"><b>Výkon</b><kbd>F3</kbd></div>
+  <div class="prow"><span>FPS</span><b id="perfFps">–</b></div>
+  <div class="prow"><span>Avg / Min</span><b id="perfMin">–</b></div>
+  <div class="prow"><span>Snímka</span><b id="perfMs">–</b></div>
+  <div class="prow"><span>CPU / Render</span><b id="perfSplit">–</b></div>
+  <div class="prow"><span>GPU ms</span><b id="perfGpuMs">–</b></div>
+  <div class="prow"><span>GPU</span><b id="perfGpu" class="gpu">–</b></div>
+  <div class="prow"><span>Render scale</span><b id="perfScale">–</b></div>
+  <div class="prow"><span>Draw calls</span><b id="perfCalls">–</b></div>
+  <div class="prow"><span>Trojuholníky</span><b id="perfTris">–</b></div>
+  <div class="prow"><span>Geom / Tex</span><b id="perfMem">–</b></div>
+  <div class="prow"><span>Režim</span><b id="perfMode">–</b></div>
+  <div class="prow"><span>Dav</span><b id="perfCrowd">–</b></div>
+  <div class="prow"><span>Kvalita</span><b id="perfQual">–</b></div>
+</aside>
+
+<div id="brief">
+  <div class="card">
+    <div class="eyebrow">Leopoldov · Kapitola 2 · Dvor</div>
+    <h1>Leopoldovská vzbura</h1>
+    <div class="tag">Zásahová jednotka · dvojica</div>
+    <p class="lede" id="briefText">28. marca 1990, ráno. V Hrade sa ešte vyjednáva, na dvore bloku C čakáte na rozkaz. Zo skladu napokon vydali samopaly vz. 58, no len na výstrahu: strieľa sa do vzduchu a do múru, nie do ľudí. Vedieš dvojicu SOKOL-1, parťák SOKOL-2 je ti v pätách. Zopakujte si základy: zasiahni bedňu so zásobami, prepni na pohľad zhora a nauč sa velieť parťákovi.</p>
+    <dl class="keys">
+      <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Chôdza · <kbd>Shift</kbd> beh · <kbd>Medzerník</kbd> skok</dd>
+      <dt><kbd>Myš</kbd></dt><dd>Rozhliadanie (cez rameno) · mierenie na kurzor (zhora)</dd>
+      <dt><kbd>ĽTM</kbd> <kbd>PTM</kbd></dt><dd>Streľba · mierenie mieridlami</dd>
+      <dt><kbd>R</kbd> <kbd>Q</kbd></dt><dd>Prebitie · druhé rameno</dd>
+      <dt><kbd>V</kbd> <kbd>Koliesko</kbd></dt><dd>Kamera cez rameno ↔ zhora · priblíženie zhora</dd>
+      <dt><kbd>C</kbd></dt><dd>Podrep zap / vyp (beh alebo skok ťa postaví)</dd>
+      <dt><kbd>K</kbd></dt><dd>Hrudná kamera (pohľad z prvej osoby) ↔ cez rameno</dd>
+      <dt><kbd>E</kbd> <kbd>X</kbd></dt><dd>Otvoriť / zavrieť dvere a okná · vykopnúť dvere, rozbiť sklo, vylomiť mreže a zábradlie (aj streľbou)</dd>
+      <dt><kbd>Pravidlo</kbd></dt><dd>Ostré náboje zraňujú aj zabíjajú. Raneného ošetríš klávesom <kbd>E</kbd>; keď väzeň zomrie, misia sa končí</dd>
+      <dt><kbd>F</kbd> <kbd>G</kbd></dt><dd>Parťák: stoj / za mnou · choď, kam mierim</dd>
+      <dt><kbd>M</kbd> <kbd>H</kbd> <kbd>F1</kbd> <kbd>F3</kbd> <kbd>Esc</kbd></dt><dd>Zvuk · skryť HUD · ovládanie · výkon · pauza</dd>
+    </dl>
+    <dl class="keys touchkeys" aria-label="Dotykové ovládanie">
+      <dt><kbd>Vľavo</kbd></dt><dd>Joystick: chôdza, až na okraj = beh. Potiahni nad zámok a pusti: beží sám</dd>
+      <dt><kbd>Vpravo</kbd></dt><dd>Ťahanie prstom = rozhliadanie, aj počas držania streľby</dd>
+      <dt><kbd>Ozubené koleso</kbd></dt><dd>Citlivosť, veľkosť a rozloženie tlačidiel</dd>
+      <dt><kbd>Zbraň</kbd></dt><dd>Ťuknutie na počítadlo nábojov prepne dávky / jednotlivé</dd>
+    </dl>
+    <details class="settings">
+      <summary>Nastavenia</summary>
+      <label class="set"><span>Citlivosť myši</span><input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"><output id="sensOut">1.00</output></label>
+      <label class="set"><span>Hlasitosť</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.8"><output id="volOut">80%</output></label>
+      <div class="set"><span>Grafika</span><div class="seg"><button type="button" data-q="high">Vysoká</button><button type="button" data-q="low">Nízka</button></div><span></span></div>
+      <div class="setnote">Nízka: 60 FPS · Vysoká: GTAO + planárne odrazy kaluží</div>
+      <div class="set"><span>Obtiažnosť</span><div class="seg"><button type="button" data-diff="normal">Bežná</button><button type="button" data-diff="hard">Realistická</button></div><span></span></div>
+      <div class="set"><span>Titulky rádia</span><div class="seg"><button type="button" data-subs="0">Bežné</button><button type="button" data-subs="1">Väčšie</button></div><span></span></div>
+      <div class="set"><span>Filmový režim (H)</span><div class="seg"><button type="button" data-cine="0">Vyp</button><button type="button" data-cine="1">Zap</button></div><span></span></div>
+      <div class="set"><span>Diagnostika (F3)</span><div class="seg"><button type="button" data-perf="0">Vyp</button><button type="button" data-perf="1">Zap</button></div><span></span></div>
+      <div class="setreset"><button type="button" id="resetProgBtn">Vynulovať postup kampane</button></div>
+    </details>
+    <div class="load" id="loadBox" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loadLabel">Načítavam dvor…</span><span id="loadpct">0%</span><div id="loadbar"><i></i></div><span id="loadSub">Sťahujem 3D modely a textúry…</span></div>
+    <div id="crowdLoad" hidden><span id="crowdLabel">Sťahujem dav väzňov</span><span id="crowdPct">0/20</span><div id="crowdBar"><i></i></div></div>
+    <div class="actions"><button id="deploy" disabled>Načítavam…</button><a id="nextLevel" class="nextbtn" href="level-underground.html" hidden>Ďalšia kapitola: Kanál K-7 →</a><button type="button" id="controlsBtn" class="ghostbtn">Ovládanie</button><button type="button" id="restartBtn" class="ghostbtn" hidden>Zopakovať misiu</button></div>
+    <div class="progstrip" id="campaignProg" aria-label="Postup kampane"><span>Kampaň</span><b id="progCount">0/9</b><span id="progBadges">Prológ · Príjazd · Dvor · Kanál K-7 · Brána · Kotolňa · Strecha · Zabarikádovaní · Vpád</span></div>
+    <div id="campDone" class="campdone" hidden><b>★ Kampaň dokončená · 28. marca 1990</b><button type="button" id="epilogueBtn">Historický epilóg →</button></div>
+    <nav class="levels" aria-label="Kapitoly kampane"><a href="level-prolog.html" data-prog="prolog"><span>0. Prológ</span><small>Televízne noviny</small></a><a href="?level=prijazd" data-level="prijazd" data-prog="arrival"><span>1. Príjazd</span><small>Hlohovská brána</small></a><a href="?" data-level="" data-prog="yard"><span>2. Dvor</span><small>Výcvik</small></a><a href="level-underground.html" data-prog="canal"><span>3. Kanál K-7</span><small>Pod múrom</small></a><a href="?level=brana" data-level="brana" data-prog="gate"><span>4. Brána</span><small>Barikáda</small></a><a href="?level=kotolna" data-level="kotolna" data-prog="boiler"><span>5. Kotolňa</span><small>Zásah</small></a><a href="level-strecha.html" data-prog="roof"><span>6. Strecha</span><small>Strecha Hradu</small></a><a href="level-chodby.html" data-prog="chodby"><span>7. Zabarikádovaní</span><small>Chodby Hradu</small></a><a href="?level=vpad" data-level="vpad" data-prog="vpad"><span>8. Vpád</span><small>Štyri poschodia</small></a></nav>
+    <script>for (const a of document.querySelectorAll('.levels [data-level]')) if (a.dataset.level === (new URLSearchParams(location.search).get('level') || '')) a.setAttribute('aria-current', 'page');</script>
+    <p class="fine"><span id="status"></span><span class="deskonly">Klávesnica a myš. </span><span class="touchonly">Dotykové ovládanie. </span>Príslušníci, zbraň a väznica sú vymodelované v Blenderi (priečinok blender/); kostra a pohyby chôdze sú zo sady Mixamo z príkladov three.js. Postavy sú vymyslené, udalosti skutočné.</p>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="src/main.js"></script>
+<script type="module" src="src/epilogue.js"></script>
+
+</body></html>

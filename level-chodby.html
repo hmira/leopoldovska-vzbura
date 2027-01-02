@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vzbura"><link rel="manifest" href="src/app/manifest.webmanifest"><link rel="apple-touch-icon" href="src/app/icon-180.png">
+<title>Leopoldovská vzbura · Zabarikádovaní</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d1114'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0b232' stroke-width='2.5'/%3E%3Cpath d='M16 4v8M16 20v8M4 16h8M20 16h8' stroke='%23ebe6da' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+/* Kapitola 7 „Zabarikádovaní“: 28. 3. 1990 večer, chodby Hradu. Same dark tactical look as the other chapters. */
+:root {
+  --night: #0d1114; --panel: rgba(13, 17, 20, .66); --fog: #9aa4ab; --paper: #ebe6da; --hazard: #f0b232;
+  --ok: #8fc46a; --bad: #e0573f; --mate: #6fb2e6; --line: rgba(235, 230, 218, .16);
+  --display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; background: #000; color: var(--paper); font-family: var(--mono); }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+kbd { font: inherit; font-size: 10px; color: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 4px; border-radius: 2px; background: rgba(235, 230, 218, .06); }
+.panel { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hud { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s; }
+body.playing .hud { opacity: 1; }
+body.playing.blaze .hud { opacity: 0; transition: opacity .12s; }
+.tl { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); left: 18px; display: grid; gap: 8px; }
+.tr { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: 18px; display: grid; gap: 8px; justify-items: end; }
+.stamp { font: 800 20px var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.sub { color: var(--fog); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.obj { padding: 10px 12px; width: 280px; }
+.obj h2 { margin: 0 0 6px; font: 600 12px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--hazard); }
+.obj ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.obj li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 11px; }
+.obj li::before { content: ""; width: 9px; height: 9px; border: 1px solid var(--fog); }
+.obj li.ok::before { background: var(--ok); border-color: var(--ok); }
+.obj li.bad { color: var(--bad); }
+.obj li.bad::before { background: var(--bad); border-color: var(--bad); }
+.obj li b { font-weight: 500; color: var(--paper); }
+.ammo { padding: 8px 12px; text-align: right; }
+.ammo .n { font: 800 26px/1 var(--display); letter-spacing: .06em; }
+.ammo .n small { font-size: 14px; color: var(--fog); }
+.ammo .st { font-size: 10px; color: var(--fog); letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
+.ammo .st.warn { color: var(--hazard); }
+#clock { padding: 6px 12px; font: 600 13px var(--display); letter-spacing: .16em; text-transform: uppercase; }
+#clock b { color: var(--hazard); }
+#cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+#cross::before, #cross::after { content: ""; position: absolute; background: rgba(235, 230, 218, .7); }
+#cross::before { left: 10px; top: 0; width: 2px; height: 22px; clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%, 0 65%, 100% 65%, 100% 100%, 0 100%); }
+#cross::after { top: 10px; left: 0; height: 2px; width: 22px; clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%); }
+#subs { position: absolute; left: 50%; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(780px, 88vw); text-align: center; display: grid; gap: 6px; }
+#subs p { margin: 0; justify-self: center; padding: 6px 12px; font-size: 14px; line-height: 1.45; background: rgba(8, 10, 12, .72); border-left: 2px solid var(--hazard); animation: subIn .25s ease-out; }
+#subs p.alarm { border-left-color: var(--bad); }
+#subs p.yell { border-left-color: var(--fog); font-style: italic; color: #d8d3c7; }
+#subs p b { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--hazard); margin-right: 8px; font-style: normal; }
+#subs p.alarm b { color: var(--bad); }
+#subs p.yell b { color: var(--fog); }
+@keyframes subIn { from { opacity: 0; transform: translateY(6px); } }
+#tip { position: absolute; left: 50%; top: calc(50% + 96px); transform: translateX(-50%); font-size: 12px; padding: 6px 12px; opacity: 0; transition: opacity .3s; white-space: nowrap; }
+#tip.on { opacity: 1; }
+#intro, #end, #pause { position: fixed; inset: 0; z-index: 40; display: grid; align-content: center; justify-items: start; padding: 0 8vw; background: linear-gradient(90deg, rgba(7, 9, 11, .94) 0%, rgba(7, 9, 11, .8) 46%, rgba(7, 9, 11, .2) 100%); }
+#intro[hidden], #end[hidden], #pause[hidden] { display: none; }
+.eyebrow { color: var(--fog); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+h1 { font: 800 clamp(38px, 6vw, 76px)/0.95 var(--display); letter-spacing: .04em; text-transform: uppercase; margin: 10px 0 14px; }
+h1 span { color: var(--hazard); }
+.lede { max-width: 580px; font-size: 13px; line-height: 1.65; color: #d8d3c7; margin: 0 0 18px; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 11px; color: var(--fog); margin: 0 0 22px; }
+.keys dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button.go, a.go { font: 700 15px var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--night); background: var(--hazard); border: 0; padding: 11px 22px; cursor: pointer; text-decoration: none; }
+button.go:disabled { opacity: .55; cursor: progress; }
+a.ghost, button.ghost { font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); border: 1px solid var(--line); padding: 10px 16px; text-decoration: none; background: none; cursor: pointer; }
+a.ghost:hover, button.ghost:hover { border-color: var(--hazard); color: var(--hazard); }
+#loadTxt { font-size: 11px; color: var(--fog); }
+#end { opacity: 0; transition: opacity 1.4s; }
+#end.on { opacity: 1; }
+#endStats { display: grid; grid-template-columns: auto auto; gap: 5px 22px; font-size: 12px; margin: 0 0 20px; }
+#endStats dt { color: var(--fog); }
+#endStats dd { margin: 0; text-align: right; }
+#endStats dd.ok { color: var(--ok); }
+#endStats dd.bad { color: var(--bad); }
+#fade { position: fixed; inset: 0; z-index: 35; background: #000; opacity: 1; pointer-events: none; transition: opacity 1.2s; }
+#fade.clear { opacity: 0; }
+#cross { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(235, 230, 218, .5); }
+#cross::before, #cross::after { display: none; }
+.vit { padding: 9px 12px; width: 190px; }
+.vit .row { display: flex; justify-content: space-between; align-items: baseline; font-size: 10px; color: var(--fog); letter-spacing: .12em; text-transform: uppercase; }
+.vit .row b { font: 800 22px/1 var(--display); color: var(--paper); letter-spacing: .04em; }
+.vit .row b small { font-size: 12px; color: var(--fog); }
+.vit .lost, .vit .lost b { color: var(--bad); }
+.vit .lost[hidden] { display: none; }
+.vit .lost.hit { animation: lost .7s; }
+@keyframes lost { 0% { background: rgba(200, 50, 30, .6); } 100% { background: none; } }
+#watch { padding: 8px 12px; width: 190px; } #watch[hidden] { display: none; }
+#watchT { font-size: 10px; color: var(--fog); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; }
+#pips { display: flex; flex-wrap: wrap; gap: 4px; }
+#pips i { width: 7px; height: 15px; background: rgba(235, 230, 218, .34); }
+#pips i.held { background: var(--mate); } #pips i.out { background: var(--ok); } #pips i.warn { background: var(--hazard); } #pips i.bad { background: var(--bad); }
+#act.fight { border-color: var(--bad); font-weight: 500; } #act.fight i { background: var(--bad); height: 5px; }
+#card { position: fixed; inset: 0; z-index: 36; display: grid; place-content: center; font: 600 20px var(--display); letter-spacing: .16em; text-transform: uppercase; text-align: center; color: var(--paper); opacity: 0; pointer-events: none; transition: opacity .8s; }
+#card.on { opacity: 1; }
+#hp { height: 6px; background: rgba(235, 230, 218, .14); margin: 6px 0 9px; }
+#hp i { display: block; height: 100%; width: 100%; background: var(--ok); transition: width .2s; }
+#hp.low i { background: var(--bad); }
+#act { position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); padding: 7px 12px 9px; font-size: 12px; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+#act.on { opacity: 1; }
+#act i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--hazard); }
+#beat { position: absolute; left: 50%; top: 27%; transform: translateX(-50%) scale(.9); font: 800 44px var(--display); letter-spacing: .08em; color: var(--fog); opacity: 0; transition: opacity .15s, transform .12s; padding: 2px 22px 4px; border-radius: 3px; background: rgba(9, 10, 9, .72); }
+#beat.on { opacity: .85; }
+#beat.go { color: #14130e; background: var(--hazard); opacity: 1; transform: translateX(-50%) scale(1.25); }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Chodby Hradu: pohľad príslušníka zásahovej jednotky"></canvas>
+<div class="hud">
+  <div class="tl">
+    <div class="panel" style="padding:8px 12px"><div class="stamp">Leopoldovská vzbura</div><div class="sub">Kapitola 7 · Zabarikádovaní · 28. 3. 1990</div></div>
+    <div class="panel obj"><h2>Chodby Hradu</h2><ol id="objs"></ol></div>
+  </div>
+  <div class="tr">
+    <div class="panel vit"><div class="row">Sily</div><div id="hp"><i></i></div><div class="row">Výbušky <b id="nades">5</b></div><div class="row">Zadržaní <b id="caught">0</b></div><div class="row lost" id="lostRow" hidden>Premárnený čas <b id="lost">0:00</b></div></div>
+    <div class="panel" id="watch" hidden><div class="row" id="watchT"></div><div id="pips"></div></div>
+  </div>
+  <div id="cross"></div>
+  <div id="beat" aria-live="polite"></div>
+  <div id="act" class="panel"><kbd id="actK">E</kbd> <span id="actT"></span><i></i></div>
+  <div id="tip" class="panel"></div>
+  <div id="subs" aria-live="polite"></div>
+</div>
+<section id="intro">
+  <div class="eyebrow">Leopoldovská vzbura · Kapitola 7 · Zásah</div>
+  <h1>Zabarikádo<span>vaní</span></h1>
+  <p class="lede">Streda 28. marca 1990, pol siedmej večer. Strecha je dobytá, no v chodbách Hradu sa ešte bránia väzni. Utekajú pred jednotkou z cely do cely, stavajú barikády z postelí a stolov a poslední sa zavreli za oceľovými dverami, ktoré sa nedajú otvoriť. Vedieš päťčlennú skupinu. Máte štíty, obušky, zásahové výbušky a čakany. Ostré náboje nie.</p>
+  <dl class="keys">
+    <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · <kbd>Shift</kbd></dt><dd>Pohyb · beh. Na veci a ležiacich sa dá stúpiť, spomalia ťa</dd>
+    <dt><kbd>medzerník</kbd></dt><dd>Skok</dd>
+    <dt>ľavé tlačidlo · <kbd>F</kbd></dt><dd>Obušok, čakan, páčidlo</dd>
+    <dt>pravé tlačidlo</dt><dd>Štít pred seba · s ľavým tlačidlom odsotí</dd>
+    <dt><kbd>R</kbd></dt><dd>Zakričať: „Na zem!“, pri vyvádzaní „Pohyb!“</dd>
+    <dt><kbd>G</kbd></dt><dd>Zásahová výbuška (podržať, pustiť = hod)</dd>
+    <dt><kbd>E</kbd></dt><dd>Spútať a prehľadať, chytiť a viesť, odovzdať kolegovi, rozobrať barikádu</dd>
+    <dt><kbd>C</kbd> · <kbd>V</kbd></dt><dd>Skrčiť sa · obraz z kamery 1990 / čistý obraz</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Pauza</dd>
+  </dl>
+  <div class="actions"><button class="go" id="start" disabled>Načítavam…</button><a class="ghost" href="./">Späť do menu</a><button class="ghost" data-cast="vyvod" disabled>Rovno na vyvádzanie</button><button class="ghost" data-cast="ulicka" disabled>Rovno do uličky</button><span id="loadTxt"></span></div>
+</section>
+<section id="pause" hidden>
+  <div class="eyebrow">Pauza</div>
+  <h1>Jednotka <span>stojí</span></h1>
+  <div class="actions"><button class="go" id="resume">Pokračovať</button><button class="ghost" id="restart">Znova od začiatku</button><a class="ghost" href="./">Menu kampane</a></div>
+</section>
+<section id="end" hidden>
+  <div class="eyebrow">28. marec 1990 · večer · Hrad</div>
+  <h1>Hrad je <span>tichý</span></h1>
+  <p class="lede">Dvere ležia aj so zárubňou na podlahe a v stene ostala diera až na tehlu. Posledných zabarikádovaných ste z dymu vyviedli po jednom, z ruky do ruky, ostatní vybehli uličkou na dvor. V Hrade je po trinástich dňoch ticho. Ostáva posledná budova, kam vzbúrenci ustúpili.</p>
+  <dl id="endStats"></dl>
+  <div class="actions"><a class="go" id="next" href="./?level=vpad">Pokračovať: Vpád do budovy →</a><button class="ghost" id="again">Zopakovať</button><a class="ghost" href="./">Menu kampane</a></div>
+</section>
+<div id="fade"></div>
+<div id="card"></div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="src/chodby.js"></script>
+</body>
+</html>

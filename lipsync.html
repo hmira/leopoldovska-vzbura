@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Lipsync lab — Audio2Face-3D · Leopoldovská vzbura</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Lokálne: python3 serve.py → http://localhost:8765/lipsync.html (prepočet v Audio2Face, návod tools/a2f/README.md).
+     Na webe (admin → tab Lipsync) ide všetko okrem prepočtu a hlavy Mark. -->
+<style>
+  :root { --bg:#111317; --panel:#181b20; --line:#2a2f37; --text:#e4e6ea; --mute:#8b93a0; --acc:#d9a441; --a2:#5fb0e8; --ok:#7bc96f; --bad:#e46a5e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.4 system-ui,-apple-system,sans-serif; height:100vh; display:grid;
+         grid-template-columns:300px 1fr 330px; grid-template-rows:auto 1fr 170px; overflow:hidden; }
+  header { grid-column:1/4; display:flex; gap:10px; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+  header h1 { font-size:14px; margin:0 10px 0 0; font-weight:600; }
+  header .sep { width:1px; height:22px; background:var(--line); }
+  select, button, input[type=number] { background:#23272e; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 9px; font:inherit; }
+  button { cursor:pointer; } button:hover { border-color:#4a525e; } button.on { background:#3a2f18; border-color:var(--acc); }
+  button:disabled { opacity:.45; cursor:default; }
+  aside { overflow:auto; padding:10px 12px; background:var(--panel); }
+  aside.l { border-right:1px solid var(--line); } aside.r { border-left:1px solid var(--line); }
+  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--mute); margin:14px 0 6px; }
+  h2:first-child { margin-top:2px; }
+  .line { padding:6px 8px; border-radius:6px; cursor:pointer; border:1px solid transparent; margin-bottom:2px; }
+  .line:hover { background:#20242b; } .line.sel { background:#262117; border-color:#5a4720; }
+  .line .who { font-size:11px; color:var(--mute); } .line .who b { color:var(--acc); font-weight:600; } .line.s2 .who b { color:var(--a2); }
+  .line .t { margin-top:1px; } .line .dirty { color:var(--bad); font-size:11px; }
+  main { position:relative; min-height:0; overflow:hidden; }
+  canvas#view { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  aside { min-height:0; }
+  #sub { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); max-width:80%; text-align:center; font-size:17px; text-shadow:0 1px 3px #000, 0 0 12px #000; pointer-events:none; }
+  #sub b { color:var(--acc); } #sub b.s2 { color:var(--a2); }
+  #hud { position:absolute; left:10px; top:8px; font:11px ui-monospace,monospace; color:var(--mute); pointer-events:none; white-space:pre; }
+  footer { grid-column:1/4; border-top:1px solid var(--line); background:var(--panel); position:relative; min-height:0; overflow:hidden; }
+  canvas#tl { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:pointer; }
+  .row { display:grid; grid-template-columns:118px 1fr 46px; gap:6px; align-items:center; margin:3px 0; }
+  .row label { color:#c4c8cf; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row label.ch { color:var(--acc); }
+  .row input[type=range] { width:100%; accent-color:var(--acc); }
+  .row output { font:11px ui-monospace,monospace; text-align:right; color:var(--mute); }
+  .row output.ch { color:var(--acc); }
+  .scope { display:flex; gap:4px; margin:4px 0 8px; } .scope button { flex:1; padding:4px 2px; font-size:12px; }
+  .note { color:var(--mute); font-size:12px; margin:6px 0; }
+  #log { font:11px ui-monospace,monospace; color:var(--mute); white-space:pre-wrap; max-height:140px; overflow:auto; background:#0e1013; border-radius:6px; padding:6px; margin-top:6px; display:none; }
+  .bars { display:grid; grid-template-columns:1fr 1fr; gap:1px 10px; font:10px ui-monospace,monospace; }
+  .bar { display:grid; grid-template-columns:96px 1fr; align-items:center; gap:4px; color:var(--mute); }
+  .bar i { display:block; height:6px; background:var(--acc); border-radius:2px; }
+  details summary { cursor:pointer; color:var(--mute); font-size:11px; text-transform:uppercase; letter-spacing:.07em; margin:14px 0 6px; }
+  .go { width:100%; margin-top:8px; padding:7px; background:#2f2614; border-color:var(--acc); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lipsync lab · Audio2Face-3D</h1>
+  <button id="play">▶ Prehrať</button>
+  <button id="all">▶▶ Všetky po rade</button>
+  <button id="loop">↻ Slučka</button>
+  <select id="speed"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select>
+  <div class="sep"></div>
+  <span style="color:var(--mute)">Pohľad</span>
+  <button data-cam="face" class="on">Tvár</button><button data-cam="mouth">Ústa</button><button data-cam="34">¾</button><button data-cam="side">Bok</button><button data-cam="both">Obaja</button>
+  <div class="sep"></div>
+  <button id="markbtn" title="Výstup A2F priamo na NVIDIA hlave „Mark“ (body), vedľa bysty — porovnanie modelu a prenosu">Mark (A2F)</button>
+  <button id="wire">Drôtený</button>
+  <span id="state" style="margin-left:auto;color:var(--mute)"></span>
+</header>
+
+<aside class="l">
+  <h2>Repliky</h2>
+  <div id="lines"></div>
+</aside>
+
+<main>
+  <canvas id="view"></canvas>
+  <div id="hud"></div>
+  <div id="sub"></div>
+</main>
+
+<aside class="r">
+  <h2>Ladenie — kam sa zmena zapíše</h2>
+  <div class="scope"><button data-scope="all" class="on">Všetky</button><button data-scope="who">Hovorca</button><button data-scope="line">Replika</button></div>
+  <div class="note" id="scopeNote"></div>
+  <div id="params"></div>
+  <button class="go" id="run" disabled>Prepočítať v Audio2Face</button>
+  <div id="log"></div>
+  <details open><summary>Váhy ARKit tvarov (teraz)</summary><div class="bars" id="bars"></div></details>
+</aside>
+
+<footer><canvas id="tl"></canvas></footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { loadBust as loadBustGLB, applyBust as poseBust, idleBust, bustLights } from './src/lipsync.js';
+import { groom } from './src/two_men.js';
+
+const $ = (s) => document.querySelector(s);
+const ROOT = new URL('.', location.href).href;           // the site root (serve.py locally, Firebase on the web)
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);   // only here: recompute, Mark
+const getJSON = (p) => fetch(ROOT + p + (p.includes('?') ? '&' : '?') + 't=' + Date.now()).then((r) => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
+
+// ───────────── the parameters (tools/a2f/params.json) ─────────────
+// [key, label, min, max, step, what it does]   — the names are the SDK's (model_config.json)
+const GROUPS = [
+  ['Vstup a emócia', [
+    ['input_strength', 'Sila vstupu', 0.3, 2.5, 0.05, 'zosilnenie zvuku pred sieťou: viac = výraznejšia artikulácia'],
+    ['emotion.fear', 'Strach', 0, 1, 0.05], ['emotion.anger', 'Hnev', 0, 1, 0.05], ['emotion.outofbreath', 'Zadýchaný', 0, 1, 0.05],
+    ['emotion.pain', 'Bolesť', 0, 1, 0.05], ['emotion.amazement', 'Úžas', 0, 1, 0.05], ['emotion.sadness', 'Smútok', 0, 1, 0.05],
+    ['emotion.grief', 'Žiaľ', 0, 1, 0.05], ['emotion.disgust', 'Znechutenie', 0, 1, 0.05], ['emotion.joy', 'Radosť', 0, 1, 0.05], ['emotion.cheekiness', 'Drzosť', 0, 1, 0.05],
+  ]],
+  ['Tvár', [
+    ['lower_face_strength', 'Sila spodnej tváre', 0, 3, 0.05, 'ústa, čeľusť, líca'],
+    ['upper_face_strength', 'Sila hornej tváre', 0, 3, 0.05, 'obočie, viečka, čelo'],
+    ['skin_strength', 'Sila kože', 0, 2.5, 0.05],
+    ['lower_face_smoothing', 'Vyhladenie spodnej', 0, 0.03, 0.0005, 'polčas exponenciálneho vyhladenia v sekundách'],
+    ['upper_face_smoothing', 'Vyhladenie hornej', 0, 0.03, 0.0005],
+    ['face_mask_level', 'Hranica horná/spodná', 0.2, 0.9, 0.01], ['face_mask_softness', 'Mäkkosť hranice', 0.001, 0.05, 0.0005],
+  ]],
+  ['Pery a čeľusť', [
+    ['lip_open_offset', 'Pootvorenie pier', -0.3, 0.3, 0.005, '+ = pery od seba aj v tichu, − = viac zovreté'],
+    ['lower_teeth_strength', 'Sila čeľuste (zuby)', 0, 3, 0.05], ['lower_teeth_height_offset', 'Zuby výška', -1, 1, 0.02], ['lower_teeth_depth_offset', 'Zuby hĺbka', -1, 1, 0.02],
+    ['tongue_strength', 'Sila jazyka', 0, 3, 0.05],
+  ]],
+  ['Oči', [
+    ['blink_interval', 'Žmurknutie každých (s)', 0, 8, 0.1, '0 = len čo urobí sieť'], ['blink_strength', 'Sila žmurknutia', 0, 1.5, 0.05],
+    ['eyelid_open_offset', 'Otvorenie viečok', -0.3, 0.3, 0.01], ['saccade_strength', 'Sakády', 0, 2, 0.05], ['eyeballs_strength', 'Pohyb očí', 0, 2, 0.05],
+  ]],
+  ['Solver (52 ARKit)', [
+    ['skin_L1regularization', 'L1 (riedkosť)', 0, 3, 0.05], ['skin_L2regularization', 'L2', 0, 3, 0.05],
+    ['skin_TemporalSmoothing', 'Časové vyhladenie', 0, 3, 0.05], ['skin_Symmetry', 'Symetria', 0, 300, 5],
+  ]],
+];
+// shapes whose solver multiplier can be tuned (previewed live, then saved by a recompute)
+const MULS = ['jawOpen', 'mouthClose', 'mouthFunnel', 'mouthPucker', 'mouthStretchLeft', 'mouthStretchRight', 'mouthRollLower', 'mouthRollUpper',
+  'mouthLowerDownLeft', 'mouthLowerDownRight', 'mouthUpperUpLeft', 'mouthUpperUpRight', 'mouthSmileLeft', 'mouthSmileRight', 'mouthPressLeft', 'mouthPressRight', 'mouthShrugLower', 'mouthShrugUpper', 'jawForward', 'browInnerUp'];
+const CURVES = [['jawOpen', '#d9a441'], ['mouthClose', '#e46a5e'], ['mouthFunnel', '#5fb0e8'], ['mouthPucker', '#a77fe0'], ['mouthStretchLeft', '#7bc96f'], ['eyeBlinkLeft', '#666e7a']];
+
+let P = null, WEB = false, index = null, scope = 'all', sel = null, busts = {}, anim = {}, dirty = new Set();
+
+const get = (o, k) => k.split('.').reduce((a, b) => a?.[b], o);
+const set = (o, k, v) => { const ks = k.split('.'); let a = o; for (const x of ks.slice(0, -1)) a = a[x] ??= {}; a[ks.at(-1)] = v; };
+const layer = (sc, line) => sc === 'all' ? P.defaults : sc === 'who' ? (P.who[line.who] ??= {}) : (P.lines[line.id] ??= {});
+function effective(line) {               // defaults ← speaker ← line (as a2f_run.params_for)
+  // on the web there is no params.json: what the data was made with, the edits of this visit over it
+  const out = structuredClone(WEB ? (anim[line.id]?.params || {}) : P.defaults);
+  for (const l of [...(WEB ? [P.defaults] : []), P.who?.[line.who] || {}, P.lines?.[line.id] || {}]) for (const [k, v] of Object.entries(l)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && typeof out[k] === 'object') Object.assign(out[k], v); else out[k] = v;
+  }
+  return out;
+}
+const changedAt = (k, line) => { for (const [sc, o] of [['line', P.lines?.[line.id]], ['who', P.who?.[line.who]]]) if (o && get(o, k) !== undefined) return sc; return null; };
+
+// ───────────── three.js ─────────────
+const canvas = $('#view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a2d33');
+bustLights(scene, renderer);
+const camera = new THREE.PerspectiveCamera(22, 1, 0.01, 20);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
+function resize() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener('resize', () => { resize(); drawTL(); });
+
+async function loadBust(name, x) {
+  const b = await loadBustGLB(ROOT, name, { bust: LOCAL ? Date.now() : '' });
+  groom(b.root, name); b.root.position.x = x; b.x = x; scene.add(b.root);
+  return b;
+}
+
+// Mark: the A2F head itself as points with the same 52 shapes (local reference, .a2f/lab)
+let mark = null;
+async function loadMark() {
+  const [meta, buf] = await Promise.all([getJSON('.a2f/lab/mark_ref.json'), fetch(ROOT + '.a2f/lab/mark_ref.bin').then((r) => r.arrayBuffer())]);
+  const n = meta.count, f = new Float32Array(buf), g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(f.subarray(0, n * 3), 3));
+  g.morphAttributes.position = meta.names.map((_, k) => new THREE.BufferAttribute(f.subarray(n * 3 * (k + 1), n * 3 * (k + 2)), 3));
+  g.morphTargetsRelative = true;
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.0016, color: '#9fd0ff', sizeAttenuation: true }));
+  pts.morphTargetInfluences = new Array(meta.names.length).fill(0); pts.morphTargetDictionary = Object.fromEntries(meta.names.map((m, i) => [m, i]));
+  pts.updateMorphTargets = () => {};
+  const grp = new THREE.Group(); grp.add(pts); scene.add(grp); grp.visible = false; pts.frustumCulled = false;
+  mark = { grp, pts, names: meta.names };
+}
+
+// ───────────── animation data ─────────────
+async function loadAnim(id) { try { anim[id] = await getJSON(`models/lipsync/${id}.json`); } catch { anim[id] = null; } return anim[id]; }
+const bustOf = (who) => busts[P.speakers[who]?.bust];
+
+function applyBust(b, a, t, line) {
+  // live preview of multipliers changed since the data was made
+  const used = a.params.skin_multipliers || {}, now = effective(line).skin_multipliers || {};
+  const byName = poseBust(b, a, t, (n, w) => { const m0 = used[n] ?? 1, m1 = now[n] ?? 1; return m0 !== m1 && m0 ? w / m0 * m1 : w; });
+  if (mark?.grp.visible && b === bustOf(line.who)) { mark.names.forEach((n, k) => { mark.pts.morphTargetInfluences[k] = byName[n] || 0; }); }
+  return byName;
+}
+const idle = idleBust;
+
+// ───────────── playback ─────────────
+const audio = new Audio(); audio.preload = 'auto';
+let playing = null, playAll = false, loop = false, decoded = {};
+const audioURL = (l) => ROOT + '.a2f/audio/' + l.file.split('/').pop();       // the cached copy of the web's mp3 (tools/a2f/a2f_run.py)
+const blobs = {};
+async function audioFor(l) {           // as a blob: serve.py has no HTTP ranges, and without them the audio cannot be scrubbed
+  if (blobs[l.id]) return blobs[l.id];
+  for (const u of [...(LOCAL ? [audioURL(l)] : []), (WEB ? ROOT : P.audio_base) + l.file]) {
+    const r = await fetch(u).catch(() => null);
+    if (r?.ok) return (blobs[l.id] = URL.createObjectURL(await r.blob()));
+  }
+  return (WEB ? ROOT : P.audio_base) + l.file;
+}
+async function play(l) {
+  await selectLine(l);
+  audio.src = await audioFor(l); audio.playbackRate = +$('#speed').value; audio.currentTime = 0;
+  await audio.play(); playing = l; $('#play').textContent = '❚❚ Pauza';
+}
+audio.onended = () => {
+  if (loop && playing) return play(playing);
+  if (playAll) { const L = visibleLines(), i = L.findIndex((x) => x.id === playing?.id); if (i >= 0 && i + 1 < L.length) return setTimeout(() => play(L[i + 1]), 450); playAll = false; }
+  playing = null; $('#play').textContent = '▶ Prehrať'; $('#all').classList.remove('on');
+};
+$('#play').onclick = () => { if (!audio.paused) { audio.pause(); $('#play').textContent = '▶ Prehrať'; } else if (playing && audio.currentTime < audio.duration) { audio.play(); $('#play').textContent = '❚❚ Pauza'; } else if (sel) play(sel); };
+$('#all').onclick = () => { playAll = !playAll; $('#all').classList.toggle('on', playAll); if (playAll) play(visibleLines()[0]); else audio.pause(); };
+$('#loop').onclick = () => { loop = !loop; $('#loop').classList.toggle('on', loop); };
+$('#speed').onchange = () => { audio.playbackRate = +$('#speed').value; };
+
+// ───────────── cameras ─────────────
+let camMode = 'face';
+function frame(mode) {
+  camMode = mode; document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('on', b.dataset.cam === mode));
+  const b = (sel && bustOf(sel.who)) || Object.values(busts)[0]; if (!b) return;
+  const both = mode === 'both', all = Object.values(busts);
+  for (const x of all) x.root.visible = both || x === b;
+  if (mark) { mark.grp.matrixAutoUpdate = false; mark.grp.matrix.makeTranslation(b.x + 0.2, 0, 0).multiply(b.Si); mark.grp.matrixWorldNeedsUpdate = true; }
+  const c = both ? new THREE.Vector3((all[0].x + all.at(-1).x) / 2, b.eyes.y - 0.04, 0) : mode === 'mouth' ? b.mouth.clone().setX(b.x) : b.eyes.clone().setX(b.x).setY(b.eyes.y - 0.035);
+  if (mark?.grp.visible && !both) c.x += 0.1;
+  const d = { face: [0, 0, 0.75], mouth: [0, 0, 0.34], '34': [0.5, 0.04, 0.6], side: [0.78, 0, 0.02], both: [0, 0.0, 2.1] }[mode];
+  camera.position.set(c.x + d[0], c.y + d[1], c.z + d[2]); controls.target.copy(c); controls.update();
+}
+document.querySelectorAll('[data-cam]').forEach((b) => { b.onclick = () => frame(b.dataset.cam); });
+$('#markbtn').onclick = async () => { if (!mark) { if (!LOCAL) { alert('Hlava Mark (dáta NVIDIA) je len lokálne: python3 serve.py → localhost:8765/lipsync.html'); return; }
+  try { await loadMark(); } catch { alert('Chýba .a2f/lab/mark_ref.bin — spusti tools/a2f/bust_retarget.py'); return; } }
+  mark.grp.visible = !mark.grp.visible; $('#markbtn').classList.toggle('on', mark.grp.visible); frame(camMode); };
+$('#wire').onclick = () => { const on = $('#wire').classList.toggle('on'); for (const b of Object.values(busts)) for (const m of b.morphs) if (m.name.match(/Skin|base/)) m.material.wireframe = on; };
+
+// ───────────── the lines list ─────────────
+const visibleLines = () => index.lines;
+function renderLines() {
+  const el = $('#lines'); el.innerHTML = '';
+  let lvl = null;
+  for (const l of index.lines) {
+    if (l.level !== lvl) { lvl = l.level; const h = document.createElement('h2'); h.textContent = { arrival: 'Príjazd', canal: 'Kanál K-7' }[lvl] || lvl; el.append(h); }
+    const d = document.createElement('div'); d.className = 'line' + (P.speakers[l.who]?.bust === 'imro' ? ' s2' : '') + (sel?.id === l.id ? ' sel' : '');
+    const a = anim[l.id];
+    d.innerHTML = `<div class="who"><b>${P.speakers[l.who]?.name || l.who}</b> · ${l.who}${a ? ` · ${a.duration.toFixed(1)} s` : ' · <span class="dirty">bez dát</span>'}${dirty.has(l.id) ? ' <span class="dirty">● zmenené</span>' : ''}</div><div class="t">${l.text}</div>`;
+    d.onclick = () => play(l);
+    el.append(d);
+  }
+}
+async function selectLine(l) {
+  sel = l; if (!(l.id in anim)) await loadAnim(l.id);
+  renderLines(); renderParams(); prepTL(); if (camMode !== 'both') frame(camMode);
+}
+
+// ───────────── parameters panel ─────────────
+function renderParams() {
+  const el = $('#params'); el.innerHTML = ''; if (!sel) return;
+  const eff = effective(sel);
+  $('#scopeNote').textContent = (WEB ? 'Web: hodnoty, s ktorými sa replika počítala. Násobiče tvarov vidno hneď, ostatné sa prejavia až prepočtom lokálne. ' : '') + { all: 'Zmena platí pre všetky repliky (defaults).', who: `Zmena len pre ${P.speakers[sel.who]?.name} (${sel.who}).`, line: `Zmena len pre túto repliku (${sel.id}).` }[scope];
+  for (const [title, rows] of GROUPS) {
+    const h = document.createElement('h2'); h.textContent = title; el.append(h);
+    for (const [k, lab, mn, mx, st, tip] of rows) el.append(slider(k, lab, mn, mx, st, tip, get(eff, k) ?? 0, changedAt(k, sel)));
+  }
+  const h = document.createElement('h2'); h.textContent = 'Násobiče tvarov (náhľad hneď)'; el.append(h);
+  for (const n of MULS) el.append(slider('skin_multipliers.' + n, n, 0, 2.5, 0.05, 'násobí váhu po solveri; náhľad je okamžitý, zapíše sa prepočtom', get(eff, 'skin_multipliers.' + n) ?? 1, changedAt('skin_multipliers.' + n, sel)));
+}
+function slider(k, lab, mn, mx, st, tip, v, ch) {
+  const r = document.createElement('div'); r.className = 'row'; r.title = (tip || '') + (ch ? `\n(nastavené na úrovni: ${ch === 'line' ? 'replika' : 'hovorca'})` : '');
+  r.innerHTML = `<label class="${ch ? 'ch' : ''}">${lab}</label><input type="range" min="${mn}" max="${mx}" step="${st}" value="${v}"><output class="${ch ? 'ch' : ''}">${(+v).toFixed(st < 0.01 ? 4 : st < 1 ? 2 : 0)}</output>`;
+  const inp = r.querySelector('input'), out = r.querySelector('output');
+  inp.oninput = () => {
+    const x = +inp.value; out.textContent = x.toFixed(st < 0.01 ? 4 : st < 1 ? 2 : 0);
+    set(layer(scope, sel), k, x);
+    for (const l of scopeLines()) dirty.add(l.id);
+    $('#run').disabled = WEB; $('#run').textContent = WEB ? 'Prepočet len lokálne (python3 serve.py)' : `Prepočítať v Audio2Face (${affected().length} repl.)`; renderLinesSoon();
+  };
+  return r;
+}
+let rl = 0; const renderLinesSoon = () => { clearTimeout(rl); rl = setTimeout(renderLines, 200); };
+const scopeLines = () => scope === 'line' ? [sel] : scope === 'who' ? index.lines.filter((l) => l.who === sel.who) : index.lines;
+const affected = () => [...dirty].map((id) => index.lines.find((l) => l.id === id)).filter(Boolean);
+document.querySelectorAll('[data-scope]').forEach((b) => { b.onclick = () => { scope = b.dataset.scope; document.querySelectorAll('[data-scope]').forEach((x) => x.classList.toggle('on', x === b)); renderParams(); }; });
+
+$('#run').onclick = async () => {
+  const lines = [...dirty]; $('#run').disabled = true; $('#log').style.display = 'block'; $('#log').textContent = 'Audio2Face-3D beží…';
+  const r = await fetch(ROOT + 'api/a2f', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lines, params: P }) }).then((x) => x.json()).catch((e) => ({ ok: false, error: String(e) }));
+  if (!r.ok) { $('#log').textContent = 'Chyba: ' + r.error + '\n(beží python3 serve.py na tomto počítači?)'; $('#run').disabled = false; return; }
+  for (;;) {
+    await new Promise((s) => setTimeout(s, 600));
+    const s = await fetch(ROOT + 'api/a2f', { method: 'POST', body: JSON.stringify({ op: 'status' }) }).then((x) => x.json());
+    $('#log').textContent = s.log || `Audio2Face-3D beží… ${Math.round(Date.now() / 1000 - s.started)} s`;
+    if (!s.running) { if (s.ok) { for (const id of lines) { dirty.delete(id); await loadAnim(id); } index = await getJSON('models/lipsync/index.json'); } break; }
+  }
+  $('#run').textContent = 'Prepočítať v Audio2Face'; renderLines(); prepTL();
+  if (sel && lines.includes(sel.id)) play(sel);
+};
+
+// ───────────── timeline: waveform + curves ─────────────
+const tl = $('#tl'), tg = tl.getContext('2d');
+let wave = null;
+async function prepTL() {
+  wave = null; drawTL();
+  if (!sel) return;
+  const id = sel.id;
+  if (!decoded[id]) { try { const ab = await (await fetch(await audioFor(sel))).arrayBuffer(); decoded[id] = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(ab); } catch { decoded[id] = null; } }
+  if (sel.id !== id || !decoded[id]) return;
+  const d = decoded[id].getChannelData(0), N = 1400, peaks = new Float32Array(N);
+  for (let i = 0; i < N; i++) { let m = 0; for (let j = Math.floor(i * d.length / N); j < (i + 1) * d.length / N; j++) m = Math.max(m, Math.abs(d[j])); peaks[i] = m; }
+  wave = { peaks, dur: decoded[id].duration }; drawTL();
+}
+function drawTL() {
+  const r = tl.getBoundingClientRect(), dpr = devicePixelRatio; tl.width = r.width * dpr; tl.height = r.height * dpr;
+  const W = tl.width, H = tl.height, a = sel && anim[sel.id]; tg.clearRect(0, 0, W, H);
+  const dur = a?.duration || wave?.dur || 1, X = (t) => 40 * dpr + (W - 50 * dpr) * t / dur;
+  tg.fillStyle = '#0e1013'; tg.fillRect(0, 0, W, H);
+  if (wave) { tg.fillStyle = '#2c333d'; const N = wave.peaks.length; for (let i = 0; i < N; i++) { const h = wave.peaks[i] * H * 0.9; tg.fillRect(X(i / N * wave.dur), H / 2 - h / 2, Math.max(1, (W - 50 * dpr) / N), h); } }
+  tg.font = `${10 * dpr}px ui-monospace,monospace`;
+  if (a) {
+    CURVES.forEach(([n, col], ci) => {
+      const k = a.skin_names.indexOf(n); if (k < 0) return;
+      tg.strokeStyle = col; tg.lineWidth = 1.5 * dpr; tg.beginPath();
+      a.skin.forEach((w, f) => { const x = X(f / a.fps), y = H - 8 * dpr - w[k] * (H - 16 * dpr); f ? tg.lineTo(x, y) : tg.moveTo(x, y); }); tg.stroke();
+      tg.fillStyle = col; tg.fillText(n, 4 * dpr, 12 * dpr + ci * 12 * dpr);
+    });
+    tg.fillStyle = '#5a6270'; for (let s = 0; s <= dur; s += 0.5) { tg.fillRect(X(s), H - 4 * dpr, 1, 4 * dpr); }
+  }
+  if (sel && playing?.id === sel.id) { tg.fillStyle = '#fff'; tg.fillRect(X(audio.currentTime), 0, 1.5 * dpr, H); }
+}
+tl.onclick = (e) => { if (!sel) return; const a = anim[sel.id], r = tl.getBoundingClientRect(), dur = a?.duration || 1;
+  const t = Math.max(0, (e.clientX - r.left - 40) / (r.width - 50) * dur);
+  if (playing?.id !== sel.id) { play(sel).then(() => { audio.currentTime = t; }); } else audio.currentTime = t; };
+
+// ───────────── the loop ─────────────
+const clock = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, clock.getDelta());
+  const talker = playing && bustOf(playing.who), a = playing && anim[playing.id];
+  let byName = null;
+  for (const b of Object.values(busts)) {
+    if (b === talker && a) byName = applyBust(b, a, audio.currentTime, playing);
+    else idle(b, dt);
+  }
+  const sub = $('#sub');
+  if (playing && !audio.paused) sub.innerHTML = `<b class="${P.speakers[playing.who]?.bust === 'imro' ? 's2' : ''}">${P.speakers[playing.who]?.name}:</b> ${playing.text}`; else if (!playing) sub.innerHTML = '';
+  if (byName) {
+    const top = Object.entries(byName).filter(([n]) => !n.startsWith('tongue')).sort((x, y) => y[1] - x[1]).slice(0, 18);
+    $('#bars').innerHTML = top.map(([n, w]) => `<div class="bar"><span>${n}</span><i style="width:${Math.min(100, w * 100)}%"></i></div>`).join('');
+    $('#hud').textContent = `${playing.id}  t=${audio.currentTime.toFixed(2)} s  frame ${Math.floor(audio.currentTime * a.fps)}/${a.frames}\nA2F: ${a.model}, ${a.made}`;
+  }
+  controls.update(); renderer.render(scene, camera);
+  if (playing) drawTL();
+}
+
+// ───────────── start ─────────────
+(async () => {
+  resize();
+  $('#state').textContent = 'načítavam…';
+  index = await getJSON('models/lipsync/index.json');
+  try { if (!LOCAL) throw 0; P = await getJSON('tools/a2f/params.json'); }
+  catch { WEB = true; P = { speakers: index.speakers, defaults: {}, who: {}, lines: {} }; }
+  P.who ??= {}; P.lines ??= {};
+  if (WEB) { $('#run').textContent = 'Prepočet len lokálne (python3 serve.py)'; $('#markbtn').title += ' — len lokálne'; $('#markbtn').disabled = true;
+    $('#scopeNote').dataset.web = '1'; }
+  const names = [...new Set(Object.values(P.speakers).map((s) => s.bust))];
+  const got = await Promise.all(names.map((n, i) => loadBust(n, (i - (names.length - 1) / 2) * 0.62).catch((e) => (console.warn(e), null))));
+  got.forEach((b) => { if (b) busts[b.name] = b; });
+  $('#state').textContent = `${Object.keys(busts).length} busty · ${index.lines.length} replík · ${WEB ? 'web: náhľad, posuvníky len skúšobne' : location.host}`;
+  await Promise.all(index.lines.map((l) => loadAnim(l.id)));
+  await selectLine(index.lines[0]);
+  frame('face');
+  tick();
+  window.__lab = { audio, play, frame, busts, anim, camera, controls, get sel() { return sel; } };   // (debugging)
+})();
+</script>
+</body>
+</html>

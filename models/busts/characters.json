@@ -1,0 +1,373 @@
+{
+ "note": "Admin → Postavy (postavy.html). id = models/busts/<id>.glb + <id>.json (tools/a2f/bust_retarget.py). mb = GLB size. normal = Skin normalScale in the viewer (the 4096² normal map is made for Cycles, too strong under three.js lights).",
+ "characters": [
+  {
+   "id": "meciar",
+   "name": "Vladimír Mečiar",
+   "wears": [
+    [
+     "",
+     "Svetlý oblek"
+    ],
+    [
+     "coat",
+     "Svetlý plášť"
+    ]
+   ],
+   "role": "politik, ~1990 (vek ~48)",
+   "desc": "Mladý Mečiar podľa dobovej fotky: tvar tváre z Hunyuan3D 2.1 (obrázok → 3D) natiahnutý na bustu z Astry 6.3, dorovnaný podľa 478 bodov tváre a súmerný (bez krivých hrčiek). Koža z fotky vyfarbenej FLUX Kontextom, bez zrna a prasklín starej fotky, sivozelené oči, nos podľa fotky spredu aj z profilu (zaoblená špička mierne visí), výrazný nadočnicový oblúk, tmavohnedé vlasy učesané dozadu s plnými bokmi a bokombradami (škrupina nad skalpom postavená v three.js, línia vlasov podľa bočnej fotky), uši voľné, ružovkastá pleť so začerveneným nosom a lícami, tmavé obočie, pri žmurknutí tmavá štrbina, oblek (sako s klopami, košeľa, kravata) postavený priamo v three.js. Ústa skontrolované na A, O, U, E, F, M/B/P, úsmev: zuby a ďasná ostávajú vnútri. Podobnosť s fotkou (ArcFace) 0,48. Vlasy navrchu doplnené chĺpkami (mäkšia línia vlasov, vlasy vzadu). Kolo s Nemotronom, ktorý vidí fotky: vyššie čelo s kútmi, užšia tvár podľa siedmich fotiek. Pleť a tvar nanovo zo slučky podobnosti: pleť opravovaná, kým obraz busty nesedí s fotkami; tmavé vlasy česané dozadu bez ofiny, tieň pod sánkou. Plnšie vlnité vlasy a tmavé kotlety, pokožka bez žltých škvŕn, širšia sánka. Skutočný prehnutý golier, výraznejšie obočie, póry v pleti. Uhladené vlasy s mäkkou líniou, kotlety, živé oči, vyššia tvár podľa fotiek. Telo robustné v celom trupe, šaty ušité na mieru a zavesené simuláciou látky v dvoch verziách: svetlý oblek s odznakom VPN a svetlý plášť s opaskom.",
+   "mb": 42.8,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky (Hunyuan3D 2.1 + dorovnanie podľa bodov tváre)",
+     "state": "ok",
+     "note": "súmerná tvár; ArcFace 0,48 voči fotke (rovnaký človek ≳ 0,4); nos podľa profilu"
+    },
+    {
+     "t": "Koža z vyfarbenej fotky, vlasy a oblek (three.js)",
+     "state": "ok",
+     "note": "koža 4096² bez zrna fotky; vlasy ako škrupina s prameňmi v shaderi"
+    },
+    {
+     "t": "52 ARKit tvarov z Audio2Face-3D (bust_retarget.py)",
+     "state": "ok",
+     "note": "čeľusť, zuby, jazyk, oči; ústa skontrolované na hláskach"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": "",
+     "note": "zatiaľ skúška s replikami policajtov"
+    },
+    {
+     "t": "Celé telo, chôdza a gestá",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "q7",
+   "normal": 0.3,
+   "nature": "Kráča ťažko a isto, stojí rozkročený. Hovorí veľkými gestami, otvára ruky a ukazuje."
+  },
+  {
+   "id": "pali",
+   "name": "Pali Kňazovič",
+   "role": "policajt SOKOL-1, ~30",
+   "desc": "Podľa referenčnej fotky (pohľad z ¾): mladší policajt, okrúhlejšia tvár, svetlohnedé vlnité vlasy, modrosivé oči, úsmev. Tvar hlavy z Hunyuan3D 2.1 podľa fotky, busta naň natiahnutá podľa 478 bodov tváre a súmerná (ústa ostali neutrálne kvôli mimike), koža z fotky (odvrátená strana zrkadlením z viditeľnej), vlasy: účes MakeHuman (CC0) napasovaný na tvar hlavy, sfarbený podľa fotky. Busta aj celá postava je ten istý muž z hry: štíhly, vzpriamený, olivová uniforma, tmavomodrá vesta, vysoké topánky, prilba so štítom; ide svižne kratším krokom, zbraň v pohotovosti.",
+   "steps": [
+    {
+     "t": "Busta podľa fotky (MPFB napasované + koža z fotky)",
+     "state": "ok",
+     "note": "ústa skontrolované na hláskach"
+    },
+    {
+     "t": "52 ARKit tvarov",
+     "state": "ok"
+    },
+    {
+     "t": "Hlas a repliky (Kanál K-7, Príjazd)",
+     "state": "ok"
+    },
+    {
+     "t": "V hre: portrét pri vysielačke",
+     "state": "ok"
+    }
+   ],
+   "mb": 15.9,
+   "v": "h1"
+  },
+  {
+   "id": "imro",
+   "name": "Imro Bajza",
+   "role": "policajt SOKOL-2, ~42",
+   "desc": "Podľa referenčnej fotky (pohľad z ¾): úzka dlhá tvár, výrazný nos, hnedé fúzy, husté tmavé kučeravé vlasy, tmavé oči. Tvar hlavy z Hunyuan3D 2.1 (fotka bez pozadia → 3D), busta naň natiahnutá podľa 478 bodov tváre a súmerná, fúz namaľovaný podľa bodov tváre; podobnosť s fotkou (ArcFace) 0,38–0,41, koža z fotky (odvrátená strana zrkadlením z viditeľnej), vlasy: účes MakeHuman (CC0) napasovaný na tvar hlavy, sfarbený podľa fotky. Busta aj celá postava je ten istý muž z hry: vyšší a mohutnejší, brucho nad opaskom, sivozelená uniforma s rovnými nohavicami, svetlá vesta, oceľová prilba, kapsa; ide dlhým kolísavým krokom, špičky von, hlaveň k zemi.",
+   "steps": [
+    {
+     "t": "Busta podľa fotky (MPFB napasované + koža z fotky)",
+     "state": "ok",
+     "note": "ústa skontrolované na hláskach"
+    },
+    {
+     "t": "52 ARKit tvarov",
+     "state": "ok"
+    },
+    {
+     "t": "Hlas a repliky (Kanál K-7, Príjazd)",
+     "state": "ok"
+    },
+    {
+     "t": "V hre: portrét pri vysielačke",
+     "state": "ok"
+    }
+   ],
+   "mb": 16.3,
+   "v": "h1"
+  },
+  {
+   "id": "havel",
+   "name": "Václav Havel",
+   "role": "prezident, ~1990 (vek ~54)",
+   "desc": "Havel: hlava od základu zo všetkých fotiek naraz (ICT-FaceKit, tools/hlava), pleť a vrásky z fotiek, 51 výrazov zo skenov; vlasy s cestičkou reagujú na svetlo scény. Hrubé hnedé rohovinové okuliare so silnými sklami, ktoré lámu svetlo, takmer čierny oblek a sivá pásikavá kravata podľa prejavu z rokov 1989/90, krátke nohavice nad členky.",
+   "mb": 38.7,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky",
+     "state": "ok",
+     "note": "profil: brada, uši, nos"
+    },
+    {
+     "t": "Koža z fotky, vlasy z chĺpkov, oblek",
+     "state": "ok",
+     "note": "jedny fúzy (namaľované z fotky odstránené)"
+    },
+    {
+     "t": "52 ARKit tvarov (bust_retarget.py)",
+     "state": "ok",
+     "note": "mimika skontrolovaná, oči sa zatvárajú celé"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": ""
+    },
+    {
+     "t": "Celé telo, chôdza a gestá",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "h103",
+   "normal": 0.3,
+   "nature": "Trochu zhrbený. Krátke, trochu nesmelé kroky, ruky pri tele. Hovorí potichu, gestá malé, prešľapuje."
+  },
+  {
+   "id": "carnogursky",
+   "name": "Ján Čarnogurský",
+   "role": "podpredseda vlády, 1990 (vek ~46)",
+   "desc": "Čarnogurský: hlava od základu z deviatich fotiek vrátane oboch profilov (ICT-FaceKit, tools/hlava), oči a obočie podľa zmeraných pomerov, vyrobená pleť s tieňom po holení (fotky len na tvar), pleš, vlasy česané dozadu, kovové okuliare.",
+   "mb": 38.6,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky",
+     "state": "ok",
+     "note": "spredu, z profilu (Viedeň 1990)"
+    },
+    {
+     "t": "Koža z fotky, vlasy z chĺpkov, okuliare, oblek",
+     "state": "ok",
+     "note": "plešina do podkovy, tmavomodrá kravata"
+    },
+    {
+     "t": "52 ARKit tvarov (bust_retarget.py)",
+     "state": "ok",
+     "note": "mimika skontrolovaná aj s okuliarmi"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": ""
+    },
+    {
+     "t": "Celé telo, chôdza a gestá",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "c123",
+   "normal": 0.3,
+   "nature": "Vzpriamený, odmeraný krok. Ruky drží pred sebou, gestá presné a úsporné."
+  },
+  {
+   "id": "cic",
+   "name": "Milan Čič",
+   "role": "predseda vlády SR, 1990 (vek ~58)",
+   "desc": "Čič podľa fotiek: Viedeň 5. 4. 1990, Matica slovenská 16. 5. 1990 (profil) a farebný portrét TASR z 90. rokov (tvar a pleť). Tvar tváre z troch fotiek (Pixel3DMM), tmavošedé vlasy česané dozadu ako v roku 1990, pilotky so šikmým spodkom (src/bust_glasses.js). Svetlý odraz skla pod ľavým okom a tmavé líce z fotky nahradené zrkadlom druhej strany. Vlasy svetlejšie a sivšie, okuliare menšie, tenšie a menej skosené. Pleť a tvar nanovo zo slučky podobnosti: vyššie kúty, čisté čelo, hnedšie vlasy so striebornými bokmi, tenké zlaté okuliare, tieň pod sánkou. Teplejšia pleť, výraznejšie zlaté okuliare, znamienko pri ústach. Bez tmavého pásu pod sánkou, hladké čelo, šediny prechádzajú do hnedej. Nižšie temeno, mäkká vlasová línia, bez stôp po okuliaroch na lícach. Okrúhlejšia lebka.",
+   "mb": 38.8,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky",
+     "state": "ok",
+     "note": "z troch fotiek"
+    },
+    {
+     "t": "Koža z fotky, vlasy z chĺpkov, oblek",
+     "state": "ok",
+     "note": "pilotky, vlasy dozadu"
+    },
+    {
+     "t": "52 ARKit tvarov (bust_retarget.py)",
+     "state": "ok",
+     "note": "prevzaté z hotovej busty"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": ""
+    },
+    {
+     "t": "Celé telo, chôdza a gestá",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "m18",
+   "normal": 0.3,
+   "nature": "Pokojná chôdza. Vysvetľuje pomaly, body počíta na prstoch."
+  },
+  {
+   "id": "langos",
+   "name": "Ján Langoš",
+   "role": "federálny minister vnútra, 1990 (vek ~44)",
+   "desc": "Langoš: hlava od základu zo všetkých fotiek naraz (ICT-FaceKit, tools/hlava), oči podľa zmeraných pomerov, vyrobená pleť (fotky len na tvar), dlhé vlasy a riedka brada reagujú na svetlo scény.",
+   "mb": 38.7,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky",
+     "state": "ok",
+     "note": "z troch fotiek, užšia tvár"
+    },
+    {
+     "t": "Koža z fotky, vlasy z chĺpkov, oblek",
+     "state": "ok",
+     "note": "dlhé vlasy, fúzy a brada"
+    },
+    {
+     "t": "52 ARKit tvarov (bust_retarget.py)",
+     "state": "ok",
+     "note": "prevzaté z hotovej busty"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": ""
+    },
+    {
+     "t": "Celé telo, chôdza a gestá",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "h97",
+   "normal": 0.3,
+   "nature": "Dlhý uvoľnený krok. Vysvetľuje otvorenými dlaňami, raz jednou, raz druhou rukou."
+  },
+  {
+   "id": "hoffman",
+   "name": "Ivan Hoffman",
+   "role": "pesničkár, november 1989 (vek 37)",
+   "desc": "Hoffman: hlava od základu (ICT-FaceKit, tools/hlava) podľa jednej fotky (autor OISV, Wikimedia Commons, CC BY-SA 3.0) a podľa vystúpenia na námestí SNP v novembri 1989: dlhé vlasy cez uši, plná brada. Fotka len na tvar, pleť je vyrobená. Hrá v hranej scéne na námestí.",
+   "mb": 36.7,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky",
+     "state": "ok"
+    },
+    {
+     "t": "Vyrobená pleť, vlasy a brada z chĺpkov",
+     "state": "ok"
+    },
+    {
+     "t": "52 ARKit tvarov (ICT-FaceKit)",
+     "state": "ok"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": ""
+    },
+    {
+     "t": "Celé telo a hra na gitare",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "i1",
+   "normal": 0.3,
+   "nature": "Pokojný, stojí pri mikrofóne a pozerá na struny alebo do davu."
+  },
+  {
+   "id": "lobodas",
+   "name": "Oto Lobodáš",
+   "role": "1990 (omladený)",
+   "desc": "Lobodáš: hlava od základu (ICT-FaceKit, tools/hlava) podľa jednej fotky z roku 2020, omladená do roku 1990: hladká pleť bez vrások a vačkov, plnšie tmavé vlasy. Fotka len na tvar, pleť je vyrobená.",
+   "mb": 38.5,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky",
+     "state": "ok"
+    },
+    {
+     "t": "Vyrobená pleť, vlasy z chĺpkov, oblek",
+     "state": "ok"
+    },
+    {
+     "t": "52 ARKit tvarov (ICT-FaceKit)",
+     "state": "ok"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": ""
+    },
+    {
+     "t": "Celé telo, chôdza a gestá",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "o1",
+   "normal": 0.3,
+   "nature": "Rázna chôdza. Vysvetľuje rukami, keď sa rozhorčí, gestá sú prudšie."
+  },
+  {
+   "id": "polgari",
+   "name": "Tibor Polgári",
+   "role": "vodca vzbury, Leopoldov 1990",
+   "desc": "Polgári: hlava od základu (ICT-FaceKit, tools/hlava) z troch dobových fotiek vrátane profilu, husté zrastené obočie, visiace fúzy, krátke tmavé vlasy s kútmi, znamienko na ľavom líci. Fotky len na tvar, pleť je vyrobená.",
+   "mb": 38.8,
+   "steps": [
+    {
+     "t": "Tvar tváre z fotky",
+     "state": "ok"
+    },
+    {
+     "t": "Vyrobená pleť, vlasy z chĺpkov, oblek",
+     "state": "ok"
+    },
+    {
+     "t": "52 ARKit tvarov (ICT-FaceKit)",
+     "state": "ok"
+    },
+    {
+     "t": "Vlastný hlas a repliky",
+     "state": ""
+    },
+    {
+     "t": "Celé telo v leopoldovskej uniforme, chôdza a gestá",
+     "state": "ok"
+    },
+    {
+     "t": "Redukcia a vloženie do hry",
+     "state": ""
+    }
+   ],
+   "v": "t1",
+   "normal": 0.3,
+   "nature": "Vodca: pokojný krok, pri reči k davu silné gestá pravou rukou. Leopoldovská uniforma, biela páska na rukáve."
+  }
+ ]
+}

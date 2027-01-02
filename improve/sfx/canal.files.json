@@ -1,0 +1,181 @@
+{
+ "maskIn": [
+  "models/sfx/canal/maskIn-0.mp3",
+  "models/sfx/canal/maskIn-1.mp3",
+  "models/sfx/canal/maskIn-2.mp3",
+  "models/sfx/canal/maskIn-3.mp3"
+ ],
+ "maskOut": [
+  "models/sfx/canal/maskOut-0.mp3",
+  "models/sfx/canal/maskOut-1.mp3",
+  "models/sfx/canal/maskOut-2.mp3",
+  "models/sfx/canal/maskOut-3.mp3"
+ ],
+ "maskInHard": [
+  "models/sfx/canal/maskInHard-0.mp3",
+  "models/sfx/canal/maskInHard-1.mp3",
+  "models/sfx/canal/maskInHard-2.mp3"
+ ],
+ "maskOutHard": [
+  "models/sfx/canal/maskOutHard-0.mp3",
+  "models/sfx/canal/maskOutHard-1.mp3",
+  "models/sfx/canal/maskOutHard-2.mp3"
+ ],
+ "breathIn": [
+  "models/sfx/canal/breathIn-0.mp3",
+  "models/sfx/canal/breathIn-1.mp3",
+  "models/sfx/canal/breathIn-2.mp3"
+ ],
+ "breathOut": [
+  "models/sfx/canal/breathOut-0.mp3",
+  "models/sfx/canal/breathOut-1.mp3",
+  "models/sfx/canal/breathOut-2.mp3"
+ ],
+ "gasp": [
+  "models/sfx/canal/gasp-0.mp3",
+  "models/sfx/canal/gasp-1.mp3"
+ ],
+ "cough": [
+  "models/sfx/canal/cough-0.mp3",
+  "models/sfx/canal/cough-1.mp3",
+  "models/sfx/canal/cough-2.mp3"
+ ],
+ "don": [
+  "models/sfx/canal/don-0.mp3"
+ ],
+ "stepWater": [
+  "models/sfx/canal/stepWater-0.mp3",
+  "models/sfx/canal/stepWater-1.mp3",
+  "models/sfx/canal/stepWater-2.mp3",
+  "models/sfx/canal/stepWater-3.mp3",
+  "models/sfx/canal/stepWater-4.mp3",
+  "models/sfx/canal/stepWater-5.mp3"
+ ],
+ "runWater": [
+  "models/sfx/canal/runWater-0.mp3",
+  "models/sfx/canal/runWater-1.mp3",
+  "models/sfx/canal/runWater-2.mp3",
+  "models/sfx/canal/runWater-3.mp3"
+ ],
+ "stepConcrete": [
+  "models/sfx/canal/stepConcrete-0.mp3",
+  "models/sfx/canal/stepConcrete-1.mp3",
+  "models/sfx/canal/stepConcrete-2.mp3",
+  "models/sfx/canal/stepConcrete-3.mp3"
+ ],
+ "rungFoot": [
+  "models/sfx/canal/rungFoot-0.mp3",
+  "models/sfx/canal/rungFoot-1.mp3",
+  "models/sfx/canal/rungFoot-2.mp3",
+  "models/sfx/canal/rungFoot-3.mp3"
+ ],
+ "rungHand": [
+  "models/sfx/canal/rungHand-0.mp3",
+  "models/sfx/canal/rungHand-1.mp3",
+  "models/sfx/canal/rungHand-2.mp3",
+  "models/sfx/canal/rungHand-3.mp3"
+ ],
+ "rungLoose": [
+  "models/sfx/canal/rungLoose-0.mp3"
+ ],
+ "fallSplash": [
+  "models/sfx/canal/fallSplash-0.mp3"
+ ],
+ "gateKick": [
+  "models/sfx/canal/gateKick-0.mp3",
+  "models/sfx/canal/gateKick-1.mp3",
+  "models/sfx/canal/gateKick-2.mp3"
+ ],
+ "gateCreak": [
+  "models/sfx/canal/gateCreak-0.mp3",
+  "models/sfx/canal/gateCreak-1.mp3",
+  "models/sfx/canal/gateCreak-2.mp3"
+ ],
+ "gateFall": [
+  "models/sfx/canal/gateFall-0.mp3"
+ ],
+ "cutStrain": [
+  "models/sfx/canal/cutStrain-0.mp3",
+  "models/sfx/canal/cutStrain-1.mp3"
+ ],
+ "chainCut": [
+  "models/sfx/canal/chainCut-0.mp3"
+ ],
+ "mudPull": [
+  "models/sfx/canal/mudPull-0.mp3",
+  "models/sfx/canal/mudPull-1.mp3",
+  "models/sfx/canal/mudPull-2.mp3"
+ ],
+ "mudFree": [
+  "models/sfx/canal/mudFree-0.mp3"
+ ],
+ "crawl": [
+  "models/sfx/canal/crawl-0.mp3",
+  "models/sfx/canal/crawl-1.mp3",
+  "models/sfx/canal/crawl-2.mp3",
+  "models/sfx/canal/crawl-3.mp3",
+  "models/sfx/canal/crawl-4.mp3"
+ ],
+ "rumble": [
+  "models/sfx/canal/rumble-0.mp3",
+  "models/sfx/canal/rumble-1.mp3"
+ ],
+ "rockFall": [
+  "models/sfx/canal/rockFall-0.mp3",
+  "models/sfx/canal/rockFall-1.mp3",
+  "models/sfx/canal/rockFall-2.mp3"
+ ],
+ "valveTurn": [
+  "models/sfx/canal/valveTurn-0.mp3",
+  "models/sfx/canal/valveTurn-1.mp3",
+  "models/sfx/canal/valveTurn-2.mp3"
+ ],
+ "valveShut": [
+  "models/sfx/canal/valveShut-0.mp3"
+ ],
+ "drip": [
+  "models/sfx/canal/drip-0.mp3",
+  "models/sfx/canal/drip-1.mp3",
+  "models/sfx/canal/drip-2.mp3",
+  "models/sfx/canal/drip-3.mp3",
+  "models/sfx/canal/drip-4.mp3",
+  "models/sfx/canal/drip-5.mp3"
+ ],
+ "rat": [
+  "models/sfx/canal/rat-0.mp3",
+  "models/sfx/canal/rat-1.mp3",
+  "models/sfx/canal/rat-2.mp3"
+ ],
+ "darkSplash": [
+  "models/sfx/canal/darkSplash-0.mp3"
+ ],
+ "hoseDrop": [
+  "models/sfx/canal/hoseDrop-0.mp3",
+  "models/sfx/canal/hoseDrop-1.mp3"
+ ],
+ "shot": [
+  "models/sfx/canal/shot-0.mp3"
+ ],
+ "boom": [
+  "models/sfx/canal/boom-0.mp3"
+ ],
+ "torch": [
+  "models/sfx/canal/torch-0.mp3",
+  "models/sfx/canal/torch-1.mp3"
+ ],
+ "rustle": [
+  "models/sfx/canal/rustle-0.mp3",
+  "models/sfx/canal/rustle-1.mp3",
+  "models/sfx/canal/rustle-2.mp3"
+ ],
+ "o2": [
+  "models/sfx/canal/o2-0.mp3",
+  "models/sfx/canal/o2-1.mp3"
+ ],
+ "waterAmb": [
+  "models/sfx/canal/waterAmb-0.mp3"
+ ],
+ "steam": [
+  "models/sfx/canal/steam-0.mp3"
+ ]
+}

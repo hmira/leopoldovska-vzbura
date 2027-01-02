@@ -1,0 +1,100 @@
+{
+  "goal": "Krásna, hrateľná hra, ktorá verne opisuje Leopoldovskú vzburu z marca 1990. Hotovo, keď má každé kritérium aspoň 8/10 a kánon je pokrytý na 90 %.",
+  "target": 8,
+  "criteria": [
+    {
+      "id": "history",
+      "name": "Historická vernosť",
+      "weight": 3,
+      "score": 3,
+      "why": "Hráč sa dozvie skutočné udalosti zo zdrojov v epilógu, ale hrá stále modernú jednotku s vz. 58 a nekonečnými nábojmi, cvičenie na bedňu.",
+      "next": "Dobová výzbroj (obušok, štít, slzný plyn) a misia 28. marca namiesto cvičenia."
+    },
+    {
+      "id": "story",
+      "name": "Príbeh a kontext",
+      "weight": 2,
+      "score": 3,
+      "why": "Úvodná karta už hovorí „marec 1990, po noci vzbury“ a epilóg vysvetľuje všetko; samotná misia je stále výcvik bez dôvodu.",
+      "next": "Úvodná karta a rádio: amnestia 1. 1. 1990, § 41, väzni v Hrade."
+    },
+    {
+      "id": "gameplay",
+      "name": "Hrateľnosť",
+      "weight": 3,
+      "score": 4,
+      "why": "Pohyb, kamera, partner a reakcie 21 väzňov fungujú; cieľ je ale iba strieľať do bedne.",
+      "next": "Skutočné ciele misie: preniknúť cez bránu, zadržať, zachrániť rukojemníkov, uhasiť; hodnotiť deeskaláciu."
+    },
+    {
+      "id": "visual",
+      "name": "Vizuál",
+      "weight": 2,
+      "score": 7,
+      "why": "Nočná slučka realizmu 10.–11. 12. (c003–c025): dobové označenia, ručne maľované nápisy, maskovanie vz. 60, košeľa väzňa, okná ciel, škáry múru, uvoľnené ruky, rôzne tváre príslušníkov. Zostáva: lavička okolo chýbajúceho stromu, presun váhy pri státí.",
+      "next": "Pníček v lavičke, presun váhy príslušníkov, ruky Bajzu pri cigarete."
+    },
+    {
+      "id": "audio",
+      "name": "Zvuk",
+      "weight": 1,
+      "score": 3,
+      "why": "Výstrely, rádio, pár hlášok; žiadna atmosféra davu ani sirény.",
+      "next": "Skandovanie davu, megafón vyjednávača, psy, vrtuľník."
+    },
+    {
+      "id": "language",
+      "name": "Slovenčina",
+      "weight": 1,
+      "score": 7,
+      "why": "UI, menu, rádio, kompas a hlášky parťáka sú po slovensky, volacie znaky SOKOL-1/2 a VELÍN. Zostáva: názvy ovládania ako „Cez rameno“ by mohli znieť prirodzenejšie, väzni potrebujú viac hlášok.",
+      "next": "Viac dobových hlášok (megafón, vysielačka ZNB), skontrolovať gramatiku s rodeným hovorcom."
+    },
+    {
+      "id": "tech",
+      "name": "Výkon a stabilita",
+      "weight": 1,
+      "score": 6,
+      "why": "Načítanie ~110 MB modelov, automatický prechod na nízku kvalitu; žiadne chyby v konzole pri audite cyklu 1.",
+      "next": "Merať čas načítania a FPS v každom cykle."
+    }
+  ],
+  "loop": {
+    "cadence": "ručne; ďalší cyklus spustí používateľ",
+    "lastRun": "2026-12-11T00:32-08:00",
+    "nextRun": null,
+    "status": "čaká (nočná slučka realizmu ukončená predčasne – limit použitia)",
+    "steps": [
+      {
+        "id": "canon",
+        "name": "Kánon",
+        "does": "Doplní a overí fakty o vzbure z nových zdrojov; sporné veci označí."
+      },
+      {
+        "id": "audit",
+        "name": "Audit",
+        "does": "Spustí hru v prehliadači, prejde ju, urobí snímky, ohodnotí každé kritérium 0–10 so zdôvodnením."
+      },
+      {
+        "id": "pick",
+        "name": "Výber",
+        "does": "Vyberie jednu úlohu z backlogu s najväčším ziskom na najslabšom kritériu (váha × medzera ÷ náročnosť); prihliadne na nápady z GitHub issues 'napad'."
+      },
+      {
+        "id": "build",
+        "name": "Úprava",
+        "does": "Implementuje úlohu v kóde, modeloch alebo texte; jedna vec za cyklus."
+      },
+      {
+        "id": "verify",
+        "name": "Overenie",
+        "does": "Znovu spustí hru: bez chýb v konzole, FPS neklesli, úloha je viditeľná na snímke. Ak nie, vráti zmenu."
+      },
+      {
+        "id": "ship",
+        "name": "Nasadenie",
+        "does": "Commit, push, ./deploy.sh; zapíše cyklus do denníka a prepočíta skóre."
+      }
+    ]
+  }
+}

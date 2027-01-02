@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Postavy — Leopoldovská vzbura</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Admin → tab Postavy. Hlavy/busty postáv (models/busts/<id>.glb, Astra 6.3 + ARKit tvary z tools/a2f/bust_retarget.py),
+     zoznam v models/busts/characters.json. Skúška lipsyncu: ľubovoľná replika z models/lipsync na vybranej buste. -->
+<style>
+  :root { --bg:#111317; --panel:#181b20; --line:#2a2f37; --text:#e4e6ea; --mute:#8b93a0; --acc:#d9a441; --ok:#7bc96f; --bad:#e46a5e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.4 system-ui,-apple-system,sans-serif; height:100vh; display:grid;
+         grid-template-columns:260px 1fr 320px; grid-template-rows:auto 1fr; overflow:hidden; }
+  header { grid-column:1/4; display:flex; gap:8px; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+  header h1 { font-size:14px; margin:0 10px 0 0; font-weight:600; }
+  header .sep { width:1px; height:22px; background:var(--line); }
+  select, button { background:#23272e; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 9px; font:inherit; }
+  button { cursor:pointer; } button:hover { border-color:#4a525e; } button.on { background:#3a2f18; border-color:var(--acc); }
+  aside { overflow:auto; padding:10px 12px; background:var(--panel); min-height:0; }
+  aside.l { border-right:1px solid var(--line); } aside.r { border-left:1px solid var(--line); }
+  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--mute); margin:14px 0 6px; } h2:first-child { margin-top:2px; }
+  .ch { padding:8px 9px; border-radius:6px; cursor:pointer; border:1px solid transparent; margin-bottom:4px; }
+  .ch:hover { background:#20242b; } .ch.sel { background:#262117; border-color:#5a4720; }
+  .ch b { display:block; font-size:14px; } .ch span { color:var(--mute); font-size:12px; }
+  main { position:relative; min-height:0; overflow:hidden; }
+  canvas#view { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  canvas.bw, iframe.bw { filter:grayscale(1) contrast(1.08); }
+  #hud { position:absolute; left:10px; top:8px; font:11px ui-monospace,monospace; color:var(--mute); pointer-events:none; white-space:pre; }
+  #sub { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); max-width:80%; text-align:center; font-size:16px; text-shadow:0 1px 3px #000,0 0 12px #000; pointer-events:none; }
+  #load { position:absolute; inset:0; display:grid; place-items:center; color:var(--mute); pointer-events:none; } #load[hidden] { display:none; }
+  .steps { list-style:none; padding:0; margin:0; } .steps li { padding:3px 0 3px 22px; position:relative; color:#c4c8cf; }
+  .steps li::before { content:'·'; position:absolute; left:4px; color:var(--mute); } .steps li.ok::before { content:'✓'; color:var(--ok); }
+  .steps li.wip::before { content:'…'; color:var(--acc); } .steps li small { display:block; color:var(--mute); }
+  table { width:100%; border-collapse:collapse; font:11px ui-monospace,monospace; } td, th { padding:2px 4px; border-bottom:1px solid #22262d; text-align:left; }
+  td.n, th.n { text-align:right; } th { color:var(--mute); font-weight:500; }
+  .note { color:var(--mute); font-size:12px; margin:6px 0; } p.desc { margin:4px 0 8px; color:#c4c8cf; }
+  #lines { max-height:220px; overflow:auto; } .ln { padding:4px 6px; border-radius:5px; cursor:pointer; font-size:12px; } .ln:hover { background:#20242b; } .ln.sel { background:#262117; }
+  .ln i { color:var(--mute); font-style:normal; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Postavy</h1>
+  <span style="color:var(--mute)">Pohľad</span>
+  <button data-cam="face" class="on">Tvár</button><button data-cam="34">¾</button><button data-cam="profile">Profil</button><button data-cam="bust">Busta</button><button data-cam="mouth">Ústa</button><button data-cam="body">Celá postava</button>
+  <span id="moves" hidden><button data-move="stand" class="on">Stojí</button><button data-move="talk">Rozpráva</button><button data-move="walk">Kráča</button></span><span id="wears" hidden></span>
+  <div class="sep"></div>
+  <button id="bw" title="Čiernobielo — na porovnanie s dobovou fotkou">Č/B</button>
+  <button id="wire">Drôtený</button>
+  <button id="turn">⟳ Otáčať</button>
+  <div class="sep"></div>
+  <button id="play">▶ Skúška lipsyncu</button>
+  <span id="state" style="margin-left:auto;color:var(--mute)"></span>
+</header>
+
+<aside class="l"><h2>Postavy</h2><div id="list"></div>
+  <p class="note">Hlavy a busty postáv. Vznikajú v Astra 6.3 (Blender + MPFB) a dostanú 52 ARKit tvarov z NVIDIA Audio2Face-3D,
+  takže na ne ide lipsync. „Celá postava“ ukáže telo, chôdzu a gestá; väzni sú vymyslení, v modrej leopoldovskej uniforme.</p></aside>
+
+<main><canvas id="view"></canvas><div id="hud"></div><div id="sub"></div><div id="load">načítavam…</div></main>
+
+<aside class="r">
+  <h2 id="cname">–</h2><p class="desc" id="cdesc"></p>
+  <div id="nature" hidden><h2>Povaha a pohyb</h2><p class="desc" id="cnature"></p></div>
+  <h2>Stav</h2><ul class="steps" id="steps"></ul>
+  <h2>Skúška lipsyncu (cudzí hlas)</h2>
+  <p class="note">Postava zatiaľ nemá vlastné repliky: hýbe ústami podľa nahovorených replík policajtov, aby bolo vidno, že tvary sedia.</p>
+  <div id="lines"></div>
+  <h2>Model</h2><table id="stats"></table>
+  <h2>Textúry</h2><table id="tex"></table>
+</aside>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { loadActor } from './src/actor.js';
+import { loadMan } from './src/people_walk.js';
+import { PRISONERS } from './src/people_ways.js';
+import { loadBust, applyBust, idleBust, poseBust, bustLights } from './src/lipsync.js';
+
+const $ = (s) => document.querySelector(s);
+const ROOT = new URL('.', location.href).href;
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const getJSON = (p) => fetch(ROOT + p + '?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const canvas = $('#view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a2d33');
+bustLights(scene, renderer);
+const camera = new THREE.PerspectiveCamera(22, 1, 0.01, 20);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
+function resize() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+
+// ───────────── the whole man: body, walk, gestures ─────────────
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const sunL = scene.children.find((o) => o.isDirectionalLight), floor = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#6d6f72'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 5000; i++) { x.fillStyle = `rgba(${Math.random() < 0.5 ? '0,0,0' : '255,255,255'},.05)`; x.fillRect(Math.random() * 256, Math.random() * 256, 2, 2); } x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 3; x.strokeRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(10, 10); t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(10, 10).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 })); m.receiveShadow = true; m.visible = false; scene.add(m); return m; })();
+const wearOf = {};   // the clothes picked for a man who has more of them (characters.json wears)
+const men = {}; let whole = null, move = 'stand', bodyOn = false;
+const MAN = PRISONERS, POLICE = ['pali', 'imro'];
+const say = () => (move === 'talk' ? 1 : 0);
+async function wholeOf(c) {
+  const wear = c.wears ? wearOf[c.id] ?? '' : '';
+  return (men[c.id + wear] ??= (async () => {
+    if (c.prisoner || MAN[c.id]) { const m = await loadMan(ROOT, c.id), W = MAN[c.id]; let left = 0, k = 0, was = ''; const eye = new THREE.Vector3();
+      m.root.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
+      return { root: m.root, speed: m.speed, h: 1.7, m, update(dt) { left -= dt; if (move !== was || left < 0) { was = move; const l = move === 'walk' ? [W.walk] : W[move]; m.play(l[k++ % l.length]); left = move === 'walk' ? 1e9 : 7 + Math.random() * 5; } m.man.far(camera.position.distanceTo(eye.set(0, 1.6, 0).add(m.root.position))); m.update(dt, { talk: say(), mood: W.mood || 'calm', look: move === 'walk' ? null : camera.position }); } }; }
+    const a = await loadActor(ROOT, c.id, wear ? { wear } : {}); await a.live('stand');
+    return { root: a.root, speed: a.speed, h: 1.8, a, update(dt) { a.manner.set(move); a.pose.look = move === 'walk' ? null : camera.position; a.update(dt); if (anim && !audio.paused) applyBust(a.bust, anim, audio.currentTime); else if (move === 'talk') { talkT += dt; idleBust(a.bust, dt); const s = Math.max(0, 0.45 + 0.5 * Math.sin(talkT * 17 + 2.2 * Math.sin(talkT * 5.3))); a.bust.root.traverse((o) => { const d = o.morphTargetDictionary; if (d?.jawOpen !== undefined) o.morphTargetInfluences[d.jawOpen] = 0.32 * s; }); } else idleBust(a.bust, dt); } };
+  })());
+}
+let talkT = 0;
+function wearButtons(on) {
+  const box = $('#wears'), L = on && cur?.wears; box.hidden = !L; if (!L) return;
+  box.replaceChildren(...L.map(([k, name]) => { const b = document.createElement('button'); b.dataset.wear = k; b.textContent = name; b.classList.toggle('on', (wearOf[cur.id] ?? '') === k); b.onclick = () => { wearOf[cur.id] = k; showWhole(true); }; return b; }));
+}
+// The two policemen are not busts on a stand: every view, near or far, is the game's own officer (tuner.html), so the face, the
+// hair and the uniform can never differ between the bust and the whole man.
+const COP = { pali: [['kit_riotBare', 'Bez prilby'], ['kit_riot', 'Zásah: prilba so štítom'], ['ug_officer', 'Kanál K-7']], imro: [['kit_bajzaBare', 'Bez prilby'], ['kit_bajza', 'Zásah: oceľová prilba'], ['kit_offBajza', 'Služba (prológ)'], ['ug_buddy', 'Kanál K-7']] };
+let copShown = '';
+async function showCop(mode) {
+  const c = cur, body = mode === 'body', kit = body ? wearOf[c.id] ?? COP[c.id][0][0] : COP[c.id][0][0]; bodyOn = body; $('#moves').hidden = !body; floor.visible = false;
+  const box = $('#wears'); box.hidden = !body; if (body) box.replaceChildren(...COP[c.id].map(([k, name]) => { const b = document.createElement('button'); b.textContent = name; b.classList.toggle('on', k === kit); b.onclick = () => { wearOf[c.id] = k; showCop('body'); }; return b; }));
+  let f = $('#cop'); if (!f) { copShown = ''; f = document.createElement('iframe'); f.id = 'cop'; f.src = 'tuner.html'; f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#15181c'; canvas.after(f); if ($('#bw').classList.contains('on')) f.classList.add('bw'); }
+  f.title = c.name; const live = () => cur === c && camMode === mode && f.isConnected; $('#load').hidden = false;
+  while (live() && !f.contentWindow?.__tuner) await new Promise((r) => setTimeout(r, 60));
+  if (!live()) return; const T = f.contentWindow.__tuner;
+  if (copShown !== kit) { copShown = kit; await T.show(kit); if (!live() || copShown !== kit) return; }
+  T.setAnim(body && move === 'walk' ? 'walk' : 'idle'); T.pose(mode); T.spin(turning); $('#load').hidden = true;
+}
+async function showWhole(on) {
+  bodyOn = on; $('#moves').hidden = !on; floor.visible = on; if (whole) { scene.remove(whole.root); whole = null; } if (bust) bust.root.visible = !on; if (sunL) { sunL.castShadow = on; sunL.position.set(on ? 1.6 : 0.6, on ? 3.2 : 0.5, on ? 2.6 : 1); sunL.shadow.mapSize.set(2048, 2048); Object.assign(sunL.shadow.camera, { left: -1.6, right: 1.6, top: 2, bottom: -1.6, near: 0.3, far: 9 }); sunL.shadow.bias = -0.0004; sunL.shadow.normalBias = 0.012; sunL.shadow.camera.updateProjectionMatrix(); }
+  $('#cop')?.remove(); wearButtons(on); if (!on) return; const c = cur;
+  $('#load').textContent = `obliekam: ${c.name}…`; $('#load').hidden = false; let w = null; try { w = await wholeOf(c); } catch (e) { console.error(e); }
+  if (cur !== c || !bodyOn || (c.wears && w && w !== await wholeOf(c))) return; if (!w) { $('#load').textContent = 'Celé telo sa nepodarilo načítať.'; return; }
+  $('#load').hidden = true; whole = w; scene.add(w.root); camera.position.set(1.5, 1.25, 4.6); controls.target.set(0, 0.92, 0); controls.update();
+}
+document.querySelectorAll('[data-move]').forEach((b) => { b.onclick = () => { move = b.dataset.move; if ($('#cop')) showCop(camMode); document.querySelectorAll('[data-move]').forEach((x) => x.classList.toggle('on', x === b)); }; });
+
+let chars = [], cur = null, bust = null, index = null, line = null, anim = null, turning = false;
+const cache = {};
+const audio = new Audio(); audio.preload = 'auto';
+
+// ───────────── a character ─────────────
+async function select(c) {
+  cur = c; audio.pause(); line = null; anim = null; $('#sub').textContent = '';
+  document.querySelectorAll('.ch').forEach((d) => d.classList.toggle('sel', d.dataset.id === c.id));
+  $('#cname').textContent = c.name; $('#cdesc').textContent = c.desc || '';
+  $('#steps').innerHTML = c.steps.map((s) => `<li class="${s.state || ''}">${esc(s.t)}${s.note ? `<small>${esc(s.note)}</small>` : ''}</li>`).join('');
+  $('#nature').hidden = !c.nature; $('#cnature').textContent = c.nature || '';
+  if (bust) scene.remove(bust.root); if (!POLICE.includes(c.id)) $('#cop')?.remove();
+  if (c.prisoner) { bust = null; $('#stats').innerHTML = $('#tex').innerHTML = ''; $('#state').textContent = c.name; await frame('body'); return; }
+  $('#load').textContent = `načítavam ${c.name}…`; $('#load').hidden = false;
+  const t0 = performance.now();
+  const U = new URLSearchParams(location.search), alt = U.get('c') === c.id && U.get('glb') ? { glb: U.get('glb'), json: U.get('json'), raw: U.get('raw') === '1' } : {};   // (the bust pipeline's stages)
+  bust = cache[c.id] ??= await loadBust(ROOT, c.id, { bust: LOCAL ? Date.now() : (c.v || ''), ...alt });
+  if (c.normal != null) bust.root.traverse((o) => { if (o.isMesh && o.name === 'Skin' && o.material.normalMap) o.material.normalScale.setScalar(c.normal); });
+  if (cur !== c) return; if (!POLICE.includes(c.id)) scene.add(bust.root); $('#load').hidden = true;
+  stats(bust, c, performance.now() - t0);
+  frame(camMode); renderLines();
+}
+
+function stats(b, c, ms) {
+  const rows = []; let V = 0, T = 0; const tex = new Map();
+  b.root.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, v = g.attributes.position.count, t = (g.index ? g.index.count : v) / 3; V += v; T += t;
+    rows.push([o.name, v, t, Object.keys(o.morphTargetDictionary || {}).length]);
+    for (const m of [o.material].flat()) for (const k of ['map', 'normalMap', 'roughnessMap', 'aoMap', 'alphaMap'])
+      if (m[k]?.image) tex.set(m[k].uuid, [o.name, { map: 'farba', normalMap: 'normála', roughnessMap: 'ORM', aoMap: 'AO', alphaMap: 'alfa' }[k], m[k].image.width, m[k].image.height]);
+  });
+  $('#stats').innerHTML = `<tr><th>Objekt</th><th class="n">vrcholy</th><th class="n">trojuh.</th><th class="n">tvary</th></tr>` +
+    rows.map((r) => `<tr><td>${esc(r[0])}</td><td class="n">${r[1].toLocaleString('sk')}</td><td class="n">${Math.round(r[2]).toLocaleString('sk')}</td><td class="n">${r[3] || ''}</td></tr>`).join('') +
+    `<tr><th>spolu</th><th class="n">${V.toLocaleString('sk')}</th><th class="n">${Math.round(T).toLocaleString('sk')}</th><th></th></tr>`;
+  $('#tex').innerHTML = [...tex.values()].map((r) => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td class="n">${r[2]}×${r[3]}</td></tr>`).join('');
+  $('#state').textContent = `${c.name} · ${c.mb ? c.mb + ' MB · ' : ''}načítané za ${(ms / 1000).toFixed(1)} s`;
+}
+
+// ───────────── cameras ─────────────
+let camMode = 'face';
+function frame(mode) {
+  camMode = mode; document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('on', b.dataset.cam === mode));
+  if (POLICE.includes(cur?.id)) { if (bodyOn && whole) showWhole(false); return showCop(mode); }
+  if (mode === 'body') return showWhole(true); if (bodyOn) showWhole(false);
+  if (!bust) return;
+  const e = bust.eyes.clone(), c = mode === 'mouth' ? bust.mouth.clone() : mode === 'bust' ? e.clone().setY(e.y - 0.14) : e.clone().setY(e.y - 0.035);
+  const d = { face: [0, 0, 0.78], '34': [0.48, 0.04, 0.62], profile: [-0.8, 0, 0.02], bust: [0, 0.02, 1.55], mouth: [0, 0, 0.34] }[mode];
+  camera.position.set(c.x + d[0], c.y + d[1], c.z + d[2]); controls.target.copy(c); controls.update();
+}
+document.querySelectorAll('[data-cam]').forEach((b) => { b.onclick = () => frame(b.dataset.cam); });
+$('#bw').onclick = () => { const on = $('#bw').classList.toggle('on'); canvas.classList.toggle('bw', on); $('#cop')?.classList.toggle('bw', on); };
+$('#wire').onclick = () => { const on = $('#wire').classList.toggle('on'); for (const r of [bust?.root, $('#cop')?.contentWindow.__tuner?.subject?.root]) r?.traverse((o) => { if (o.isMesh && /Skin/.test(o.name)) o.material.wireframe = on; }); };
+$('#turn').onclick = () => { turning = $('#turn').classList.toggle('on'); $('#cop')?.contentWindow.__tuner?.spin(turning); };
+
+// ───────────── lipsync test with the policemen's lines ─────────────
+function renderLines() {
+  const el = $('#lines'); el.innerHTML = '';
+  if (!index) return;
+  for (const l of index.lines) {
+    const d = document.createElement('div'); d.className = 'ln' + (line?.id === l.id ? ' sel' : '');
+    d.innerHTML = `<i>${esc(index.speakers[l.who]?.name || l.who)}:</i> ${esc(l.text)}`;
+    d.onclick = () => play(l); el.append(d);
+  }
+}
+async function play(l) {
+  line = l; renderLines();
+  anim = await getJSON(`models/lipsync/${l.id}.json`);
+  audio.src = ROOT + l.file; audio.currentTime = 0; await audio.play().catch(() => {});
+  $('#cop')?.contentWindow.__tuner?.speak(cur.id, anim, () => (audio.paused && !audio.ended ? -1 : audio.currentTime));
+  $('#sub').textContent = l.text; $('#play').textContent = '❚❚ Pauza';
+}
+audio.onended = () => { $('#sub').textContent = ''; $('#play').textContent = '▶ Skúška lipsyncu'; anim = null; };
+$('#play').onclick = () => {
+  if (!audio.paused) { audio.pause(); $('#play').textContent = '▶ Skúška lipsyncu'; return; }
+  if (index) play(line || index.lines[Math.floor(Math.random() * index.lines.length)]);
+};
+
+// ───────────── loop ─────────────
+const clock = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (bust) {
+    if (window.__pose) poseBust(bust, window.__pose);   // check one shape: __pose = { jawOpen: 0.6 }
+    else if (anim && !audio.paused) applyBust(bust, anim, audio.currentTime); else idleBust(bust, dt);
+    if (turning) bust.root.rotation.y += dt * 0.35;
+  }
+  if (whole) { whole.update(dt); floor.material.map.offset.y += (whole.speed() || 0) * dt; if (turning) whole.root.rotation.y += dt * 0.35; else if (move === 'walk') whole.root.rotation.y = 0; }
+  controls.update(); renderer.render(scene, camera);
+  if (bust) $('#hud').textContent = `${camMode}  ${anim && !audio.paused ? audio.currentTime.toFixed(2) + ' s' : 'pokoj (žmurká)'}`;
+}
+
+(async () => {
+  try { globalThis.__bustTweak = JSON.parse(sessionStorage.bustTweak || 'null'); } catch {}   // __bustTweak survives a reload
+  { const t = new URLSearchParams(location.search).get('tweak'); if (t) try { globalThis.__bustTweak = JSON.parse(t); } catch {} }   // (the bust optimizer's candidates)
+  resize(); tick();
+  const data = await getJSON('models/busts/characters.json');
+  chars = data.characters;
+  const jail = await getJSON('models/crowd/roster.json').catch(() => ({ chars: [] })), S0 = { name: '', role: '', steps: [] };
+  for (const c of jail.chars) if (!chars.some((x) => x.id === c.id)) chars.push({ ...S0, id: c.id, prisoner: true, name: c.nick && c.nick !== c.name ? `${c.name} „${c.nick}“` : c.name, role: 'väzeň (vymyslený)', desc: 'Vymyslená postava: tvár aj telo od základu, modrá leopoldovská uniforma.', nature: PRISONERS[c.id]?.nature });
+  $('#list').innerHTML = chars.map((c) => `<div class="ch" data-id="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.role || '')}</span></div>`).join('');
+  document.querySelectorAll('.ch').forEach((d) => { d.onclick = () => select(chars.find((c) => c.id === d.dataset.id)); });
+  getJSON('models/lipsync/index.json').then((x) => { index = x; renderLines(); }).catch(() => {});
+  const want = new URLSearchParams(location.search).get('c');
+  await select(chars.find((c) => c.id === want) || chars[0]);
+  window.__postavy = { camera, controls, frame, sel: (id) => select(chars.find((c) => c.id === id)), get whole() { return whole; }, renderer, scene, step(dt) { whole.update(dt); floor.material.map.offset.y += (whole.speed() || 0) * dt; }, get bust() { return bust; } };
+  // orbit(yaw°, pitch°, distance m) around the eyes, for checking a bust from every side
+  window.__orbit = (yaw, pitch, dist, dy = -0.035) => { if (!bust) return; const e = bust.eyes.clone(); e.y += dy; const y = yaw * Math.PI / 180, p = pitch * Math.PI / 180;
+    camera.position.set(e.x + dist * Math.sin(y) * Math.cos(p), e.y + dist * Math.sin(p), e.z + dist * Math.cos(y) * Math.cos(p)); controls.target.copy(e); controls.update(); };
+  // a contact sheet: every view [yaw, pitch, dist, dy] rendered into one grid over the page (click it away)
+  window.__sheet = (views, cols = 4) => {
+    const w = canvas.width, h = canvas.height, k = Math.min(1, 1600 / (cols * w)), cw = Math.round(w * k), ch = Math.round(h * k), rows = Math.ceil(views.length / cols);
+    const sh = document.createElement('canvas'); sh.width = cw * cols; sh.height = ch * rows; const g = sh.getContext('2d');
+    if (bust) poseBust(bust, window.__pose || {});   // the face at rest (a hidden tab runs no frames: else the glTF's own weights)
+    views.forEach((v, i) => { if (Array.isArray(v)) __orbit(...v); else { camera.position.set(...v.p); controls.target.set(...v.t); } controls.update(); renderer.render(scene, camera); renderer.render(scene, camera); g.drawImage(canvas, (i % cols) * cw, Math.floor(i / cols) * ch, cw, ch); });
+    let im = document.getElementById('sheet'); if (!im) { im = document.createElement('img'); im.id = 'sheet'; im.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;object-fit:contain;background:#111;z-index:99'; im.onclick = () => im.remove(); document.body.append(im); }
+    im.src = sh.toDataURL(); return sh.width + 'x' + sh.height;
+  };
+  // the same, only the named meshes shown (__only), or one sheet per mesh hidden (__hideTest), labelled
+  window.__b = () => bust;
+  window.__only = (views, keep, cols) => { const st = []; bust.root.traverse((o) => { if (o.isMesh) { st.push([o, o.visible]); if (!keep.includes(o.name)) o.visible = false; } });
+    const r = __sheet(views, cols || Math.min(3, views.length)); for (const [o, v] of st) o.visible = v; return r; };
+  window.__hideTest = async (view, names) => {
+    const imgs = []; for (const nm of names) { const hid = []; bust.root.traverse((o) => { if (o.isMesh && o.name === nm && o.visible) { o.visible = false; hid.push(o); } }); __sheet([view], 1); imgs.push(document.getElementById('sheet').src); hid.forEach((o) => { o.visible = true; }); }
+    const ims = await Promise.all(imgs.map((u) => { const im = new Image(); im.src = u; return im.decode().then(() => im); }));
+    const w = ims[0].width / 3, h = ims[0].height / 3, cv = document.createElement('canvas'); cv.width = w * 3; cv.height = h * Math.ceil(names.length / 3); const g = cv.getContext('2d');
+    ims.forEach((im, i) => { g.drawImage(im, (i % 3) * w, Math.floor(i / 3) * h, w, h); g.fillStyle = 'yellow'; g.font = '20px sans-serif'; g.fillText(names[i], (i % 3) * w + 8, Math.floor(i / 3) * h + 24); });
+    document.getElementById('sheet').src = cv.toDataURL(); return 'ok';
+  };
+  // the bust pipeline (tools/bust_pipeline.py): per view [yaw, pitch, dist, dy] the render and a mask of the skin
+  // (white: the face's own skin, nothing in front of it) as PNG data URLs
+  window.__pipeShots = async (views) => {
+    const THREE = await import('three'); if (bust) poseBust(bust, window.__pose || {});
+    const white = new THREE.MeshBasicMaterial({ color: 0xffffff }), black = new THREE.MeshBasicMaterial({ color: 0x000000 }), out = [];
+    for (const v of views) {
+      // [yaw, pitch, dist, dy, landmark]: round a landmark of the bust (bust.json) instead of the eyes
+      if (typeof v[4] === 'string') { const L = bust.info.landmarks[v[4]] || bust.info[v[4]], y = v[0] * Math.PI / 180, p = v[1] * Math.PI / 180, t = new THREE.Vector3(L[0], L[1] + v[3], L[2]);
+        camera.position.set(t.x + v[2] * Math.sin(y) * Math.cos(p), t.y + v[2] * Math.sin(p), t.z + v[2] * Math.cos(y) * Math.cos(p)); controls.target.copy(t); }
+      else __orbit(...v);
+      controls.update(); renderer.render(scene, camera); renderer.render(scene, camera);
+      const img = renderer.domElement.toDataURL('image/png'); const sw = [];
+      scene.traverse((o) => { if (o.isMesh && o.visible) { sw.push([o, o.material]); o.material = o.name === 'Skin' ? white : black; } });
+      const bg = scene.background; scene.background = new THREE.Color(0); renderer.render(scene, camera);
+      const mask = renderer.domElement.toDataURL('image/png'); scene.background = bg; for (const [o, m] of sw) o.material = m;
+      out.push({ img, mask });
+    }
+    renderer.render(scene, camera); return out;
+  };
+  window.__views = {
+    all: [[0, 0, 1.3, -0.1], [-35, 5, 1.2, -0.08], [-90, 0, 1.1, -0.06], [-140, 5, 1.2, -0.06], [180, 5, 1.3, -0.08], [40, -35, 1.0, -0.05], [20, 35, 1.1, -0.08], [90, 0, 1.1, -0.06]],
+    nose: [[0, -50, 0.32, -0.05], [-35, -25, 0.32, -0.045], [-90, -5, 0.32, -0.04], [0, 0, 0.32, -0.04]],
+    ear: [[-90, 0, 0.32, -0.02], [-125, 5, 0.34, -0.01], [-60, 5, 0.34, -0.01], [-90, 40, 0.4, 0.0]],
+    close: [[0, -40, 0.45, -0.05], [-25, -20, 0.45, -0.05], [-90, 0, 0.45, -0.02], [-120, 0, 0.5, -0.02], [0, 30, 0.6, -0.12], [-30, 35, 0.6, -0.12], [30, -10, 0.45, -0.1], [-60, -15, 0.55, -0.12]],
+  };
+})();
+</script>
+</body>
+</html>

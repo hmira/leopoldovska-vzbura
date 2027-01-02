@@ -1,0 +1,202 @@
+{
+ "note": "Kanál K-7: zvukové efekty z ElevenLabs (sound-generation). name: [počet variantov, dĺžka s, popis, loop]. Súbory models/sfx/canal/<name>-<i>.mp3. Nahráva tools/sfx_gen.py; hra (src/ug_audio.js) ich použije namiesto syntézy, kým sa nenačítajú, hrá syntéza. Syčanie hadíc s acetylénom ostáva syntetizované.",
+ "sfx": {
+  "maskIn": [
+   4,
+   1.3,
+   "single slow inhale of a man through a rubber gas mask of a closed-circuit oxygen breathing apparatus, soft click of the demand valve, heard from inside the mask, very close, dry, no reverb, no voice"
+  ],
+  "maskOut": [
+   4,
+   1.6,
+   "single slow exhale of a man through the rubber exhalation valve of a gas mask, the valve flap flutters, heard from inside the mask, very close, dry, no reverb"
+  ],
+  "maskInHard": [
+   3,
+   0.8,
+   "one quick hard inhale of an exhausted man through a rubber gas mask breathing apparatus, valve click, panting, very close, dry"
+  ],
+  "maskOutHard": [
+   3,
+   0.9,
+   "one quick hard exhale of an exhausted man through a rubber gas mask valve, panting, very close, dry"
+  ],
+  "breathIn": [
+   3,
+   1.0,
+   "one quiet nervous inhale of a man through the mouth, very close microphone, dry, no reverb"
+  ],
+  "breathOut": [
+   3,
+   1.2,
+   "one quiet nervous exhale of a man through the mouth, very close microphone, dry, no reverb"
+  ],
+  "gasp": [
+   2,
+   0.8,
+   "a man gasps in shock, sharp inhale, close, dry"
+  ],
+  "cough": [
+   3,
+   1.8,
+   "a man coughs violently, choking on toxic gas, harsh, close, dry"
+  ],
+  "don": [
+   1,
+   3.4,
+   "a man pulls a rubber gas mask hood over his head: rubber stretching and squeaking, straps pulled tight, buckle clicks, then the first sharp exhale through the valve, very close, dry"
+  ],
+  "stepWater": [
+   6,
+   0.7,
+   "single footstep of a heavy rubber boot in ankle-deep water in a concrete sewer tunnel, splash and slosh"
+  ],
+  "runWater": [
+   4,
+   0.6,
+   "single running footstep splashing hard through shin-deep water in a concrete sewer tunnel"
+  ],
+  "stepConcrete": [
+   4,
+   0.5,
+   "single footstep of a heavy military boot on wet gritty concrete, close"
+  ],
+  "rungFoot": [
+   4,
+   0.8,
+   "heavy boot stepping down onto a rusty iron rung in a concrete manhole shaft, metallic clank"
+  ],
+  "rungHand": [
+   4,
+   0.5,
+   "close-up: a gloved hand slaps and grips a rusty steel ladder rung, clear metallic clink, loud, short"
+  ],
+  "rungLoose": [
+   1,
+   1.6,
+   "rusty iron ladder rung tearing loose from a concrete wall under a boot, metal screech and crack"
+  ],
+  "fallSplash": [
+   1,
+   1.8,
+   "a man in heavy gear falls a short distance into knee-deep water in a sewer, big heavy splash, gear clattering"
+  ],
+  "gateKick": [
+   3,
+   1.0,
+   "heavy boot kick into a rusted iron grate in a tunnel, metal bang and rattle, rust crumbling"
+  ],
+  "gateCreak": [
+   3,
+   1.8,
+   "rusted iron hinge creaking and groaning under force, slow, metallic"
+  ],
+  "gateFall": [
+   1,
+   2.5,
+   "heavy iron grate breaks off its rusted hinges and falls flat into shallow water in a concrete tunnel, metal crash, splash"
+  ],
+  "cutStrain": [
+   2,
+   1.0,
+   "bolt cutter jaws squeezing a thick steel chain, metal creaking under strain"
+  ],
+  "chainCut": [
+   1,
+   1.4,
+   "bolt cutters snap a thick steel chain, sharp metallic snap, padlock and chain links rattle and fall onto wet concrete"
+  ],
+  "mudPull": [
+   3,
+   1.6,
+   "heavy iron grate being dragged out of thick sucking mud, wet suction squelch, metal scraping"
+  ],
+  "mudFree": [
+   1,
+   2.2,
+   "an iron grate rips free from deep mud with a loud wet suck, then is dropped with a metal clang into water"
+  ],
+  "crawl": [
+   5,
+   0.9,
+   "a man crawling on his elbows through wet mud and gravel in a narrow tunnel, clothes dragging, close"
+  ],
+  "rumble": [
+   2,
+   4.0,
+   "deep groan of a concrete tunnel ceiling about to collapse, cracking, rumbling, grit and pebbles trickling down"
+  ],
+  "rockFall": [
+   3,
+   0.8,
+   "a chunk of concrete falls onto a wet tunnel floor, thud and crumble"
+  ],
+  "valveTurn": [
+   3,
+   1.2,
+   "turning a stiff rusty iron valve wheel by hand, metal squeak and grind"
+  ],
+  "valveShut": [
+   1,
+   1.4,
+   "a big steam valve closes with a final heavy metallic clunk"
+  ],
+  "drip": [
+   6,
+   0.6,
+   "a single water drop falls into a puddle in a reverberant concrete tunnel"
+  ],
+  "rat": [
+   3,
+   1.2,
+   "rats squeaking and scurrying in a sewer"
+  ],
+  "darkSplash": [
+   1,
+   1.5,
+   "something splashes in water far away in a dark echoing tunnel"
+  ],
+  "hoseDrop": [
+   2,
+   1.2,
+   "a rubber hose slides down through a metal drain grate and slaps onto wet concrete"
+  ],
+  "shot": [
+   1,
+   2.0,
+   "a single rifle shot in a narrow concrete tunnel, very loud, echoing"
+  ],
+  "boom": [
+   1,
+   4.0,
+   "acetylene gas explosion in an underground sewer tunnel, deep blast, rumble, falling debris"
+  ],
+  "torch": [
+   2,
+   0.5,
+   "click of a flashlight switch"
+  ],
+  "rustle": [
+   3,
+   0.6,
+   "rustle of a rubberized protective suit and gear straps, close"
+  ],
+  "o2": [
+   2,
+   1.0,
+   "short hiss of the oxygen dosing valve of a closed-circuit breathing apparatus"
+  ],
+  "waterAmb": [
+   1,
+   12.0,
+   "ambience of an old brick and concrete sewer tunnel: slowly flowing water, distant drips, low hollow hum, reverberant, no voices",
+   true
+  ],
+  "steam": [
+   1,
+   5.0,
+   "continuous jet of hot steam hissing from a broken pipe",
+   true
+  ]
+ }
+}

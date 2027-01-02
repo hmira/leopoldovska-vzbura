@@ -1,0 +1,239 @@
+{
+  "about": "Úlohy pre slučku. status: todo | doing | done | dropped. impact 1–5 (zisk na kritériách), effort 1–5. Slučka berie najvyššie (impact × váha najslabšieho kritéria) ÷ effort a vždy len jednu.",
+  "items": [
+    {
+      "id": "b01",
+      "title": "Celé UI do slovenčiny a dobové volacie znaky namiesto SALT-1/2",
+      "criteria": [
+        "language",
+        "history"
+      ],
+      "facts": [],
+      "impact": 3,
+      "effort": 1,
+      "status": "done",
+      "note": "Volacie znaky SOKOL-1/2, riadenie VELÍN; v crowd.js boli hlášky väzňov po slovensky už predtým."
+    },
+    {
+      "id": "b02",
+      "title": "Úvodná karta a rádio: amnestia 1. 1. 1990, § 41, väzni v Hrade, 28. marec",
+      "criteria": [
+        "story",
+        "history"
+      ],
+      "facts": [
+        "f02",
+        "f04",
+        "f09",
+        "f10"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "status": "todo"
+    },
+    {
+      "id": "b03",
+      "title": "Dobová výzbroj: obušok, štít, slzný plyn; vz. 58 iba pre výsadkárov a s obmedzenými nábojmi",
+      "criteria": [
+        "history",
+        "gameplay"
+      ],
+      "facts": [
+        "f14"
+      ],
+      "impact": 5,
+      "effort": 3,
+      "status": "todo"
+    },
+    {
+      "id": "b04",
+      "title": "Nahradiť cvičenie s bedňou misiou 28. marca: vytrhnutie vrát brány VIII, postup do Hradu, zadržanie",
+      "criteria": [
+        "gameplay",
+        "history"
+      ],
+      "facts": [
+        "f11",
+        "f12",
+        "f15"
+      ],
+      "impact": 5,
+      "effort": 4,
+      "status": "todo"
+    },
+    {
+      "id": "b05",
+      "title": "Rukojemníci na streche: zachrániť dvoch skôr, než ich väzni upália",
+      "criteria": [
+        "gameplay",
+        "history"
+      ],
+      "facts": [
+        "f08",
+        "f15"
+      ],
+      "impact": 4,
+      "effort": 3,
+      "status": "todo"
+    },
+    {
+      "id": "b06",
+      "title": "Horiaca strecha Hradu, dym a plynové fľaše pri bráne VIII",
+      "criteria": [
+        "visual",
+        "history"
+      ],
+      "facts": [
+        "f11"
+      ],
+      "impact": 3,
+      "effort": 3,
+      "status": "todo"
+    },
+    {
+      "id": "b07",
+      "title": "Súmrak 28. marca (17:00) namiesto úsvitu",
+      "criteria": [
+        "visual",
+        "history"
+      ],
+      "facts": [
+        "f12"
+      ],
+      "impact": 2,
+      "effort": 1,
+      "status": "todo"
+    },
+    {
+      "id": "b08",
+      "title": "Transparenty a nápisy na strechách: „Amnestiu všetkým, alebo nikomu!“",
+      "criteria": [
+        "visual",
+        "story"
+      ],
+      "facts": [
+        "f07"
+      ],
+      "impact": 2,
+      "effort": 2,
+      "status": "todo",
+      "note": "Iná vetva (26ad07b) pridala transparenty; overiť text hesla."
+    },
+    {
+      "id": "b09",
+      "title": "Väzni so zbraňami z dielní: bodce, nože, Molotovove koktaily",
+      "criteria": [
+        "history",
+        "gameplay"
+      ],
+      "facts": [
+        "f06",
+        "f14"
+      ],
+      "impact": 3,
+      "effort": 3,
+      "status": "todo"
+    },
+    {
+      "id": "b10",
+      "title": "Skóre deeskalácie: odmeniť zadržanie bez zranení, trestať zbytočnú silu",
+      "criteria": [
+        "gameplay",
+        "history"
+      ],
+      "facts": [
+        "f15",
+        "f16"
+      ],
+      "impact": 4,
+      "effort": 2,
+      "status": "todo"
+    },
+    {
+      "id": "b11",
+      "title": "Zvuk: skandovanie davu, megafón vyjednávača, psy, vrtuľník",
+      "criteria": [
+        "audio"
+      ],
+      "facts": [
+        "f13"
+      ],
+      "impact": 3,
+      "effort": 2,
+      "status": "todo"
+    },
+    {
+      "id": "b12",
+      "title": "Ďalšie zložky zásahu: psovodi, obrnený transportér, vodné delo",
+      "criteria": [
+        "history",
+        "visual"
+      ],
+      "facts": [
+        "f13"
+      ],
+      "impact": 3,
+      "effort": 4,
+      "status": "todo"
+    },
+    {
+      "id": "b13",
+      "title": "Kapitola rokovaní: hráč počúva Sachera / Mečiara cez megafón a vyberá, kedy zasiahnuť",
+      "criteria": [
+        "story",
+        "gameplay"
+      ],
+      "facts": [
+        "f09",
+        "f10"
+      ],
+      "impact": 3,
+      "effort": 4,
+      "status": "todo"
+    },
+    {
+      "id": "b14",
+      "title": "Epilóg: obete, škody, odvolanie Sámela, útek 1991, súd 1993, zdroje a sporné body",
+      "criteria": [
+        "story",
+        "history"
+      ],
+      "facts": [
+        "f16",
+        "f17",
+        "f18",
+        "f19",
+        "f20"
+      ],
+      "impact": 4,
+      "effort": 1,
+      "status": "done",
+      "note": "src/epilogue.js číta improve/canon.json, takže epilóg rastie s kánonom."
+    },
+    {
+      "id": "b15",
+      "title": "Merač FPS a času načítania do auditu; zmenšiť modely davu",
+      "criteria": [
+        "tech"
+      ],
+      "facts": [],
+      "impact": 2,
+      "effort": 2,
+      "status": "todo"
+    },
+    {
+      "id": "b16",
+      "title": "Dobové označenie výstroja: VB / ZNB namiesto „POLÍCIA“ na vestách",
+      "criteria": [
+        "history",
+        "visual"
+      ],
+      "facts": [
+        "f13"
+      ],
+      "impact": 2,
+      "effort": 1,
+      "status": "done"
+    }
+  ]
+}

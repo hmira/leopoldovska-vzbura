@@ -1,0 +1,10 @@
+{
+ "PWalkCalm": 1.0073,
+ "PWalkHeavy": 0.9883,
+ "PWalkShort": 0.9133,
+ "PWalkFormal": 1.078,
+ "PWalkTired": 0.6805,
+ "PWalkOld": 0.5989,
+ "PWalkYoung": 1.2145,
+ "PWalkNormal": 1.1376
+}

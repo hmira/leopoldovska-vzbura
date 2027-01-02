@@ -1,0 +1,765 @@
+{
+ "_help": "Written by blender/crowd_pack.py from the bake notes — do not edit.",
+ "chars": [
+  {
+   "id": "pupkac",
+   "name": "Jožo",
+   "nick": "Pupkáč",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brown.png"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow009.png",
+     "color": "#3b2d24"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#3b2d24",
+     "shell": 0,
+     "shells": 4
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#3b2d24",
+     "shell": 1,
+     "shells": 4
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#3b2d24",
+     "shell": 2,
+     "shells": 4
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#3b2d24",
+     "shell": 3,
+     "shells": 4
+    }
+   },
+   "hips": 0.9677260518074036,
+   "height": 1.7412081956863403
+  },
+  {
+   "id": "gejza",
+   "name": "Gejza",
+   "nick": "Gejza",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brownlight.png"
+    },
+    "Hair": {
+     "tex": "hair_short04.png",
+     "color": "#120d0a"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow010.png",
+     "color": "#120d0a"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 0.9975926876068115,
+   "height": 1.774503231048584
+  },
+  {
+   "id": "fuzac",
+   "name": "Ondrej",
+   "nick": "Fúzač",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_grey.png"
+    },
+    "Hair": {
+     "tex": "hair_short02.png",
+     "color": "#4d4540"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow009.png",
+     "color": "#4d4540"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#40342c",
+     "shell": 0,
+     "shells": 5
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#40342c",
+     "shell": 1,
+     "shells": 5
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#40342c",
+     "shell": 2,
+     "shells": 5
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#40342c",
+     "shell": 3,
+     "shells": 5
+    },
+    "Beard4": {
+     "tex": "strands.png",
+     "color": "#40342c",
+     "shell": 4,
+     "shells": 5
+    }
+   },
+   "hips": 1.0354037284851074,
+   "height": 1.8295323848724365
+  },
+  {
+   "id": "robo",
+   "name": "Robo",
+   "nick": "Svalovec",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_green.png"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow001.png",
+     "color": "#3a2c22"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 1.1114836931228638,
+   "height": 1.9396048784255981
+  },
+  {
+   "id": "dedo",
+   "name": "Imro",
+   "nick": "Dedo",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brown.png"
+    },
+    "Hair": {
+     "tex": "hair_short02.png",
+     "color": "#b8b4ae"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow006.png",
+     "color": "#b8b4ae"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#c4c0ba",
+     "shell": 0,
+     "shells": 5
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#c4c0ba",
+     "shell": 1,
+     "shells": 5
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#c4c0ba",
+     "shell": 2,
+     "shells": 5
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#c4c0ba",
+     "shell": 3,
+     "shells": 5
+    },
+    "Beard4": {
+     "tex": "strands.png",
+     "color": "#c4c0ba",
+     "shell": 4,
+     "shells": 5
+    }
+   },
+   "hips": 0.9724888801574707,
+   "height": 1.7326862812042236
+  },
+  {
+   "id": "maros",
+   "name": "Maroš",
+   "nick": "Plešo",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brownlight.png"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow007.png",
+     "color": "#4a3a2c"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 1.0508854389190674,
+   "height": 1.8611139059066772
+  },
+  {
+   "id": "patrik",
+   "name": "Patrik",
+   "nick": "Chrobák",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brown.png"
+    },
+    "Hair": {
+     "tex": "hair_short01.png",
+     "color": "#5b4330"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow004.png",
+     "color": "#5b4330"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 1.0055800676345825,
+   "height": 1.794629454612732
+  },
+  {
+   "id": "marek",
+   "name": "Marek",
+   "nick": "Dlháň",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brownlight.png"
+    },
+    "Hair": {
+     "tex": "hair_short01.png",
+     "color": "#8a6a45"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow002.png",
+     "color": "#8a6a45"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 1.2015931606292725,
+   "height": 2.102443218231201
+  },
+  {
+   "id": "lubo",
+   "name": "Ľubo",
+   "nick": "Brada",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_grey.png"
+    },
+    "Hair": {
+     "tex": "hair_short02.png",
+     "color": "#3e2c20"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow009.png",
+     "color": "#3e2c20"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#3a2a1e",
+     "shell": 0,
+     "shells": 5
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#3a2a1e",
+     "shell": 1,
+     "shells": 5
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#3a2a1e",
+     "shell": 2,
+     "shells": 5
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#3a2a1e",
+     "shell": 3,
+     "shells": 5
+    },
+    "Beard4": {
+     "tex": "strands.png",
+     "color": "#3a2a1e",
+     "shell": 4,
+     "shells": 5
+    }
+   },
+   "hips": 1.044600009918213,
+   "height": 1.8446502685546875
+  },
+  {
+   "id": "lajos",
+   "name": "Lajoš",
+   "nick": "Lajoš",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_green.png"
+    },
+    "Hair": {
+     "tex": "hair_short04.png",
+     "color": "#16110e"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow011.png",
+     "color": "#16110e"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#14100c",
+     "shell": 0,
+     "shells": 4
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#14100c",
+     "shell": 1,
+     "shells": 4
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#14100c",
+     "shell": 2,
+     "shells": 4
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#14100c",
+     "shell": 3,
+     "shells": 4
+    }
+   },
+   "hips": 0.9914326667785645,
+   "height": 1.767058253288269
+  },
+  {
+   "id": "stefan",
+   "name": "Štefan",
+   "nick": "Bager",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brown.png"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow001.png",
+     "color": "#2e241c"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#2e241c",
+     "shell": 0,
+     "shells": 4
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#2e241c",
+     "shell": 1,
+     "shells": 4
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#2e241c",
+     "shell": 2,
+     "shells": 4
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#2e241c",
+     "shell": 3,
+     "shells": 4
+    }
+   },
+   "hips": 0.944564938545227,
+   "height": 1.6769497394561768
+  },
+  {
+   "id": "juraj",
+   "name": "Juraj",
+   "nick": "Ryšavý",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brownlight.png"
+    },
+    "Hair": {
+     "tex": "hair_short02.png",
+     "color": "#9c4a1e"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow005.png",
+     "color": "#9c4a1e"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 1.0553052425384521,
+   "height": 1.871889352798462
+  },
+  {
+   "id": "vlado",
+   "name": "Vlado",
+   "nick": "Plešatý",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brown.png"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow003.png",
+     "color": "#4a3c32"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#4a3c32",
+     "shell": 0,
+     "shells": 4
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#4a3c32",
+     "shell": 1,
+     "shells": 4
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#4a3c32",
+     "shell": 2,
+     "shells": 4
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#4a3c32",
+     "shell": 3,
+     "shells": 4
+    }
+   },
+   "hips": 1.0106810331344604,
+   "height": 1.7963767051696777
+  },
+  {
+   "id": "karol",
+   "name": "Karol",
+   "nick": "Šedivák",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brownlight.png"
+    },
+    "Hair": {
+     "tex": "hair_short01.png",
+     "color": "#a8a49e"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow012.png",
+     "color": "#a8a49e"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#b0aca6",
+     "shell": 0,
+     "shells": 5
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#b0aca6",
+     "shell": 1,
+     "shells": 5
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#b0aca6",
+     "shell": 2,
+     "shells": 5
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#b0aca6",
+     "shell": 3,
+     "shells": 5
+    },
+    "Beard4": {
+     "tex": "strands.png",
+     "color": "#b0aca6",
+     "shell": 4,
+     "shells": 5
+    }
+   },
+   "hips": 1.0266962051391602,
+   "height": 1.8143683671951294
+  },
+  {
+   "id": "rasto",
+   "name": "Rasťo",
+   "nick": "Metalista",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_grey.png"
+    },
+    "Hair": {
+     "tex": "hair_short02.png",
+     "color": "#2a1e16"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow010.png",
+     "color": "#2a1e16"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#2a1e16",
+     "shell": 0,
+     "shells": 5
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#2a1e16",
+     "shell": 1,
+     "shells": 5
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#2a1e16",
+     "shell": 2,
+     "shells": 5
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#2a1e16",
+     "shell": 3,
+     "shells": 5
+    },
+    "Beard4": {
+     "tex": "strands.png",
+     "color": "#2a1e16",
+     "shell": 4,
+     "shells": 5
+    }
+   },
+   "hips": 1.074497938156128,
+   "height": 1.8937312364578247
+  },
+  {
+   "id": "dusan",
+   "name": "Dušan",
+   "nick": "Jazva",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_green.png"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow007.png",
+     "color": "#3a2e26"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#3a2e26",
+     "shell": 0,
+     "shells": 4
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#3a2e26",
+     "shell": 1,
+     "shells": 4
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#3a2e26",
+     "shell": 2,
+     "shells": 4
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#3a2e26",
+     "shell": 3,
+     "shells": 4
+    }
+   },
+   "hips": 1.0478098392486572,
+   "height": 1.8521205186843872
+  },
+  {
+   "id": "dezo",
+   "name": "Dežo",
+   "nick": "Dežo",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brown.png"
+    },
+    "Hair": {
+     "tex": "hair_short01.png",
+     "color": "#100c0a"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow011.png",
+     "color": "#100c0a"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 0.9829167127609253,
+   "height": 1.7519354820251465
+  },
+  {
+   "id": "igor",
+   "name": "Igor",
+   "nick": "Profesor",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brownlight.png"
+    },
+    "Hair": {
+     "tex": "hair_short02.png",
+     "color": "#6a6058"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow008.png",
+     "color": "#6a6058"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#6a6058",
+     "shell": 0,
+     "shells": 4
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#6a6058",
+     "shell": 1,
+     "shells": 4
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#6a6058",
+     "shell": 2,
+     "shells": 4
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#6a6058",
+     "shell": 3,
+     "shells": 4
+    }
+   },
+   "hips": 1.040952444076538,
+   "height": 1.8461636304855347
+  },
+  {
+   "id": "kamil",
+   "name": "Kamil",
+   "nick": "Feťák",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brown.png"
+    },
+    "Hair": {
+     "tex": "hair_short04.png",
+     "color": "#4a3e30"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow004.png",
+     "color": "#4a3e30"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    }
+   },
+   "hips": 1.0218212604522705,
+   "height": 1.8220072984695435
+  },
+  {
+   "id": "viliam",
+   "name": "Viliam",
+   "nick": "Šéf",
+   "cards": {
+    "Eyes": {
+     "tex": "eye_brownlight.png"
+    },
+    "Hair": {
+     "tex": "hair_short04.png",
+     "color": "#1a1410"
+    },
+    "Eyebrows": {
+     "tex": "brows_eyebrow009.png",
+     "color": "#1a1410"
+    },
+    "Eyelashes": {
+     "tex": "lashes.png"
+    },
+    "Beard0": {
+     "tex": "strands.png",
+     "color": "#1a1410",
+     "shell": 0,
+     "shells": 5
+    },
+    "Beard1": {
+     "tex": "strands.png",
+     "color": "#1a1410",
+     "shell": 1,
+     "shells": 5
+    },
+    "Beard2": {
+     "tex": "strands.png",
+     "color": "#1a1410",
+     "shell": 2,
+     "shells": 5
+    },
+    "Beard3": {
+     "tex": "strands.png",
+     "color": "#1a1410",
+     "shell": 3,
+     "shells": 5
+    },
+    "Beard4": {
+     "tex": "strands.png",
+     "color": "#1a1410",
+     "shell": 4,
+     "shells": 5
+    }
+   },
+   "hips": 1.130339503288269,
+   "height": 1.9739195108413696
+  }
+ ]
+}

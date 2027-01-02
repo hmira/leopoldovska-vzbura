@@ -1,0 +1,3915 @@
+{
+ "from": "63603f8",
+ "count": 407,
+ "lines": [
+  {
+   "level": "prolog",
+   "who": "MODERÁTOR",
+   "text": "Dobrý večer. Už takmer mesiac pokračuje vzbura vo väznici v Leopoldove.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:691",
+   "dynamic": false,
+   "id": "5bde9d9f90"
+  },
+  {
+   "level": "prolog",
+   "who": "MODERÁTOR",
+   "text": "Väzni, na ktorých sa nevzťahuje januárová amnestia prezidenta republiky, sa zabarikádovali v budove zvanej Hrad.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:691",
+   "dynamic": false,
+   "id": "2196a61f6c"
+  },
+  {
+   "level": "prolog",
+   "who": "MODERÁTOR",
+   "text": "Na strechách visia transparenty. Vzbúrenci žiadajú amnestiu pre všetkých a zrušenie paragrafu 41.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:692",
+   "dynamic": false,
+   "id": "76c8fd4d06"
+  },
+  {
+   "level": "prolog",
+   "who": "MEČIAR",
+   "text": "Rokovali sme dlho a s dobrou vôľou. Vyšli sme v ústrety, kde sa dalo.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:693",
+   "dynamic": false,
+   "id": "a8f7a16a48"
+  },
+  {
+   "level": "prolog",
+   "who": "MEČIAR",
+   "text": "Štát však nemôže ustúpiť vydieraniu. Termín, ktorý sme stanovili, platí.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:693",
+   "dynamic": false,
+   "id": "c9daa39fbd"
+  },
+  {
+   "level": "prolog",
+   "who": "MEČIAR",
+   "text": "Ak sa situácia do 28. marca nevyrieši, poriadok vo väznici sa obnoví.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:693",
+   "dynamic": false,
+   "id": "3c790d62f6"
+  },
+  {
+   "level": "prolog",
+   "who": "MODERÁTOR",
+   "text": "Federálny minister vnútra Richard Sacher potvrdil, že rokovania s väzňami sa zatiaľ nepodarilo uzavrieť.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:694",
+   "dynamic": false,
+   "id": "2056c614d1"
+  },
+  {
+   "level": "prolog",
+   "who": "MODERÁTOR",
+   "text": "A teraz počasie. Zajtra ráno na západe Slovenska zamračené, ráno hmla, okolo päť stupňov.",
+   "kind": "tv",
+   "src": "src/prolog_room.js:695",
+   "dynamic": false,
+   "id": "295f29c6ab"
+  },
+  {
+   "level": "prolog",
+   "who": "MRÁZ",
+   "text": "No vidíš. Aspoň niekto.",
+   "kind": "voice",
+   "src": "src/prolog.js:556",
+   "dynamic": false,
+   "id": "2aee81595d"
+  },
+  {
+   "level": "prolog",
+   "who": "KŇAZOVIČ",
+   "text": "Obušok, štít, maska. Hotovo.",
+   "kind": "voice",
+   "src": "src/prolog.js:591",
+   "dynamic": false,
+   "id": "aab7744de4"
+  },
+  {
+   "level": "prolog",
+   "who": "VELITEĽ",
+   "text": "Vypnite to. Počúvajte.",
+   "kind": "voice",
+   "src": "src/prolog.js:629",
+   "dynamic": false,
+   "id": "c5892afe41"
+  },
+  {
+   "level": "prolog",
+   "who": "VELITEĽ",
+   "text": "Zajtra o piatej nástup na dvore. O šiestej odchod do Leopoldova, štyri dodávky.",
+   "kind": "voice",
+   "src": "src/prolog.js:630",
+   "dynamic": false,
+   "id": "8d278abddc"
+  },
+  {
+   "level": "prolog",
+   "who": "VELITEĽ",
+   "text": "Výstroj: obušok, štít, plynová maska. Strelné zbrane zostávajú v sklade – to je rozkaz z ministerstva.",
+   "kind": "voice",
+   "src": "src/prolog.js:631",
+   "dynamic": false,
+   "id": "3626d800a1"
+  },
+  {
+   "level": "prolog",
+   "who": "ŠTEFKO",
+   "text": "A keď oni budú mať nože?",
+   "kind": "voice",
+   "src": "src/prolog.js:632",
+   "dynamic": false,
+   "id": "4024023672"
+  },
+  {
+   "level": "prolog",
+   "who": "VELITEĽ",
+   "text": "Tak budete rozmýšľať skôr, ako ich budú mať v ruke. Kňazovič, výstroj si vyzdvihni hneď. Ostatní spať.",
+   "kind": "voice",
+   "src": "src/prolog.js:633",
+   "dynamic": false,
+   "id": "2e61e63dcb"
+  },
+  {
+   "level": "arrival",
+   "who": "VELÍN",
+   "text": "Sokol, tu Velín. Kde ste? Ostatné posádky už stoja.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:324",
+   "dynamic": false,
+   "id": "b702f2e8fc",
+   "file": "models/voice/b702f2e8fc.mp3",
+   "voice": "Jaro (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDEC",
+   "text": "Velín, Sokol. Sme pred Hlohovskou bránou, o dve minúty sme na mieste.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:325",
+   "dynamic": false,
+   "id": "5e3c89c5c1",
+   "file": "models/voice/5e3c89c5c1.mp3",
+   "voice": "Tomáš H (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELÍN",
+   "text": "Rozumiem. Za bránou zastavte pri čate. A pozor na strechy, zhadzujú z nich škridle.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:326",
+   "dynamic": false,
+   "id": "fafbcefca2",
+   "file": "models/voice/fafbcefca2.mp3",
+   "voice": "Jaro (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Pozri na tie autá. Pol okresu tu stojí a nikto nevie, čo ďalej.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:327",
+   "dynamic": false,
+   "id": "007d283cb6",
+   "file": "models/voice/007d283cb6.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDEC",
+   "text": "Za múrom je ich vyše dvetisíc. A my sme štyria v jednej dodávke.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:328",
+   "dynamic": false,
+   "id": "22f6d3ea0b",
+   "file": "models/voice/22f6d3ea0b.mp3",
+   "voice": "Tomáš H (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "STRÁŽ",
+   "text": "Stáť! Kto ste a kam idete?",
+   "kind": "radio",
+   "src": "src/level_arrival.js:331",
+   "dynamic": false,
+   "id": "ac49671e81",
+   "file": "models/voice/ac49671e81.mp3",
+   "voice": "Rastislav (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDEC",
+   "text": "Posádka Sokol z Hlohovca. Veliteľ čaty nás čaká.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:332",
+   "dynamic": false,
+   "id": "310732a0e2",
+   "file": "models/voice/310732a0e2.mp3",
+   "voice": "Tomáš H (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "STRÁŽ",
+   "text": "To dnes hovorí každý. Vy vpredu, preukaz.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:333",
+   "dynamic": false,
+   "id": "e5783c4d09",
+   "file": "models/voice/e5783c4d09.mp3",
+   "voice": "Rastislav (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "STRÁŽ",
+   "text": "Kňazovič. Dobre. V noci nám odtiaľto odviezli dvoch chlapcov do nemocnice.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:336",
+   "dynamic": false,
+   "id": "12b522e6cb",
+   "file": "models/voice/12b522e6cb.mp3",
+   "voice": "Rastislav (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Čo sa im stalo?",
+   "kind": "radio",
+   "src": "src/level_arrival.js:337",
+   "dynamic": false,
+   "id": "96f1b46302",
+   "file": "models/voice/96f1b46302.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "STRÁŽ",
+   "text": "Škridla. Zo striech vidia na celú cestu. Prilby na hlavu a pri budovách nestojte.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:338",
+   "dynamic": false,
+   "id": "3178cd0354",
+   "file": "models/voice/3178cd0354.mp3",
+   "voice": "Rastislav (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "STRÁŽ",
+   "text": "Choďte, choďte! Nestojte v bráne!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:341",
+   "dynamic": false,
+   "id": "6808ff216d",
+   "file": "models/voice/6808ff216d.mp3",
+   "voice": "Rastislav (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDEC",
+   "text": "Tak a sme v tom. Bez flinty, s obuškom. Ako na futbal.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:342",
+   "dynamic": false,
+   "id": "b9efdcc676",
+   "file": "models/voice/b9efdcc676.mp3",
+   "voice": "Tomáš H (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Na futbale ti nikto nepríde s nabrúsenou lyžicou.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:343",
+   "dynamic": false,
+   "id": "f5913c7b43",
+   "file": "models/voice/f5913c7b43.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDEC",
+   "text": "Imro, ty si tam slúžil. Je pravda, čo sa hovorí? Že tam jedného ubili vlastní?",
+   "kind": "radio",
+   "src": "src/level_arrival.js:344",
+   "dynamic": false,
+   "id": "2fbff487f5",
+   "file": "models/voice/2fbff487f5.mp3",
+   "voice": "Tomáš H (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Neviem. Ale dnu neveríš nikomu. Ani nám.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:345",
+   "dynamic": false,
+   "id": "dd132a3097",
+   "file": "models/voice/dd132a3097.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDEC",
+   "text": "Počuli ste to? Už nás vítajú.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:347",
+   "dynamic": false,
+   "id": "df1191bfa2",
+   "file": "models/voice/df1191bfa2.mp3",
+   "voice": "Tomáš H (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDEC",
+   "text": "Sme tu. Vystupovať. A držte sa spolu.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:348",
+   "dynamic": false,
+   "id": "345145ceb5",
+   "file": "models/voice/345145ceb5.mp3",
+   "voice": "Tomáš H (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Kňazovič a Bajza, posádka Sokol. Hlásime príchod.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:350",
+   "dynamic": false,
+   "id": "6cab161f73",
+   "file": "models/voice/6cab161f73.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Termín vypršal, ale hore ešte rokujú. Rozkaz na zásah zatiaľ nemáme.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:351",
+   "dynamic": false,
+   "id": "5c24256850",
+   "file": "models/voice/5c24256850.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Kým čakáme, obíďte čatu. Sú tu od polnoci a potrebujú vidieť niekoho čerstvého.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:352",
+   "dynamic": false,
+   "id": "2b3742068e",
+   "file": "models/voice/2b3742068e.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Rozumiem.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:353",
+   "dynamic": false,
+   "id": "8b4e5c2219",
+   "file": "models/voice/8b4e5c2219.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "ŠTEFKO",
+   "text": "Od polnoci tu stojím s tým plechom. Ruky si už ani necítim.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:356",
+   "dynamic": false,
+   "id": "e4c9745883",
+   "file": "models/voice/e4c9745883.mp3",
+   "voice": "Martin (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Vydrž. Keď sa to pohne, pôjdeme vedľa seba.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:357",
+   "dynamic": false,
+   "id": "286535e9ac",
+   "file": "models/voice/286535e9ac.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "ŠTEFKO",
+   "text": "Len aby som sa nemusel pozerať hore. Vždy keď sa pozriem, niečo letí.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:358",
+   "dynamic": false,
+   "id": "7b92f8d1b4",
+   "file": "models/voice/7b92f8d1b4.mp3",
+   "voice": "Martin (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDÁK",
+   "text": "Brat mi robí v kotolni za tým múrom. Od rána sa neozval.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:361",
+   "dynamic": false,
+   "id": "ce80353d4d",
+   "file": "models/voice/ce80353d4d.mp3",
+   "voice": "Róbert (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Nájdeme ho.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:362",
+   "dynamic": false,
+   "id": "15bf534c56",
+   "file": "models/voice/15bf534c56.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "HUDÁK",
+   "text": "Nemusíš nič sľubovať. Len keby si ho stretol, volá sa Jano.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:363",
+   "dynamic": false,
+   "id": "ccc76b0766",
+   "file": "models/voice/ccc76b0766.mp3",
+   "voice": "Róbert (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "DANIŠ",
+   "text": "Na všetkých kanáloch je ticho. To sa mi nepáči.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:366",
+   "dynamic": false,
+   "id": "55e7552f7f",
+   "file": "models/voice/55e7552f7f.mp3",
+   "voice": "Andrej (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Čo hovorí veliteľstvo?",
+   "kind": "radio",
+   "src": "src/level_arrival.js:367",
+   "dynamic": false,
+   "id": "227106cab8",
+   "file": "models/voice/227106cab8.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "DANIŠ",
+   "text": "Že rokujú. To hovoria od včera.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:368",
+   "dynamic": false,
+   "id": "85772e1f2d",
+   "file": "models/voice/85772e1f2d.mp3",
+   "voice": "Andrej (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "RUSNÁK",
+   "text": "Nehladkajte ho. Od rána vetrí smerom k tej vyhorenej dielni.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:371",
+   "dynamic": false,
+   "id": "796196bd73",
+   "file": "models/voice/796196bd73.mp3",
+   "voice": "Tibor (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Je tam niekto?",
+   "kind": "radio",
+   "src": "src/level_arrival.js:372",
+   "dynamic": false,
+   "id": "fc44937e53",
+   "file": "models/voice/fc44937e53.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "RUSNÁK",
+   "text": "On sa ešte nikdy nemýlil.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:373",
+   "dynamic": false,
+   "id": "3023a86476",
+   "file": "models/voice/3023a86476.mp3",
+   "voice": "Tibor (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Na streche dielne! Všetci za dodávky, kryte sa!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:376",
+   "dynamic": false,
+   "id": "8a66617790",
+   "file": "models/voice/8a66617790.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Bež, Pali! Za auto!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:376",
+   "dynamic": false,
+   "id": "dc73dcef3b",
+   "file": "models/voice/dc73dcef3b.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Si celý? Mráz tam ostal. Dostal to do ramena.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:378",
+   "dynamic": false,
+   "id": "cb1867b28a",
+   "file": "models/voice/cb1867b28a.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Kňazovič, vezmite štít a priveďte ho. Kollár, pripravte plyn!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:379",
+   "dynamic": false,
+   "id": "1112d21b2a",
+   "file": "models/voice/1112d21b2a.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "MRÁZ",
+   "text": "Rameno. Nemôžem ním pohnúť.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:381",
+   "dynamic": false,
+   "id": "e3c8534d12",
+   "file": "models/voice/e3c8534d12.mp3",
+   "voice": "Matúš (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "Drž sa pri mne. Pod štít a ideme.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:381",
+   "dynamic": false,
+   "id": "52db02a0b9",
+   "file": "models/voice/52db02a0b9.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Máš ho. Sadni si, chlape, už je po tom.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:382",
+   "dynamic": false,
+   "id": "739ee5c18a",
+   "file": "models/voice/739ee5c18a.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Kollár, teraz! Plyn na strechu!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:382",
+   "dynamic": false,
+   "id": "0d6890ef72",
+   "file": "models/voice/0d6890ef72.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Sťahujú sa! Rozkaz na zásah stále nemáme.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:384",
+   "dynamic": false,
+   "id": "f745c4ca22",
+   "file": "models/voice/f745c4ca22.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Dovtedy dvor bloku C. Štíty, rad, zatlačiť. Zadržať, nie zbiť. Jasné?",
+   "kind": "radio",
+   "src": "src/level_arrival.js:385",
+   "dynamic": false,
+   "id": "30a5d3cc24",
+   "file": "models/voice/30a5d3cc24.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Kňazovič, vy máte štít, idete vpredu vedľa Štefka. Krokom vpred!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:386",
+   "dynamic": false,
+   "id": "59c9ea344c",
+   "file": "models/voice/59c9ea344c.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Vieš, čo je na tom najhoršie? Polovicu z nich poznám po mene.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:389",
+   "dynamic": false,
+   "id": "34b6c11935",
+   "file": "models/voice/34b6c11935.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "SOKOL-1",
+   "text": "A oni teba?",
+   "kind": "radio",
+   "src": "src/level_arrival.js:390",
+   "dynamic": false,
+   "id": "035c0d5217",
+   "file": "models/voice/035c0d5217.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Oni mňa tiež.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:391",
+   "dynamic": false,
+   "id": "4e2b51873a",
+   "file": "models/voice/4e2b51873a.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Štíty hore! Neutekať, držať rad!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:393",
+   "dynamic": false,
+   "id": "6ddf950dec",
+   "file": "models/voice/6ddf950dec.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Tam sú. Stoja pred céčkom.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:394",
+   "dynamic": false,
+   "id": "0a942ec69d",
+   "file": "models/voice/0a942ec69d.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Pomaly. Štíty pred seba a nikto nebeží.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:394",
+   "dynamic": false,
+   "id": "6dbd05ed21",
+   "file": "models/voice/6dbd05ed21.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Ustupujú. Stáť! Ďalej nejdeme, nechajte ich odísť.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:395",
+   "dynamic": false,
+   "id": "9671928560",
+   "file": "models/voice/9671928560.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELÍN",
+   "text": "Sokol, tu Velín. Rokovania sa predlžujú. Držte dvor a čakajte na rozkaz.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:397",
+   "dynamic": false,
+   "id": "b22936553c",
+   "file": "models/voice/b22936553c.mp3",
+   "voice": "Jaro (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "VELITEĽ",
+   "text": "Počuli ste. Dvor držíme my. Nikto sám a nikto dopredu.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:398",
+   "dynamic": false,
+   "id": "d4cae3828e",
+   "file": "models/voice/d4cae3828e.mp3",
+   "voice": "Juraj (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Štít hore, Pali!",
+   "kind": "radio",
+   "src": "src/level_arrival.js:400",
+   "dynamic": false,
+   "id": "b7bab1e43a",
+   "file": "models/voice/b7bab1e43a.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "arrival",
+   "who": "BAJZA",
+   "text": "Poď, Pali. Veliteľ nás už hľadá.",
+   "kind": "radio",
+   "src": "src/level_arrival.js:914",
+   "dynamic": false,
+   "id": "b830016103",
+   "file": "models/voice/b830016103.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "yard",
+   "who": "SOKOL-1",
+   "text": "K zemi! Ľahni si, ruky za hlavu!",
+   "kind": "radio",
+   "src": "src/main.js:167",
+   "dynamic": false,
+   "id": "7969314184"
+  },
+  {
+   "level": "yard",
+   "who": "VÄZEŇ",
+   "text": "Dobre, dobre! Už ležím!",
+   "kind": "shout",
+   "src": "src/main.js:168",
+   "dynamic": false,
+   "id": "2c63a41e04"
+  },
+  {
+   "level": "yard",
+   "who": "SOKOL-2",
+   "text": "Pozor, hádžu kamene!",
+   "kind": "radio",
+   "src": "src/main.js:202",
+   "dynamic": false,
+   "id": "ba6b6efc2e"
+  },
+  {
+   "level": "yard",
+   "who": "VELÍN",
+   "text": "SOKOL, dvor bloku C je váš. Začnite výcvik.",
+   "kind": "radio",
+   "src": "src/main.js:446",
+   "dynamic": false,
+   "id": "f91cc171da"
+  },
+  {
+   "level": "yard",
+   "who": "SOKOL-2",
+   "text": "Som hneď za tebou.",
+   "kind": "radio",
+   "src": "src/main.js:447",
+   "dynamic": false,
+   "id": "8565e317a3"
+  },
+  {
+   "level": "yard",
+   "who": "VELÍN",
+   "text": "Výcvik splnený. SOKOL, pozrite sa do kanála K-7, či sa ním dá prejsť pod múrom.",
+   "kind": "radio",
+   "src": "src/main.js:908",
+   "dynamic": false,
+   "id": "04420eaed0"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Pánty sú zhnité od hrdze. Opri sa do nej a vylom ju.",
+   "kind": "radio",
+   "src": "src/underground.js:74",
+   "dynamic": false,
+   "id": "8800d82e7b",
+   "file": "models/voice/8800d82e7b.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Reťaz a zámka. Kliešte máš na opasku. Rýchlo, plyn hustne.",
+   "kind": "radio",
+   "src": "src/underground.js:75",
+   "dynamic": false,
+   "id": "c7b224f9fa",
+   "file": "models/voice/c7b224f9fa.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Zapadla do bahna. Chyť ju oboma rukami a ťahaj, kryjem ťa.",
+   "kind": "radio",
+   "src": "src/underground.js:76",
+   "dynamic": false,
+   "id": "5cce793034",
+   "file": "models/voice/5cce793034.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Pali, máš pod štyridsaťpäť barov. Nebež, dýchaj pomaly.",
+   "kind": "radio",
+   "src": "src/underground.js:957",
+   "dynamic": false,
+   "id": "eab7a1f336",
+   "file": "models/voice/eab7a1f336.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Dochádza ti kyslík! Pomaly, ale k šachte, hneď!",
+   "kind": "radio",
+   "src": "src/underground.js:958",
+   "dynamic": false,
+   "id": "5ada2cc2e1",
+   "file": "models/voice/5ada2cc2e1.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-1",
+   "text": "Poklop dole. Svetlo mám, prístroj mám. Aj tú flintu, čo nám vraj nedajú.",
+   "kind": "radio",
+   "src": "src/underground.js:1067",
+   "dynamic": false,
+   "id": "82f894d354",
+   "file": "models/voice/82f894d354.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Počujem ťa. Zberač ide pod múrom až ku kotolni. Po ceste sú mreže.",
+   "kind": "radio",
+   "src": "src/underground.js:1091",
+   "dynamic": false,
+   "id": "8fd38400d5",
+   "file": "models/voice/8fd38400d5.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Stoj! Hore pri vpustiach niekto je. Niečo spúšťajú dole…",
+   "kind": "radio",
+   "src": "src/underground.js:1162",
+   "dynamic": false,
+   "id": "d64bb42994",
+   "file": "models/voice/d64bb42994.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "VELÍN",
+   "text": "Sokol, väzni púšťajú do kanála acetylén! Okamžite prístroj! A nestrieľajte, stačí jedna iskra!",
+   "kind": "radio",
+   "src": "src/underground.js:1163",
+   "dynamic": false,
+   "id": "5a81892b22",
+   "file": "models/voice/5a81892b22.mp3",
+   "voice": "Jaro (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Praská to! Nezastavuj, plaz sa!",
+   "kind": "radio",
+   "src": "src/underground.js:1279",
+   "dynamic": false,
+   "id": "fdae36c994",
+   "file": "models/voice/fdae36c994.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-1",
+   "text": "Idem… ešte pár metrov.",
+   "kind": "radio",
+   "src": "src/underground.js:1280",
+   "dynamic": false,
+   "id": "b68e4f12cc",
+   "file": "models/voice/b68e4f12cc.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Strop spadol. Ale pozri dole, niekto tu vyhrabal dieru a podoprel ju doskami.",
+   "kind": "radio",
+   "src": "src/underground.js:1388",
+   "dynamic": false,
+   "id": "db8a4d15f9",
+   "file": "models/voice/db8a4d15f9.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-1",
+   "text": "Hrnček, sviečka… Toto nekopali včera. Kopali to mesiace.",
+   "kind": "radio",
+   "src": "src/underground.js:1390",
+   "dynamic": false,
+   "id": "be68f7f4d2",
+   "file": "models/voice/be68f7f4d2.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Prešiel si. Idem za tebou.",
+   "kind": "radio",
+   "src": "src/underground.js:1392",
+   "dynamic": false,
+   "id": "097b5ad790",
+   "file": "models/voice/097b5ad790.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Som dole. Choď prvý, som za tebou.",
+   "kind": "radio",
+   "src": "src/underground.js:1462",
+   "dynamic": false,
+   "id": "6be1d267d2",
+   "file": "models/voice/6be1d267d2.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Aj ja mám kuklu. Choď, kryjem ťa.",
+   "kind": "radio",
+   "src": "src/underground.js:1475",
+   "dynamic": false,
+   "id": "1c24d84b3d",
+   "file": "models/voice/1c24d84b3d.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-1",
+   "text": "Je dole. Ten rachot museli počuť až hore.",
+   "kind": "radio",
+   "src": "src/underground.js:1560",
+   "dynamic": false,
+   "id": "7ee9b1d8b8",
+   "file": "models/voice/7ee9b1d8b8.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Dobre. Na ďalšej križovatke pozor, jedna vetva je zavalená. Pamätám si ju ešte zo služby.",
+   "kind": "radio",
+   "src": "src/underground.js:1560",
+   "dynamic": false,
+   "id": "ed7702abd5",
+   "file": "models/voice/ed7702abd5.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Posledná. Šachta je kúsok, nad ňou je kotolňa.",
+   "kind": "radio",
+   "src": "src/underground.js:1560",
+   "dynamic": false,
+   "id": "092af5e4e2",
+   "file": "models/voice/092af5e4e2.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Ventil je zavretý. Môžeš ísť.",
+   "kind": "radio",
+   "src": "src/underground.js:1624",
+   "dynamic": false,
+   "id": "2d77694aac",
+   "file": "models/voice/2d77694aac.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Para z kotolne! Počkaj, kým to povolí, potom prebehni.",
+   "kind": "radio",
+   "src": "src/underground.js:1793",
+   "dynamic": false,
+   "id": "ae0f23e626",
+   "file": "models/voice/ae0f23e626.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-1",
+   "text": "Kuklu mám. Dýcham z prístroja. Idem.",
+   "kind": "radio",
+   "src": "src/underground.js:1946",
+   "dynamic": false,
+   "id": "70efb2d24a",
+   "file": "models/voice/70efb2d24a.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-1",
+   "text": "Imro… za mrežou niečo špliechlo.",
+   "kind": "radio",
+   "src": "src/underground.js:1972",
+   "dynamic": false,
+   "id": "d5f77aefa0",
+   "file": "models/voice/d5f77aefa0.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "Potkany. Sú tu veľké ako mačky. Svieť pred seba a choď.",
+   "kind": "radio",
+   "src": "src/underground.js:1973",
+   "dynamic": false,
+   "id": "118e9753b9",
+   "file": "models/voice/118e9753b9.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-2",
+   "text": "To červené svetlo vpredu, to je šachta ku kotolni. Hore je peklo, priprav sa.",
+   "kind": "radio",
+   "src": "src/underground.js:1978",
+   "dynamic": false,
+   "id": "e666ee0118",
+   "file": "models/voice/e666ee0118.mp3",
+   "voice": "Richard (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "canal",
+   "who": "SOKOL-1",
+   "text": "Tu je zavalené. Nejde to. Vraciam sa.",
+   "kind": "radio",
+   "src": "src/underground.js:2014",
+   "dynamic": false,
+   "id": "6ca6f99250",
+   "file": "models/voice/6ca6f99250.mp3",
+   "voice": "Daniel (sk)",
+   "model": "eleven_v4"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Nepustíme vás!",
+   "kind": "shout",
+   "src": "src/level_gate.js:194",
+   "dynamic": false,
+   "id": "dc48361a1e"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Choďte preč!",
+   "kind": "shout",
+   "src": "src/level_gate.js:194",
+   "dynamic": false,
+   "id": "237d4fd0c1"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Amnestiu!",
+   "kind": "shout",
+   "src": "src/level_gate.js:194",
+   "dynamic": false,
+   "id": "d688d1ddec"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Držte to! Držte!",
+   "kind": "shout",
+   "src": "src/level_gate.js:195",
+   "dynamic": false,
+   "id": "2b84742a91"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Amnestiu pre všetkých!",
+   "kind": "shout",
+   "src": "src/level_gate.js:195",
+   "dynamic": false,
+   "id": "a7c80fd1c4"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Nepustíme vás dnu!",
+   "kind": "shout",
+   "src": "src/level_gate.js:195",
+   "dynamic": false,
+   "id": "5decfedf91"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Kamene! Podávajte kamene!",
+   "kind": "shout",
+   "src": "src/level_gate.js:195",
+   "dynamic": false,
+   "id": "15857d3848"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Sem sa nedostanete!",
+   "kind": "shout",
+   "src": "src/level_gate.js:195",
+   "dynamic": false,
+   "id": "839ad3edbd"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Zatlačte, chlapi!",
+   "kind": "shout",
+   "src": "src/level_gate.js:195",
+   "dynamic": false,
+   "id": "1f701a9983"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Strieľajú!",
+   "kind": "shout",
+   "src": "src/level_gate.js:445",
+   "dynamic": false,
+   "id": "e323b61a75"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Dole hlavy!",
+   "kind": "shout",
+   "src": "src/level_gate.js:445",
+   "dynamic": false,
+   "id": "73c7df5d80"
+  },
+  {
+   "level": "gate",
+   "who": "VÄZEŇ",
+   "text": "Bachari strieľajú!",
+   "kind": "shout",
+   "src": "src/level_gate.js:445",
+   "dynamic": false,
+   "id": "9dc27b13ee"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Plyn zabral, ustupujú od barikády! Teraz kopaj!",
+   "kind": "radio",
+   "src": "src/level_gate.js:464",
+   "dynamic": false,
+   "id": "30db24f9f1"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-5",
+   "text": "Veliteľ, kry sa pod štít!",
+   "kind": "radio",
+   "src": "src/level_gate.js:478",
+   "dynamic": false,
+   "id": "27307e84f6"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-5",
+   "text": "Poď ku mne pod štít, padajú škridle!",
+   "kind": "radio",
+   "src": "src/level_gate.js:478",
+   "dynamic": false,
+   "id": "75f2176f4a"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-5",
+   "text": "Drž sa pri štíte, kryjem ťa zhora!",
+   "kind": "radio",
+   "src": "src/level_gate.js:478",
+   "dynamic": false,
+   "id": "244b278f8d"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Pozor zhora, drž sa pri mne!",
+   "kind": "radio",
+   "src": "src/level_gate.js:479",
+   "dynamic": false,
+   "id": "96855182e6"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Veliteľ, zasiahol ťa kus krytiny — kry sa!",
+   "kind": "radio",
+   "src": "src/level_gate.js:479",
+   "dynamic": false,
+   "id": "0b9dd243d6"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Vystreľ nad strechu, nech zaľahnú!",
+   "kind": "radio",
+   "src": "src/level_gate.js:479",
+   "dynamic": false,
+   "id": "5f64bcf74f"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Au! Dostal som kameňom!",
+   "kind": "radio",
+   "src": "src/level_gate.js:497",
+   "dynamic": false,
+   "id": "3be0aac3aa"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Hádžu po nás dlažobné kocky!",
+   "kind": "radio",
+   "src": "src/level_gate.js:497",
+   "dynamic": false,
+   "id": "b71a38370b"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Kryte sa!",
+   "kind": "radio",
+   "src": "src/level_gate.js:497",
+   "dynamic": false,
+   "id": "386845b5e7"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-4",
+   "text": "Pozor, strecha! Hádžu po nás škridle — kryte sa za panely alebo vystreľte nad nich!",
+   "kind": "radio",
+   "src": "src/level_gate.js:507",
+   "dynamic": false,
+   "id": "8c7c6fade7"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "K zemi! Ruky za hlavu!",
+   "kind": "radio",
+   "src": "src/level_gate.js:559",
+   "dynamic": false,
+   "id": "f6dd5e66fa"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Ľahni si! Tvárou k zemi!",
+   "kind": "radio",
+   "src": "src/level_gate.js:559",
+   "dynamic": false,
+   "id": "de54360c4f"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Ruky, aby som ich videl!",
+   "kind": "radio",
+   "src": "src/level_gate.js:559",
+   "dynamic": false,
+   "id": "4684673c20"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Nehýb sa! Ležať!",
+   "kind": "radio",
+   "src": "src/level_gate.js:559",
+   "dynamic": false,
+   "id": "8112ee1104"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Dole, dole! Ruky na chrbát!",
+   "kind": "radio",
+   "src": "src/level_gate.js:559",
+   "dynamic": false,
+   "id": "d4dd68047b"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Si celý? Ideme znova, spolu!",
+   "kind": "radio",
+   "src": "src/level_gate.js:574",
+   "dynamic": false,
+   "id": "792d02a6fd"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-3",
+   "text": "Mreža je dole! Trhajte barikádu!",
+   "kind": "radio",
+   "src": "src/level_gate.js:615",
+   "dynamic": false,
+   "id": "e3ac8b286a"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-3",
+   "text": "Barikáda už povolila! Ešte jeden-dva kopy a sme dnu!",
+   "kind": "radio",
+   "src": "src/level_gate.js:619",
+   "dynamic": false,
+   "id": "6c463daddb"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Barikáda padla! Vpred, všetci dnu!",
+   "kind": "radio",
+   "src": "src/level_gate.js:658",
+   "dynamic": false,
+   "id": "f283674796"
+  },
+  {
+   "level": "gate",
+   "who": "VELÍN",
+   "text": "Všetkých k zemi. Nikoho nenechajte za chrbtom.",
+   "kind": "radio",
+   "src": "src/level_gate.js:658",
+   "dynamic": false,
+   "id": "4bdc696da5"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Plyn zabral, ustupujú! Teraz do barikády!",
+   "kind": "radio",
+   "src": "src/level_gate.js:704",
+   "dynamic": false,
+   "id": "97343966ce"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Strecha! Kryjem!",
+   "kind": "radio",
+   "src": "src/level_gate.js:831",
+   "dynamic": false,
+   "id": "7778d520ae"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Varovné nad hlavy!",
+   "kind": "radio",
+   "src": "src/level_gate.js:831",
+   "dynamic": false,
+   "id": "7765883f61"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Zlez dole! Strieľam!",
+   "kind": "radio",
+   "src": "src/level_gate.js:831",
+   "dynamic": false,
+   "id": "a0e01eec3e"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-4",
+   "text": "Pohyb! Ideme!",
+   "kind": "radio",
+   "src": "src/level_gate.js:840",
+   "dynamic": false,
+   "id": "607d5f806f"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-4",
+   "text": "Postupujeme!",
+   "kind": "radio",
+   "src": "src/level_gate.js:840",
+   "dynamic": false,
+   "id": "81dbfafa7a"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-4",
+   "text": "Druhá dvojica, za mnou!",
+   "kind": "radio",
+   "src": "src/level_gate.js:840",
+   "dynamic": false,
+   "id": "c1b17099b8"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Kryjem! Choďte!",
+   "kind": "radio",
+   "src": "src/level_gate.js:840",
+   "dynamic": false,
+   "id": "553a57315c"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-5",
+   "text": "Veliteľ, na tvoj pohyb. Ideme k tým panelom.",
+   "kind": "radio",
+   "src": "src/level_gate.js:845",
+   "dynamic": false,
+   "id": "5c1df77d71"
+  },
+  {
+   "level": "gate",
+   "who": "VELÍN",
+   "text": "SOKOL, postupujte k bráne. Kým stojíte, hádžu po vás.",
+   "kind": "radio",
+   "src": "src/level_gate.js:846",
+   "dynamic": false,
+   "id": "4316c13d07"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Mám ťa pod štítom, kopaj!",
+   "kind": "radio",
+   "src": "src/level_gate.js:856",
+   "dynamic": false,
+   "id": "f09f4046f6"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-3",
+   "text": "Raz, dva… teraz!",
+   "kind": "radio",
+   "src": "src/level_gate.js:921",
+   "dynamic": false,
+   "id": "75d63bc3ba"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-3",
+   "text": "Spolu! Teraz!",
+   "kind": "radio",
+   "src": "src/level_gate.js:921",
+   "dynamic": false,
+   "id": "1f63a0bc4c"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-3",
+   "text": "Ešte raz! Teraz!",
+   "kind": "radio",
+   "src": "src/level_gate.js:921",
+   "dynamic": false,
+   "id": "575c0d7c52"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-3",
+   "text": "Do toho! Teraz!",
+   "kind": "radio",
+   "src": "src/level_gate.js:921",
+   "dynamic": false,
+   "id": "2eb1ff0780"
+  },
+  {
+   "level": "gate",
+   "who": "VELÍN",
+   "text": "SOKOL, zabarikádovali sa v bráne bloku C. Je ich asi tridsať, niektorí sú na streche.",
+   "kind": "radio",
+   "src": "src/level_gate.js:952",
+   "dynamic": false,
+   "id": "c744f5a621"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-5",
+   "text": "Idem so štítom vpredu. Postupujeme od krytu ku krytu, na tvoj pohyb.",
+   "kind": "radio",
+   "src": "src/level_gate.js:953",
+   "dynamic": false,
+   "id": "fe44c7fe79"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Tí na streche zaľahnú, keď na nich namieriš alebo vystrelíš nad nich.",
+   "kind": "radio",
+   "src": "src/level_gate.js:954",
+   "dynamic": false,
+   "id": "0fe3092d6e"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-1",
+   "text": "Nemám granát, počkám na doplnenie.",
+   "kind": "radio",
+   "src": "src/level_gate.js:960",
+   "dynamic": false,
+   "id": "8849371a10"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-1",
+   "text": "Plyn!",
+   "kind": "radio",
+   "src": "src/level_gate.js:975",
+   "dynamic": false,
+   "id": "7276505911"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Tak! Spolu to ide!",
+   "kind": "radio",
+   "src": "src/level_gate.js:984",
+   "dynamic": false,
+   "id": "61a56faba5"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, držíme pozíciu.",
+   "kind": "radio",
+   "src": "src/level_gate.js:994",
+   "dynamic": false,
+   "id": "e0be26dfde"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, pokračujeme.",
+   "kind": "radio",
+   "src": "src/level_gate.js:994",
+   "dynamic": false,
+   "id": "c0b9990304"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, presúvame sa.",
+   "kind": "radio",
+   "src": "src/level_gate.js:997",
+   "dynamic": false,
+   "id": "72b2049e43"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL (čata)",
+   "text": "Držia to! Hádžem plyn!",
+   "kind": "radio",
+   "src": "src/level_gate.js:1025",
+   "dynamic": false,
+   "id": "fd12ddba25"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-3",
+   "text": "Sme pri bráne! Poďme, všetci naraz!",
+   "kind": "radio",
+   "src": "src/level_gate.js:1029",
+   "dynamic": false,
+   "id": "0bf986c2ff"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-4",
+   "text": "Držia to zvnútra! Hoď tam plyn!",
+   "kind": "radio",
+   "src": "src/level_gate.js:1051",
+   "dynamic": false,
+   "id": "7bba51a2e5"
+  },
+  {
+   "level": "gate",
+   "who": "SOKOL-2",
+   "text": "Stlač T a hoď im slzný granát za barikádu, inak ju nepustia!",
+   "kind": "radio",
+   "src": "src/level_gate.js:1052",
+   "dynamic": false,
+   "id": "5733f9c6fa"
+  },
+  {
+   "level": "gate",
+   "who": "VELÍN",
+   "text": "Brána je naša. Dobrá práca, SOKOL.",
+   "kind": "radio",
+   "src": "src/level_gate.js:1072",
+   "dynamic": false,
+   "id": "a9f9fd6935"
+  },
+  {
+   "level": "gate",
+   "who": "VELÍN",
+   "text": "Vzbúrenci držia kotolňu. SOKOL-1, choďte kanálom, ktorý ste dopoludnia preskúmali, a vyjdite im za chrbtom.",
+   "kind": "radio",
+   "src": "src/level_gate.js:1073",
+   "dynamic": false,
+   "id": "22858b4b52"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Sme pri kotolni! Vzbúrenci držia priestor — varovná paľba alebo plyn T!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:31",
+   "dynamic": false,
+   "id": "c26f2e560f"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Kotolňa pod kontrolou, postupujeme do stredu dvora!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:32",
+   "dynamic": false,
+   "id": "ec6c3d6da1"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-3",
+   "text": "Vodné delo kryje ľavé krídlo, držíme líniu! Pozor na kamene zo stredu dvora!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:36",
+   "dynamic": false,
+   "id": "d8a9cebf28"
+  },
+  {
+   "level": "boiler",
+   "who": "VELÍN",
+   "text": "Stred nádvoria zabezpečený. SOKOL, dokončite vstup do Bloku C!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:37",
+   "dynamic": false,
+   "id": "6f854856db"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Posledná skupina pri vstupe do Bloku C! Zlomte ich odpor, bez zbytočných zranení!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:41",
+   "dynamic": false,
+   "id": "7c8e7db35f"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-1",
+   "text": "Vstup do Bloku C je náš. Nikto nezomrel.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:42",
+   "dynamic": false,
+   "id": "8991c02db2"
+  },
+  {
+   "level": "boiler",
+   "who": "VÄZEŇ",
+   "text": "Odkiaľ prišli?! Z kanála!",
+   "kind": "shout",
+   "src": "src/level_boiler.js:52",
+   "dynamic": false,
+   "id": "d716d96be2"
+  },
+  {
+   "level": "boiler",
+   "who": "VÄZEŇ",
+   "text": "Ustúpte, nedáme sa!",
+   "kind": "shout",
+   "src": "src/level_boiler.js:53",
+   "dynamic": false,
+   "id": "ba2066dcb0"
+  },
+  {
+   "level": "boiler",
+   "who": "VÄZEŇ",
+   "text": "Amnestiu pre všetkých!",
+   "kind": "shout",
+   "src": "src/level_boiler.js:54",
+   "dynamic": false,
+   "id": "80ea04cc5a"
+  },
+  {
+   "level": "boiler",
+   "who": "VÄZEŇ",
+   "text": "Plyn! Zakryte si tvár!",
+   "kind": "shout",
+   "src": "src/level_boiler.js:55",
+   "dynamic": false,
+   "id": "79e43d0b62"
+  },
+  {
+   "level": "boiler",
+   "who": "VÄZEŇ",
+   "text": "Choďte preč od Bloku C!",
+   "kind": "shout",
+   "src": "src/level_boiler.js:56",
+   "dynamic": false,
+   "id": "19ec1e8c94"
+  },
+  {
+   "level": "boiler",
+   "who": "VÄZEŇ",
+   "text": "Sme ľudia, nie zvieratá!",
+   "kind": "shout",
+   "src": "src/level_boiler.js:57",
+   "dynamic": false,
+   "id": "b2448b21f7"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Pozor, drž sa pri mne — hádžu kamene!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:325",
+   "dynamic": false,
+   "id": "0b1eaf333a"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Veliteľ, si v poriadku? Kry sa, kryjem ťa!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:326",
+   "dynamic": false,
+   "id": "4b8511de12"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Zasiahol ťa kameň! Hoď im plyn T alebo varovnú dávku!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:327",
+   "dynamic": false,
+   "id": "3906e93c73"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Drž sa pri mne, zlomíme ich z diaľky!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:328",
+   "dynamic": false,
+   "id": "f14dce372b"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL (čata)",
+   "text": "Pozor, hádžu kamene! Kryte sa!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:347",
+   "dynamic": false,
+   "id": "da410b469d"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-1",
+   "text": "K zemi! Ruky za hlavu!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:353",
+   "dynamic": false,
+   "id": "ffc8fbbb73"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-1",
+   "text": "Ľahni si! Nehýb sa!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:353",
+   "dynamic": false,
+   "id": "baa639cdf4"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-1",
+   "text": "Dole, dole!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:353",
+   "dynamic": false,
+   "id": "bb30834ff3"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Si v poriadku? Držíme záchytný bod, ideme znova!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:430",
+   "dynamic": false,
+   "id": "f90b2c62ba"
+  },
+  {
+   "level": "boiler",
+   "who": "VELÍN",
+   "text": "Rozumiem, SOKOL-1. Nádvorie je naše. Zostáva strecha Hradu, sú tam rukojemníci.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:455",
+   "dynamic": false,
+   "id": "648d2d535b"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL (čata)",
+   "text": "Kryjem ťa, prebíjaj!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:564",
+   "dynamic": false,
+   "id": "31706bc8c6"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL (čata)",
+   "text": "Prebíjaj, mám ich na muške!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:564",
+   "dynamic": false,
+   "id": "c45e9899cd"
+  },
+  {
+   "level": "boiler",
+   "who": "VELÍN",
+   "text": "SOKOL-1, hlásim výstup pri kotolni. Zabezpečte okolie kotolne, stred nádvoria a vstup do Bloku C.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:609",
+   "dynamic": false,
+   "id": "9db1f1ac2c"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "OT-64 je po pravej ruke, postupujeme ku kotolni! Použi plyn T alebo varovnú paľbu.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:610",
+   "dynamic": false,
+   "id": "fc95398bfa"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-1",
+   "text": "Nemám granát, počkám na doplnenie.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:617",
+   "dynamic": false,
+   "id": "514af70d55"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-1",
+   "text": "Plyn!",
+   "kind": "radio",
+   "src": "src/level_boiler.js:631",
+   "dynamic": false,
+   "id": "53cfd11469"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, držíme pozíciu.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:639",
+   "dynamic": false,
+   "id": "1f2e211be1"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, pokračujeme.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:639",
+   "dynamic": false,
+   "id": "91961da3fa"
+  },
+  {
+   "level": "boiler",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, presúvame sa.",
+   "kind": "radio",
+   "src": "src/level_boiler.js:647",
+   "dynamic": false,
+   "id": "a6f77d0b81"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Amnestiu všetkým, alebo nikomu!",
+   "kind": "shout",
+   "src": "src/strecha.js:491",
+   "dynamic": false,
+   "id": "6d375d5c11"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Poďte si po nás!",
+   "kind": "shout",
+   "src": "src/strecha.js:491",
+   "dynamic": false,
+   "id": "d95eb8a5c9"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Nezlezieme!",
+   "kind": "shout",
+   "src": "src/strecha.js:491",
+   "dynamic": false,
+   "id": "a1705a208b"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Máme tu vašich, nestrieľajte!",
+   "kind": "shout",
+   "src": "src/strecha.js:491",
+   "dynamic": false,
+   "id": "354315fb42"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Zapálime to celé!",
+   "kind": "shout",
+   "src": "src/strecha.js:491",
+   "dynamic": false,
+   "id": "c1c851b46b"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Sme ľudia, nie zvieratá!",
+   "kind": "shout",
+   "src": "src/strecha.js:491",
+   "dynamic": false,
+   "id": "a13c879d21"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Vypadnite z Leopoldova!",
+   "kind": "shout",
+   "src": "src/strecha.js:491",
+   "dynamic": false,
+   "id": "32e6c67677"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Horí, policajti!",
+   "kind": "shout",
+   "src": "src/strecha.js:600",
+   "dynamic": false,
+   "id": "c607144bb2"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Na, chyťte!",
+   "kind": "shout",
+   "src": "src/strecha.js:600",
+   "dynamic": false,
+   "id": "71f388f0ed"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Celé to zhorí!",
+   "kind": "shout",
+   "src": "src/strecha.js:600",
+   "dynamic": false,
+   "id": "40f9138084"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Pozor! Jeden ide s horiacou fľašou k rukojemníkom! Zastav ho!",
+   "kind": "radio",
+   "src": "src/strecha.js:656",
+   "dynamic": false,
+   "id": "cb73e04260"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Ešte krok a zapálim ho!",
+   "kind": "shout",
+   "src": "src/strecha.js:665",
+   "dynamic": false,
+   "id": "07f47a1dbc"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Dosť! Dosť, vzdávam sa!",
+   "kind": "shout",
+   "src": "src/strecha.js:767",
+   "dynamic": false,
+   "id": "993739a751"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Nestrieľaj, už idem dole!",
+   "kind": "shout",
+   "src": "src/strecha.js:767",
+   "dynamic": false,
+   "id": "772c148a1a"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Dobre, dobre… mám dosť.",
+   "kind": "shout",
+   "src": "src/strecha.js:767",
+   "dynamic": false,
+   "id": "4b9feb9bf5"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Jeden si ľahol. Výborne, takto ďalej.",
+   "kind": "radio",
+   "src": "src/strecha.js:767",
+   "dynamic": false,
+   "id": "b1c2b0883e"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Zapálili rukojemníka! Hasiť, hasiť!",
+   "kind": "radio",
+   "src": "src/strecha.js:773",
+   "dynamic": false,
+   "id": "2d9b0e42cd"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Zastaviť paľbu! Zásah do hlavy… nehýbe sa. Zastaviť paľbu!",
+   "kind": "radio",
+   "src": "src/strecha.js:852",
+   "dynamic": false,
+   "id": "aecc4f6463"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Trafil si rukojemníka! Pozor, kam mieriš!",
+   "kind": "radio",
+   "src": "src/strecha.js:865",
+   "dynamic": false,
+   "id": "245d59da80"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Aaa! Držte ma!",
+   "kind": "shout",
+   "src": "src/strecha.js:877",
+   "dynamic": false,
+   "id": "e2eae31bcc"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Dočerta, padám!",
+   "kind": "shout",
+   "src": "src/strecha.js:877",
+   "dynamic": false,
+   "id": "1396483601"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Nie, nie, nie!",
+   "kind": "shout",
+   "src": "src/strecha.js:877",
+   "dynamic": false,
+   "id": "7865f4bccd"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Trafil si toho na rímse! Potáca sa…",
+   "kind": "radio",
+   "src": "src/strecha.js:877",
+   "dynamic": false,
+   "id": "ace79a18eb"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Veď mám ruky hore!",
+   "kind": "shout",
+   "src": "src/strecha.js:887",
+   "dynamic": false,
+   "id": "716a2b51a9"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Vzdávam sa, počujete?!",
+   "kind": "shout",
+   "src": "src/strecha.js:887",
+   "dynamic": false,
+   "id": "89e5d4c03c"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Au! Veď už ležím!",
+   "kind": "shout",
+   "src": "src/strecha.js:887",
+   "dynamic": false,
+   "id": "a157894984"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Nestrieľajte, ja už nič!",
+   "kind": "shout",
+   "src": "src/strecha.js:887",
+   "dynamic": false,
+   "id": "f2810a57d8"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Dosť, prosím, dosť!",
+   "kind": "shout",
+   "src": "src/strecha.js:887",
+   "dynamic": false,
+   "id": "935e1b5d67"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Ten sa už vzdal! Nestrieľaj doňho!",
+   "kind": "radio",
+   "src": "src/strecha.js:888",
+   "dynamic": false,
+   "id": "a0acc5427b"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Dobrý zásah! Fľašu pustil, rukojemník je v poriadku.",
+   "kind": "radio",
+   "src": "src/strecha.js:894",
+   "dynamic": false,
+   "id": "81a55468bd"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Au! Sviňa!",
+   "kind": "shout",
+   "src": "src/strecha.js:899",
+   "dynamic": false,
+   "id": "28b71005a2"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Strieľajú! K zemi!",
+   "kind": "shout",
+   "src": "src/strecha.js:899",
+   "dynamic": false,
+   "id": "2779bc0076"
+  },
+  {
+   "level": "roof",
+   "who": "VÄZEŇ",
+   "text": "Kryte sa!",
+   "kind": "shout",
+   "src": "src/strecha.js:899",
+   "dynamic": false,
+   "id": "7ff51f70ea"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Skočím! Počujete? Skočím!",
+   "kind": "shout",
+   "src": "src/strecha.js:912",
+   "dynamic": false,
+   "id": "d1ed717607"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Nepribližujte sa!",
+   "kind": "shout",
+   "src": "src/strecha.js:912",
+   "dynamic": false,
+   "id": "7f583a9c68"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Mne amnestiu nedali, čo mám stratiť?",
+   "kind": "shout",
+   "src": "src/strecha.js:912",
+   "dynamic": false,
+   "id": "6361865421"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Aaaa!",
+   "kind": "shout",
+   "src": "src/strecha.js:920",
+   "dynamic": false,
+   "id": "fb7220d3a2"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Spadol z rímsy! Do kelu… zdravotníkov k bráne, hneď!",
+   "kind": "radio",
+   "src": "src/strecha.js:926",
+   "dynamic": false,
+   "id": "ac6c8e6f8f"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Spadol dozadu, na strechu! Hýbe sa, žije. Na rímsu už nestrieľaj!",
+   "kind": "radio",
+   "src": "src/strecha.js:931",
+   "dynamic": false,
+   "id": "3cb485ffd3"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Au… môj chrbát…",
+   "kind": "shout",
+   "src": "src/strecha.js:933",
+   "dynamic": false,
+   "id": "f38662e409"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Kašlem na to, ja končím!",
+   "kind": "shout",
+   "src": "src/strecha.js:933",
+   "dynamic": false,
+   "id": "1b7f3cfa02"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Pomôžte mi niekto!",
+   "kind": "shout",
+   "src": "src/strecha.js:933",
+   "dynamic": false,
+   "id": "c653df594e"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Zľakol sa a fľašu pustil. Rukojemník je v poriadku.",
+   "kind": "radio",
+   "src": "src/strecha.js:984",
+   "dynamic": false,
+   "id": "360be6b294"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Strelec dva, tu Velín. Na streche nad bránou je osem vzbúrencov, dvaja rukojemníci pri prístrešku vzadu.",
+   "kind": "radio",
+   "src": "src/strecha.js:1007",
+   "dynamic": false,
+   "id": "31ae48a6bb"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Máš gumené projektily. Mier na telo a na nohy, nikdy nie do hlavy. Kto sa vzdá, ten je mimo hry. Ak niekto zomrie, zásah sa končí.",
+   "kind": "radio",
+   "src": "src/strecha.js:1008",
+   "dynamic": false,
+   "id": "cffdb28613"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Hádžu oheň na strechu krídla vľavo. Hasiči nastavujú delá, kým pustia vodu, kry strechu ty.",
+   "kind": "radio",
+   "src": "src/strecha.js:1009",
+   "dynamic": false,
+   "id": "deb3e550e0"
+  },
+  {
+   "level": "roof",
+   "who": "VELÍN",
+   "text": "Ten na rímse vpravo vpredu, nestrieľať! Keď ho trafíš, spadne dolu.",
+   "kind": "radio",
+   "src": "src/strecha.js:1010",
+   "dynamic": false,
+   "id": "a53da50cbf"
+  },
+  {
+   "level": "roof",
+   "who": "HASIČI",
+   "text": "Voda ide! Berieme krídlo od brány.",
+   "kind": "radio",
+   "src": "src/strecha.js:1011",
+   "dynamic": false,
+   "id": "acd29f9b50"
+  },
+  {
+   "level": "roof",
+   "who": "SOKOL-1",
+   "text": "Strelec, tu SOKOL-1, letíme k vám od Váhu. Sme tam do minúty, drž ich pri zemi.",
+   "kind": "radio",
+   "src": "src/strecha.js:1045",
+   "dynamic": false,
+   "id": "29c15cdb69"
+  },
+  {
+   "level": "roof",
+   "who": "SOKOL-1",
+   "text": "Vidím strechu. Raz ju obletíme a ideme dolu.",
+   "kind": "radio",
+   "src": "src/strecha.js:1051",
+   "dynamic": false,
+   "id": "d05d30a3ef"
+  },
+  {
+   "level": "roof",
+   "who": "SOKOL-1",
+   "text": "Visíme nad strechou, laná von! Strelec, prestaň páliť!",
+   "kind": "radio",
+   "src": "src/strecha.js:1052",
+   "dynamic": false,
+   "id": "ce8f7e187b"
+  },
+  {
+   "level": "roof",
+   "who": "RUDO",
+   "text": "Dobre… dobre, zliezam.",
+   "kind": "shout",
+   "src": "src/strecha.js:1060",
+   "dynamic": false,
+   "id": "6dce300b47"
+  },
+  {
+   "level": "roof",
+   "who": "SOKOL-1",
+   "text": "Na zem! Všetci na zem! … Strecha je naša, rukojemníci žijú.",
+   "kind": "radio",
+   "src": "src/strecha.js:1061",
+   "dynamic": false,
+   "id": "732be10b04"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Jeden zranený, vymenený. Skúste to znova, chlapi.",
+   "kind": "radio",
+   "src": "src/chodby.js:106",
+   "dynamic": false,
+   "id": "3397706a38"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Au! Stojíš na mne!",
+   "kind": "shout",
+   "src": "src/chodby.js:114",
+   "dynamic": false,
+   "id": "87f91c9c31"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Moje rebrá! Zlez zo mňa!",
+   "kind": "shout",
+   "src": "src/chodby.js:114",
+   "dynamic": false,
+   "id": "227bd2896c"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Pozor, kam šliapeš!",
+   "kind": "shout",
+   "src": "src/chodby.js:114",
+   "dynamic": false,
+   "id": "9448f87d7c"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Au! Veď ležím!",
+   "kind": "shout",
+   "src": "src/chodby.js:114",
+   "dynamic": false,
+   "id": "d16957287a"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Nechaj ho, veď leží!",
+   "kind": "radio",
+   "src": "src/chodby.js:173",
+   "dynamic": false,
+   "id": "d1825bdd9b"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Už má dosť! Putá a ďalej!",
+   "kind": "radio",
+   "src": "src/chodby.js:173",
+   "dynamic": false,
+   "id": "1cabbe4acb"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Dosť! Spamätaj sa! Tamtí sa nám zatiaľ opevňujú!",
+   "kind": "radio",
+   "src": "src/chodby.js:174",
+   "dynamic": false,
+   "id": "8d231ed0e6"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Sokol, čo sa tam deje? Ležiacich nebiť, spútať a von. Pôjde to do hlásenia.",
+   "kind": "radio",
+   "src": "src/chodby.js:174",
+   "dynamic": false,
+   "id": "fee0d292bc"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Mláťa ležiacich! Nedajte sa, nič nám neodpustia!",
+   "kind": "shout",
+   "src": "src/chodby.js:180",
+   "dynamic": false,
+   "id": "cdeefd5e7e"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Ešte tú skriňu sem! Rýchlo, kým sa zdržali!",
+   "kind": "shout",
+   "src": "src/chodby.js:180",
+   "dynamic": false,
+   "id": "985fe0fc0b"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Berte, čo máte po ruke! Máme čas!",
+   "kind": "shout",
+   "src": "src/chodby.js:180",
+   "dynamic": false,
+   "id": "11e65317e7"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Dobre, ležím!",
+   "kind": "shout",
+   "src": "src/chodby.js:191",
+   "dynamic": false,
+   "id": "2b3e06c3bd"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-1",
+   "text": "Na zem! Ruky za hlavu!",
+   "kind": "radio",
+   "src": "src/chodby.js:192",
+   "dynamic": false,
+   "id": "29e94749b5"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Choď do čerta!",
+   "kind": "shout",
+   "src": "src/chodby.js:195",
+   "dynamic": false,
+   "id": "3f0a17b508"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Tak si po mňa poď!",
+   "kind": "shout",
+   "src": "src/chodby.js:195",
+   "dynamic": false,
+   "id": "89d33de896"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Ty si ľahni!",
+   "kind": "shout",
+   "src": "src/chodby.js:195",
+   "dynamic": false,
+   "id": "ce29f2d611"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "To nie je moje!",
+   "kind": "shout",
+   "src": "src/chodby.js:320",
+   "dynamic": false,
+   "id": "a4efd5087b"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "To mi tam niekto dal!",
+   "kind": "shout",
+   "src": "src/chodby.js:320",
+   "dynamic": false,
+   "id": "1dcfeba6d0"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Hovno si našiel.",
+   "kind": "shout",
+   "src": "src/chodby.js:320",
+   "dynamic": false,
+   "id": "f1c1c50074"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Leží vo dverách, odtiahnem ho!",
+   "kind": "radio",
+   "src": "src/chodby.js:335",
+   "dynamic": false,
+   "id": "a453c3a7fa"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Preč s ním od dverí!",
+   "kind": "radio",
+   "src": "src/chodby.js:335",
+   "dynamic": false,
+   "id": "6c37641094"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Zavadzia vo dverách. Beriem ho za nohy!",
+   "kind": "radio",
+   "src": "src/chodby.js:335",
+   "dynamic": false,
+   "id": "df3baa3de8"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-5",
+   "text": "Pozor, jeden vstáva! Kto ho stráži?!",
+   "kind": "radio",
+   "src": "src/chodby.js:382",
+   "dynamic": false,
+   "id": "6b0e2493e0"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-4",
+   "text": "Každý jedného! Ten pred tebou je tvoj!",
+   "kind": "radio",
+   "src": "src/chodby.js:396",
+   "dynamic": false,
+   "id": "72e5808574"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-4",
+   "text": "Rozdeliť! Toho v strede máš ty!",
+   "kind": "radio",
+   "src": "src/chodby.js:396",
+   "dynamic": false,
+   "id": "569637548b"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Toho mám ja!",
+   "kind": "radio",
+   "src": "src/chodby.js:415",
+   "dynamic": false,
+   "id": "c423536bc0"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Na zem! Ruky za hlavu!",
+   "kind": "radio",
+   "src": "src/chodby.js:415",
+   "dynamic": false,
+   "id": "14990e8bdb"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Idem zľava, kry ma!",
+   "kind": "radio",
+   "src": "src/chodby.js:415",
+   "dynamic": false,
+   "id": "5133d199b1"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Pusti to! Na zem!",
+   "kind": "radio",
+   "src": "src/chodby.js:415",
+   "dynamic": false,
+   "id": "5ed8ba08c4"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Ja nič! Ja som sa len skryl, zavreli ma sem!",
+   "kind": "shout",
+   "src": "src/chodby.js:443",
+   "dynamic": false,
+   "id": "959c263fb6"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Pusti! Pusti ma!",
+   "kind": "shout",
+   "src": "src/chodby.js:474",
+   "dynamic": false,
+   "id": "723d75b57f"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Mňa nespútaš!",
+   "kind": "shout",
+   "src": "src/chodby.js:474",
+   "dynamic": false,
+   "id": "d3b7883a4e"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Ukáž. Daj to sem.",
+   "kind": "radio",
+   "src": "src/chodby.js:550",
+   "dynamic": false,
+   "id": "9dead10ac5"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Podaj mi to, zapíšem to.",
+   "kind": "radio",
+   "src": "src/chodby.js:550",
+   "dynamic": false,
+   "id": "a215c9b3bf"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "No pozrime sa. Daj sem.",
+   "kind": "radio",
+   "src": "src/chodby.js:550",
+   "dynamic": false,
+   "id": "30d3791e8d"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Dobre… dobre, už nič.",
+   "kind": "shout",
+   "src": "src/chodby.js:572",
+   "dynamic": false,
+   "id": "c301e0eeba"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-5",
+   "text": "Je dolu! Dnu, dnu!",
+   "kind": "radio",
+   "src": "src/chodby.js:591",
+   "dynamic": false,
+   "id": "303fc78707"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-3",
+   "text": "Majú za tým stôl! Ešte raz!",
+   "kind": "radio",
+   "src": "src/chodby.js:597",
+   "dynamic": false,
+   "id": "049fbebf70"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Sokol, tu Velín. Strecha je naša. V Hrade ostalo niekoľko desiatok zabarikádovaných, prejdite chodby a dostaňte ich von.",
+   "kind": "radio",
+   "src": "src/chodby.js:607",
+   "dynamic": false,
+   "id": "3ab99cc6d0"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Žiadne ostré. Obušky, štíty a zásahové výbušky. Kto si ľahne, toho spútať a von.",
+   "kind": "radio",
+   "src": "src/chodby.js:607",
+   "dynamic": false,
+   "id": "5f4426052d"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-5",
+   "text": "Štít ide prvý. Za rohom hádžu, kryte si hlavu.",
+   "kind": "radio",
+   "src": "src/chodby.js:608",
+   "dynamic": false,
+   "id": "4b4b8835e0"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-2",
+   "text": "Barikáda! Postele a stoly, hádžu spoza nej!",
+   "kind": "radio",
+   "src": "src/chodby.js:613",
+   "dynamic": false,
+   "id": "45c2d92ceb"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-4",
+   "text": "Vľavo je otvorená cela. V stene je diera, dá sa tadiaľ obísť!",
+   "kind": "radio",
+   "src": "src/chodby.js:614",
+   "dynamic": false,
+   "id": "1439fbf00e"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-3",
+   "text": "Zavreli sa v spoločenskej! Dvojkrídlové dvere, rovno pred nami.",
+   "kind": "radio",
+   "src": "src/chodby.js:617",
+   "dynamic": false,
+   "id": "99486b8dc7"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Rozumiem, spoločenská čistá. Zvyšok utiekol do chodby C, vpravo na konci. Je tam slepá predsieň.",
+   "kind": "radio",
+   "src": "src/chodby.js:621",
+   "dynamic": false,
+   "id": "fa66fcce98"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-4",
+   "text": "Stoj! Sú na konci, za stolmi. Drž sa za nami!",
+   "kind": "radio",
+   "src": "src/chodby.js:624",
+   "dynamic": false,
+   "id": "4598dfb706"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-3",
+   "text": "Dvere. Zvnútra zavarené, za nimi skrine. Neotvoríme.",
+   "kind": "radio",
+   "src": "src/chodby.js:630",
+   "dynamic": false,
+   "id": "9905161c57"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-2",
+   "text": "Tak ich vylomíme aj so zárubňou. Čakany sem! Sekať okolo, až na tehlu.",
+   "kind": "radio",
+   "src": "src/chodby.js:630",
+   "dynamic": false,
+   "id": "cbc2e7aa7d"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-4",
+   "text": "Tu máš čakan, pridaj sa! Dvaja to budú sekať do rána!",
+   "kind": "radio",
+   "src": "src/chodby.js:633",
+   "dynamic": false,
+   "id": "f8925061a3"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-2",
+   "text": "Zober ten čakan, nestoj!",
+   "kind": "radio",
+   "src": "src/chodby.js:633",
+   "dynamic": false,
+   "id": "8ffa7c712c"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-2",
+   "text": "Padá to! Uhni!",
+   "kind": "radio",
+   "src": "src/chodby.js:634",
+   "dynamic": false,
+   "id": "89d1ecd2ef"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Čo to robíte?! Veď nám to spadne na hlavu!",
+   "kind": "shout",
+   "src": "src/chodby.js:635",
+   "dynamic": false,
+   "id": "d7f29b1365"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Držte to! Oprite sa do toho!",
+   "kind": "shout",
+   "src": "src/chodby.js:635",
+   "dynamic": false,
+   "id": "b338a09c65"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-5",
+   "text": "Diera je. Ešte ten bordel za tým.",
+   "kind": "radio",
+   "src": "src/chodby.js:637",
+   "dynamic": false,
+   "id": "02af929192"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-1",
+   "text": "Velín, tu Sokol. Posledná miestnosť je naša. Všetci ležia, nikto nie je mŕtvy.",
+   "kind": "radio",
+   "src": "src/chodby.js:641",
+   "dynamic": false,
+   "id": "5e60a52b9a"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Hasiči ich vyniesli, dýchajú všetci. Nabudúce rýchlejšie, Sokol.",
+   "kind": "radio",
+   "src": "src/chodby.js:642",
+   "dynamic": false,
+   "id": "b7fb0220b0"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Máme ich na dvore, všetci sedia pri múre. Dobrá práca.",
+   "kind": "radio",
+   "src": "src/chodby.js:642",
+   "dynamic": false,
+   "id": "f34d3f4aae"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "To boli poslední. Hrad je prázdny. Sokol, stiahnite sa.",
+   "kind": "radio",
+   "src": "src/chodby.js:642",
+   "dynamic": false,
+   "id": "5db0b72c32"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-2",
+   "text": "Výbuška! Hlavy dolu!",
+   "kind": "radio",
+   "src": "src/chodby.js:655",
+   "dynamic": false,
+   "id": "d4dd8c864a"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-4",
+   "text": "Ideme! Na zem, všetci na zem!",
+   "kind": "radio",
+   "src": "src/chodby.js:665",
+   "dynamic": false,
+   "id": "435569cf6c"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-2",
+   "text": "Všetci naraz! Na moje „raz“!",
+   "kind": "radio",
+   "src": "src/chodby.js:683",
+   "dynamic": false,
+   "id": "0edf804876"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-5",
+   "text": "Je tam škára! Držia to zvnútra. Hodím im tam výbušku!",
+   "kind": "radio",
+   "src": "src/chodby.js:693",
+   "dynamic": false,
+   "id": "e51018f8fd"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Oči! Moje oči!",
+   "kind": "shout",
+   "src": "src/chodby.js:696",
+   "dynamic": false,
+   "id": "6fb198ee59"
+  },
+  {
+   "level": "chodby",
+   "who": "SOKOL-2",
+   "text": "Ide to! Preč od dverí!",
+   "kind": "radio",
+   "src": "src/chodby.js:711",
+   "dynamic": false,
+   "id": "7a9cde6ac1"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Sokol, z vašej poslednej miestnosti ide dym. Dostaňte ich odtiaľ, po jednom a rýchlo!",
+   "kind": "radio",
+   "src": "src/chodby.js:734",
+   "dynamic": false,
+   "id": "8148e69593"
+  },
+  {
+   "level": "chodby",
+   "who": "VELÍN",
+   "text": "Zo zadných ciel vychádzajú ďalší, čo sa vzdali. Putá došli. Postavte uličku a nech bežia rovno na dvor.",
+   "kind": "radio",
+   "src": "src/chodby.js:746",
+   "dynamic": false,
+   "id": "5ef9fc2950"
+  },
+  {
+   "level": "chodby",
+   "who": "?",
+   "text": "Au! Zozadu! Kryte ma!",
+   "kind": "radio",
+   "src": "src/chodby.js:846",
+   "dynamic": false,
+   "id": "c71da21ce3"
+  },
+  {
+   "level": "chodby",
+   "who": "VÄZEŇ",
+   "text": "Nikto sa nedíva!",
+   "kind": "shout",
+   "src": "src/chodby_men.js:225",
+   "dynamic": false,
+   "id": "e152060cba"
+  },
+  {
+   "level": "vpad",
+   "who": "VÄZEŇ",
+   "text": "Sú vo vnútri! Hore, hore!",
+   "kind": "shout",
+   "src": "src/level_vpad.js:47",
+   "dynamic": false,
+   "id": "60b4443362"
+  },
+  {
+   "level": "vpad",
+   "who": "VÄZEŇ",
+   "text": "Zatarasujte dvere!",
+   "kind": "shout",
+   "src": "src/level_vpad.js:47",
+   "dynamic": false,
+   "id": "dbd7ad1cac"
+  },
+  {
+   "level": "vpad",
+   "who": "VÄZEŇ",
+   "text": "Nedáme sa!",
+   "kind": "shout",
+   "src": "src/level_vpad.js:47",
+   "dynamic": false,
+   "id": "40d4063a3c"
+  },
+  {
+   "level": "vpad",
+   "who": "VÄZEŇ",
+   "text": "Amnestiu pre všetkých!",
+   "kind": "shout",
+   "src": "src/level_vpad.js:47",
+   "dynamic": false,
+   "id": "76b25dd7c0"
+  },
+  {
+   "level": "vpad",
+   "who": "VÄZEŇ",
+   "text": "Pozor, idú po chodbe!",
+   "kind": "shout",
+   "src": "src/level_vpad.js:47",
+   "dynamic": false,
+   "id": "a7459ddab8"
+  },
+  {
+   "level": "vpad",
+   "who": "VÄZEŇ",
+   "text": "Horí! Pustite nás odtiaľto!",
+   "kind": "shout",
+   "src": "src/level_vpad.js:47",
+   "dynamic": false,
+   "id": "d05a3e92e2"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "Vchod je voľný! Dnu, dnu, dnu!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:110",
+   "dynamic": false,
+   "id": "145fd5a413"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Utekajú chodbou doľava, k schodisku!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:110",
+   "dynamic": false,
+   "id": "1fadb153c7"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-3",
+   "text": "Barikáda dole! Schodisko je na konci chodby.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:113",
+   "dynamic": false,
+   "id": "48c0207ed9"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Sme dnu! Je tu tma a plno nábytku. Pozor za stolom!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:123",
+   "dynamic": false,
+   "id": "0b53c6f1d1"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-3",
+   "text": "Prešli sme! Skontrolujte cely po stranách.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:126",
+   "dynamic": false,
+   "id": "2a1c3a24c1"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "K zemi! Všetci k zemi, ruky za hlavu!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:129",
+   "dynamic": false,
+   "id": "0c209c5522"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "K zemi! Ruky za hlavu!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:160",
+   "dynamic": false,
+   "id": "e4d102913e"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "Ľahni si! Nehýb sa!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:160",
+   "dynamic": false,
+   "id": "ff7fd1b784"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "Dole, dole!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:160",
+   "dynamic": false,
+   "id": "5038f7669c"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-3",
+   "text": "Cítim dym. Na chodbe niečo horí!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:242",
+   "dynamic": false,
+   "id": "a62da45834"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Stoj! Cez ten oheň neprejdeme. Privolaj hasičov, auto stojí pri bráne!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:243",
+   "dynamic": false,
+   "id": "b1e225f693"
+  },
+  {
+   "level": "vpad",
+   "who": "HASIČI",
+   "text": "Sme pod oknom, voda ide! Držte sa ďalej od chodby!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:245",
+   "dynamic": false,
+   "id": "1eb8552725"
+  },
+  {
+   "level": "vpad",
+   "who": "HASIČI",
+   "text": "Oheň je uhasený. Môžete prejsť, dávajte pozor na podlahu!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:249",
+   "dynamic": false,
+   "id": "db7f6b74a3"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Za požiariskom je spoločenská miestnosť. Dvere sú zatarasené zvnútra.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:249",
+   "dynamic": false,
+   "id": "bdcde6ad6d"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Vchod je zatarasený nábytkom. Vykopni to!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:259",
+   "dynamic": false,
+   "id": "f3a8870ef4"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-3",
+   "text": "Východné schodisko je voľné. Hore na druhé!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:260",
+   "dynamic": false,
+   "id": "baf73c63a3"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Posledné poschodie. Zvyšok sa zabarikádoval v izbe na konci chodby.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:261",
+   "dynamic": false,
+   "id": "dd2cea5769"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "Velín, budova je naša. Všetky štyri podlažia.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:278",
+   "dynamic": false,
+   "id": "57c5c8ad99"
+  },
+  {
+   "level": "vpad",
+   "who": "VELÍN",
+   "text": "Rozumiem, SOKOL-1. Eskorta ide hore po zadržaných. To bola posledná budova, je koniec.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:278",
+   "dynamic": false,
+   "id": "ea4d692f4a"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Si v poriadku? Ideme znova, opatrne!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:287",
+   "dynamic": false,
+   "id": "6de291cc1b"
+  },
+  {
+   "level": "vpad",
+   "who": "VELÍN",
+   "text": "SOKOL-1, väzni ustúpili do budovy pred vami. Vyčistite ju poschodie po poschodí.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:308",
+   "dynamic": false,
+   "id": "df0bfb5319"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Z okna na prvom poschodí ide dym. Hasiči čakajú pri bráne.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:308",
+   "dynamic": false,
+   "id": "0744acc9c5"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "Velín, na prvom poschodí horí. Pošlite hasičské auto pod okná!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:311",
+   "dynamic": false,
+   "id": "b72ffbcfe3"
+  },
+  {
+   "level": "vpad",
+   "who": "HASIČI",
+   "text": "Rozumieme, vyrážame. Sme pri vás o chvíľu.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:311",
+   "dynamic": false,
+   "id": "65d9bde7ef"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-1",
+   "text": "Plyn!",
+   "kind": "radio",
+   "src": "src/level_vpad.js:317",
+   "dynamic": false,
+   "id": "5af28376a7"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, držíme pozíciu.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:319",
+   "dynamic": false,
+   "id": "b4f495d4f4"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, pokračujeme.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:319",
+   "dynamic": false,
+   "id": "9e9f86c8e0"
+  },
+  {
+   "level": "vpad",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, presúvame sa.",
+   "kind": "radio",
+   "src": "src/level_vpad.js:320",
+   "dynamic": false,
+   "id": "08c24bc313"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, držím pozíciu.",
+   "kind": "voice",
+   "src": "src/partner.js:11",
+   "dynamic": false,
+   "id": "832c25c5fe"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Stojím, kryjem sektor.",
+   "kind": "voice",
+   "src": "src/partner.js:11",
+   "dynamic": false,
+   "id": "789c001c35"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Pozícia zaistená, čakám.",
+   "kind": "voice",
+   "src": "src/partner.js:11",
+   "dynamic": false,
+   "id": "9c9b99a552"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, idem za tebou.",
+   "kind": "voice",
+   "src": "src/partner.js:12",
+   "dynamic": false,
+   "id": "690cfd7682"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Za tebou, veliteľ.",
+   "kind": "voice",
+   "src": "src/partner.js:12",
+   "dynamic": false,
+   "id": "97c7f56e9c"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Kryjem chrbát, ideme.",
+   "kind": "voice",
+   "src": "src/partner.js:12",
+   "dynamic": false,
+   "id": "d5a6c3550a"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Rozumiem, presúvam sa.",
+   "kind": "voice",
+   "src": "src/partner.js:13",
+   "dynamic": false,
+   "id": "6118231205"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Idem na vyznačený bod.",
+   "kind": "voice",
+   "src": "src/partner.js:13",
+   "dynamic": false,
+   "id": "d3f0576534"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Presun na pozíciu!",
+   "kind": "voice",
+   "src": "src/partner.js:13",
+   "dynamic": false,
+   "id": "4160b64044"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Som na mieste.",
+   "kind": "voice",
+   "src": "src/partner.js:14",
+   "dynamic": false,
+   "id": "0bd84067df"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Pozícia obsadená.",
+   "kind": "voice",
+   "src": "src/partner.js:14",
+   "dynamic": false,
+   "id": "1a31215d11"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Na bode, kryjem okolie.",
+   "kind": "voice",
+   "src": "src/partner.js:14",
+   "dynamic": false,
+   "id": "dc7778fe7c"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Tam sa nedostanem.",
+   "kind": "voice",
+   "src": "src/partner.js:43",
+   "dynamic": false,
+   "id": "85bd1da995"
+  },
+  {
+   "level": "common",
+   "who": "SOKOL-2",
+   "text": "Prebíjam!",
+   "kind": "voice",
+   "src": "src/partner.js:243",
+   "dynamic": false,
+   "id": "7666dcd40a"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Pupkac",
+   "text": "Nestrieľajte, prosím vás!",
+   "kind": "shout",
+   "src": "src/crowd.js:118",
+   "dynamic": false,
+   "id": "c4ddc663be"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Pupkac",
+   "text": "Mám doma deti, pane!",
+   "kind": "shout",
+   "src": "src/crowd.js:118",
+   "dynamic": false,
+   "id": "dc6bb67200"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Gejza",
+   "text": "Ja nič, šéfe!",
+   "kind": "shout",
+   "src": "src/crowd.js:119",
+   "dynamic": false,
+   "id": "a64e2cba92"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Gejza",
+   "text": "Utekajte, chalani!",
+   "kind": "shout",
+   "src": "src/crowd.js:119",
+   "dynamic": false,
+   "id": "0309b191aa"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Fuzac",
+   "text": "Dobre, dobre, už ležím.",
+   "kind": "shout",
+   "src": "src/crowd.js:120",
+   "dynamic": false,
+   "id": "e4733575f9"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Fuzac",
+   "text": "Kľud, pán veliteľ.",
+   "kind": "shout",
+   "src": "src/crowd.js:120",
+   "dynamic": false,
+   "id": "5a7cc98766"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Robo",
+   "text": "No poď, ty frajer!",
+   "kind": "shout",
+   "src": "src/crowd.js:121",
+   "dynamic": false,
+   "id": "c01dbdf048"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Robo",
+   "text": "Strieľaj, keď si taký hrdina!",
+   "kind": "shout",
+   "src": "src/crowd.js:121",
+   "dynamic": false,
+   "id": "6c10f4ebf5"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Dedo",
+   "text": "Ježišmária!",
+   "kind": "shout",
+   "src": "src/crowd.js:122",
+   "dynamic": false,
+   "id": "c1fcd7db93"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Dedo",
+   "text": "Nechajte ma, som starý chlap!",
+   "kind": "shout",
+   "src": "src/crowd.js:122",
+   "dynamic": false,
+   "id": "6658123f5e"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Maros",
+   "text": "Na, chyť si!",
+   "kind": "shout",
+   "src": "src/crowd.js:123",
+   "dynamic": false,
+   "id": "b847d2cebd"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Maros",
+   "text": "Bachari, choďte domov!",
+   "kind": "shout",
+   "src": "src/crowd.js:123",
+   "dynamic": false,
+   "id": "78db8f87e7"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Patrik",
+   "text": "Nie, nie, nie!",
+   "kind": "shout",
+   "src": "src/crowd.js:124",
+   "dynamic": false,
+   "id": "aea90ca243"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Patrik",
+   "text": "Ja som nič neurobil!",
+   "kind": "shout",
+   "src": "src/crowd.js:124",
+   "dynamic": false,
+   "id": "1c0234a10d"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Marek",
+   "text": "Zdrháme!",
+   "kind": "shout",
+   "src": "src/crowd.js:125",
+   "dynamic": false,
+   "id": "12758c591d"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Marek",
+   "text": "Preč, preč!",
+   "kind": "shout",
+   "src": "src/crowd.js:125",
+   "dynamic": false,
+   "id": "fdef6895fb"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Lubo",
+   "text": "Kľud, kľud…",
+   "kind": "shout",
+   "src": "src/crowd.js:126",
+   "dynamic": false,
+   "id": "5d4c178062"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Lubo",
+   "text": "Ruky mám hore, vidíš?",
+   "kind": "shout",
+   "src": "src/crowd.js:126",
+   "dynamic": false,
+   "id": "a909d1924b"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Lajos",
+   "text": "Ja nič neviem, pane!",
+   "kind": "shout",
+   "src": "src/crowd.js:127",
+   "dynamic": false,
+   "id": "33ca102cba"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Lajos",
+   "text": "Už si ľahám, už!",
+   "kind": "shout",
+   "src": "src/crowd.js:127",
+   "dynamic": false,
+   "id": "8b2e33ec9a"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Stefan",
+   "text": "Poď bližšie!",
+   "kind": "shout",
+   "src": "src/crowd.js:128",
+   "dynamic": false,
+   "id": "6cecd72cf4"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Stefan",
+   "text": "Bez flinty by si bol nikto!",
+   "kind": "shout",
+   "src": "src/crowd.js:128",
+   "dynamic": false,
+   "id": "ccca5060e2"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Juraj",
+   "text": "Preč odtiaľto!",
+   "kind": "shout",
+   "src": "src/crowd.js:129",
+   "dynamic": false,
+   "id": "ea4052d62d"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Juraj",
+   "text": "Strieľajú!",
+   "kind": "shout",
+   "src": "src/crowd.js:129",
+   "dynamic": false,
+   "id": "48e458fd71"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Vlado",
+   "text": "Prosím vás, nie!",
+   "kind": "shout",
+   "src": "src/crowd.js:130",
+   "dynamic": false,
+   "id": "d9f99235c3"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Vlado",
+   "text": "Odpustite mi!",
+   "kind": "shout",
+   "src": "src/crowd.js:130",
+   "dynamic": false,
+   "id": "6cb71d5b75"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Karol",
+   "text": "Už idem, idem…",
+   "kind": "shout",
+   "src": "src/crowd.js:131",
+   "dynamic": false,
+   "id": "338f210c5f"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Karol",
+   "text": "Netreba strieľať.",
+   "kind": "shout",
+   "src": "src/crowd.js:131",
+   "dynamic": false,
+   "id": "d1bd67d110"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Rasto",
+   "text": "Fajn, fajn, len pomaly.",
+   "kind": "shout",
+   "src": "src/crowd.js:132",
+   "dynamic": false,
+   "id": "97982b5f06"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Rasto",
+   "text": "Nič nemám, pozri!",
+   "kind": "shout",
+   "src": "src/crowd.js:132",
+   "dynamic": false,
+   "id": "30b6a338f3"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Dusan",
+   "text": "Dostaneš, bachar!",
+   "kind": "shout",
+   "src": "src/crowd.js:133",
+   "dynamic": false,
+   "id": "a5ef680a2e"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Dusan",
+   "text": "Na, máš!",
+   "kind": "shout",
+   "src": "src/crowd.js:133",
+   "dynamic": false,
+   "id": "40bc3607ee"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Dezo",
+   "text": "Ááá, strieľa!",
+   "kind": "shout",
+   "src": "src/crowd.js:134",
+   "dynamic": false,
+   "id": "01a84a9973"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Dezo",
+   "text": "Mama!",
+   "kind": "shout",
+   "src": "src/crowd.js:134",
+   "dynamic": false,
+   "id": "78c4a4754a"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Igor",
+   "text": "Spolupracujem, pán strážnik.",
+   "kind": "shout",
+   "src": "src/crowd.js:135",
+   "dynamic": false,
+   "id": "53d6fb1441"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Igor",
+   "text": "Ležím, ležím.",
+   "kind": "shout",
+   "src": "src/crowd.js:135",
+   "dynamic": false,
+   "id": "5c754ed925"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Kamil",
+   "text": "Nestrieľaj, braček!",
+   "kind": "shout",
+   "src": "src/crowd.js:136",
+   "dynamic": false,
+   "id": "4694f6fce4"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Kamil",
+   "text": "Nie, prosím!",
+   "kind": "shout",
+   "src": "src/crowd.js:136",
+   "dynamic": false,
+   "id": "9034e5fd75"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Viliam",
+   "text": "Vieš ty, kto som ja?",
+   "kind": "shout",
+   "src": "src/crowd.js:137",
+   "dynamic": false,
+   "id": "a84c755ab8"
+  },
+  {
+   "level": "common",
+   "who": "VÄZEŇ · Viliam",
+   "text": "Poď sem, ak sa nebojíš!",
+   "kind": "shout",
+   "src": "src/crowd.js:137",
+   "dynamic": false,
+   "id": "7cfb027f3b"
+  }
+ ]
+}

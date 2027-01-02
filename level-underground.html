@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vzbura"><link rel="manifest" href="src/app/manifest.webmanifest"><link rel="apple-touch-icon" href="src/app/icon-180.png">
+<title>Leopoldovská vzbura · Kanál</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d1114'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f0b232' stroke-width='2.5'/%3E%3Cpath d='M11 16h10M16 11v10' stroke='%23ebe6da' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+/* Level "Kanál": a short walk through the sewer under the wall. Third-person intro (the gas mask goes on), then the
+   view is the mask itself: two eyepieces that mist up with every exhale. Same dark tactical look as the main game. */
+:root {
+  --night: #0d1114; --panel: rgba(13, 17, 20, .62); --fog: #9aa4ab; --paper: #ebe6da; --hazard: #f0b232;
+  --ok: #8fc46a; --rust: #d46a43; --line: rgba(235, 230, 218, .16);
+  --display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; background: #000; color: var(--paper); font-family: var(--mono); }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+kbd { font: inherit; font-size: 10px; color: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 4px; border-radius: 2px; background: rgba(235, 230, 218, .06); }
+
+
+.hud { position: fixed; inset: 0; pointer-events: none; font-size: 12px; letter-spacing: .04em; opacity: 0; transition: opacity .6s; }
+body.control .hud { opacity: 1; }
+body.nohud .hud, body.nohud #prompt, body.nohud #radio { opacity: 0 !important; pointer-events: none !important; }
+.tl { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); left: calc(18px + env(safe-area-inset-left, 0px)); display: grid; gap: 8px; }
+.stamp { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; }
+.sub { color: var(--fog); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.panel { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.obj { padding: 10px 12px; width: 250px; }
+.obj h2 { margin: 0 0 6px; font: 600 12px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--hazard); }
+.obj ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.obj li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 11px; }
+.obj li::before { content: ""; width: 9px; height: 9px; border: 1px solid var(--fog); }
+.obj li.done { color: var(--fog); text-decoration: line-through; }
+.obj li.done::before { background: var(--ok); border-color: var(--ok); }
+.obj em { font-style: normal; color: var(--hazard); font-variant-numeric: tabular-nums; }
+.br { position: absolute; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 6px; justify-items: end; color: var(--fog); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.br b { color: var(--paper); font-weight: 500; font-variant-numeric: tabular-nums; }
+.br b.off { color: var(--fog); }
+.br b.warn { color: var(--hazard); }
+.br b.crit { color: #e85a4f; animation: critPulse .85s ease-in-out infinite; }
+@keyframes critPulse { 50% { opacity: .45; } }
+#cpToast { position: fixed; top: calc(64px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%) translateY(-6px); padding: 6px 14px; font: 600 12px var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--ok); border-color: rgba(143, 196, 106, .42); opacity: 0; transition: opacity .35s, transform .35s; pointer-events: none; z-index: 25; }
+#cpToast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+#pause { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 24px; background: rgba(8, 11, 13, .78); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+#pause .pbox { width: min(380px, 100%); max-height: calc(100vh - 28px); overflow-y: auto; padding: 24px 26px; display: grid; gap: 14px; }
+#pause h2 { margin: 0; font: 800 30px/.95 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+#pause .pmeta { color: var(--fog); font-size: 11px; letter-spacing: .08em; }
+#pause .pstat { color: var(--paper); font-size: 11px; letter-spacing: .05em; padding: 7px 10px; background: rgba(235, 230, 218, .04); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { #pause { padding: 12px; } #pause .pbox { padding: 18px 16px; gap: 10px; } }
+#pause .pset { display: grid; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 11px; }
+#pause .pset label { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; color: var(--fog); letter-spacing: .08em; text-transform: uppercase; }
+#pause .pset output { color: var(--paper); font-variant-numeric: tabular-nums; }
+#pause .pset input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--hazard); cursor: pointer; }
+#pause .pset .srow { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--fog); letter-spacing: .08em; text-transform: uppercase; }
+#pause .pset .srow button { padding: 5px 10px; font-size: 12px; letter-spacing: .12em; }
+#pause .pset .srow button.on { background: var(--hazard); color: var(--night); border-color: var(--hazard); }
+#pause .pbtns { display: grid; gap: 8px; }
+#pause button, #pause a.btn { font: 700 15px var(--display); letter-spacing: .18em; text-transform: uppercase; text-decoration: none; text-align: center; padding: 11px 16px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--paper); }
+#pause button.primary { background: var(--hazard); color: var(--night); border-color: var(--hazard); }
+#pause button:hover:not(.primary):not(:disabled), #pause a.btn:hover { border-color: var(--hazard); color: var(--hazard); }
+#pause button:disabled { opacity: .38; cursor: not-allowed; }
+
+#prompt { position: fixed; left: 50%; bottom: 22%; transform: translateX(-50%); text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s, border-color .2s, box-shadow .2s, background .2s; padding: 6px 14px; border: 1px solid transparent; }
+#prompt.on { opacity: 1; }
+#prompt.interact { background: var(--panel); border-color: rgba(240, 178, 50, .42); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: promptPulse 2.1s ease-in-out infinite; }
+@keyframes promptPulse { 50% { border-color: rgba(240, 178, 50, .82); box-shadow: 0 0 14px rgba(240, 178, 50, .18); } }
+#prompt .t { font: 600 15px var(--display); letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 4px #000; }
+#prompt .t kbd { color: var(--night); background: var(--hazard); border: 0; font-size: 12px; padding: 1px 6px; }
+#prompt .bar { width: 220px; height: 3px; margin: 8px auto 0; background: rgba(235, 230, 218, .18); overflow: hidden; }
+#prompt .bar i { display: block; height: 100%; width: 0; background: var(--hazard); transition: width .06s linear; }
+#prompt.working { border-color: rgba(240, 178, 50, .9); box-shadow: 0 0 18px rgba(240, 178, 50, .24); animation: none; }
+#prompt.working .bar { height: 4px; box-shadow: 0 0 12px rgba(240, 178, 50, .35); }
+#prompt.working .t { color: var(--hazard); }
+#prompt.doneFlash { background: rgba(18, 28, 22, .78); border-color: var(--ok); box-shadow: 0 0 20px rgba(143, 196, 106, .45); animation: none; }
+#prompt.doneFlash .bar i { background: var(--ok); }
+
+/* F3 performance diagnostics */
+#perf { position: fixed; top: calc(18px + env(safe-area-inset-top, 0px)); right: calc(18px + env(safe-area-inset-right, 0px)); z-index: 30; padding: 9px 12px; width: 224px; font-size: 11px; letter-spacing: .04em; pointer-events: none; font-variant-numeric: tabular-nums; }
+#perf h3 { margin: 0 0 6px; font: 600 11px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--hazard); display: flex; justify-content: space-between; }
+#perf dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
+#perf dt { color: var(--fog); }
+#perf dd { margin: 0; text-align: right; color: var(--paper); }
+#perf dd.ok { color: var(--ok); }
+#perf dd.warn { color: var(--hazard); }
+#perf dd.bad { color: #e85a4f; }
+#perf dd.dev { max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; color: var(--fog); }
+
+#radio { position: fixed; top: calc(22px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); padding: 7px 12px; font-size: 12px; opacity: 0; transition: opacity .4s; pointer-events: none; max-width: min(560px, 80vw); }
+#radio.on { opacity: 1; }
+#radio b { color: #6fb2e6; font-weight: 500; margin-right: 8px; }
+body.bigsubs #radio { font-size: 15px; padding: 9px 15px; max-width: min(640px, 88vw); }
+body.bigsubs #prompt .t { font-size: 18px; }
+body.bigsubs #cpToast { font-size: 14px; }
+
+#fail { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 24px; font: 700 clamp(22px, 3.4vw, 40px) var(--display); letter-spacing: .06em; text-transform: uppercase; opacity: 0; transition: opacity .5s; pointer-events: none; }
+#fail.on { opacity: 1; }
+[hidden] { display: none !important; }
+#skip { position: fixed; right: 20px; bottom: 18px; color: var(--fog); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transition: opacity .4s; pointer-events: none; padding: 6px 10px; }
+body.cine #skip { opacity: .85; pointer-events: auto; cursor: pointer; }
+body.touch .br { top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); bottom: auto; }
+body.touch .br .kbhint { display: none; }
+body.touch #prompt { bottom: 30%; }
+body.touch .tl { top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px)); gap: 5px; }
+body.touch .stamp { font-size: 16px; }
+body.touch .obj { width: 205px; padding: 7px 10px; }
+body.touch .obj li { font-size: 10px; }
+@media (max-width: 640px) {
+  .obj { width: 205px; padding: 8px 10px; }
+  .br .kbhint { display: none; }
+  .cardwrap { align-items: start; padding: 18px 16px; }
+  .card { margin: auto 0; padding-left: 0; gap: 12px; }
+  .card .btnrow { width: 100%; }
+  .stats { grid-template-columns: 1fr; }
+}
+button:focus-visible, a.btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+#letterbox::before, #letterbox::after { content: ""; position: fixed; left: 0; right: 0; height: 0; background: #000; transition: height .8s; pointer-events: none; }
+#letterbox::before { top: 0; } #letterbox::after { bottom: 0; }
+body.cine #letterbox::before, body.cine #letterbox::after { height: 9vh; }
+#fadeCurtain { position: fixed; inset: 0; z-index: 60; background: #000; opacity: 1; transition: opacity .4s ease-out; pointer-events: none; }
+#fadeCurtain.off { opacity: 0; }
+
+/* title / end cards */
+.cardwrap { position: fixed; inset: 0; display: grid; align-items: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); background: linear-gradient(90deg, rgba(13, 17, 20, .96) 0, rgba(13, 17, 20, .85) 470px, rgba(13, 17, 20, .2) 100%); overflow-y: auto; }
+.card { max-width: 440px; display: grid; gap: 15px; padding-left: clamp(0px, 4vw, 52px); }
+.eyebrow { color: var(--hazard); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.card h1 { margin: 0; font: 800 clamp(40px, 6vw, 60px)/.9 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.card .tag { font: 600 15px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--fog); }
+.card p { margin: 0; font-size: 12.5px; line-height: 1.6; color: #cfcac0; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 11px; color: var(--fog); }
+.keys dt { white-space: nowrap; } .keys dd { margin: 0; }
+.card button { font: 700 16px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--night); background: var(--hazard); border: 0; padding: 13px 22px; cursor: pointer; justify-self: start; }
+.card button.ghost { background: transparent; color: var(--paper); border: 1px solid var(--line); font-size: 13px; padding: 9px 16px; letter-spacing: .15em; }
+.card button.ghost:hover { border-color: var(--hazard); color: var(--hazard); }
+.card a.btn { font: 700 14px var(--display); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--paper); border: 1px solid var(--line); padding: 10px 16px; display: inline-block; }
+.card a.btn.primary { background: var(--hazard); color: var(--night); border-color: var(--hazard); font-size: 16px; padding: 12px 20px; letter-spacing: .18em; }
+.card a.btn.primary:hover { filter: brightness(1.08); color: var(--night); }
+.card a.btn:hover { border-color: var(--hazard); color: var(--hazard); }
+.card .btnrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.prog { display: flex; flex-wrap: wrap; gap: 6px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--fog); }
+.prog span { padding: 3px 7px; border: 1px solid var(--line); }
+.prog span.done { color: var(--ok); border-color: rgba(143, 196, 106, .45); background: rgba(143, 196, 106, .08); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; padding: 10px 12px; background: rgba(235, 230, 218, .04); border: 1px solid var(--line); font-size: 11px; }
+.stats div { display: grid; gap: 2px; }
+.stats span { color: var(--fog); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; }
+.stats b { color: var(--paper); font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; }
+.eval { padding: 10px 12px; background: rgba(143, 196, 106, .06); border: 1px solid var(--line); border-left: 2px solid var(--ok); display: grid; gap: 3px; }
+.eval.warn { background: rgba(240, 178, 50, .06); border-left-color: var(--hazard); }
+.eval b { font: 700 14px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ok); }
+.eval.warn b { color: var(--hazard); }
+.eval span { font-size: 11.5px; color: #cfcac0; line-height: 1.5; }
+#help { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 20px; background: rgba(8, 11, 13, .84); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+#help .hbox { width: min(460px, 100%); max-height: calc(100vh - 28px); overflow-y: auto; padding: 22px 24px; display: grid; gap: 14px; }
+#help h2 { margin: 0; font: 800 28px/.95 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+#help h3 { margin: 0 0 4px; font: 600 11px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--hazard); }
+#help .hgrp { display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+#help dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; font-size: 11px; color: var(--fog); }
+#help dt { white-space: nowrap; color: var(--paper); }
+#help dd { margin: 0; }
+#help .touchNote { display: none; font-size: 11px; color: #cfcac0; line-height: 1.5; }
+body.touch #help .touchNote { display: block; }
+#help button { font: 700 15px var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--night); background: var(--hazard); border: 0; padding: 10px 18px; cursor: pointer; justify-self: start; }
+@media (max-width: 520px) { #help { padding: 12px; } #help .hbox { padding: 16px; gap: 10px; } }
+.card button:disabled { opacity: .5; cursor: progress; }
+.card a { color: var(--fog); font-size: 11px; }
+.fine { font-size: 10.5px !important; color: var(--fog) !important; }
+#end { display: none; }
+body.ended #end { display: grid; }
+body:not(.title) #brief { display: none; }
+</style>
+</head>
+<body class="title">
+<canvas id="game" tabindex="0"></canvas>
+<div id="letterbox"></div>
+<div id="fadeCurtain"></div>
+
+<div class="hud">
+  <div class="tl">
+    <div><div class="stamp">Kanál K-7</div><div class="sub">Leopoldov · zberač pod múrom</div></div>
+    <div class="obj panel">
+      <h2>Úloha</h2>
+      <ol>
+        <li id="o0" hidden>Nasaď dýchací prístroj <em>E</em></li>
+        <li id="o1">Prejdi kanálom na druhú stranu <em id="distEnd"></em></li>
+        <li id="o2">Prekonaj mreže <em id="gatesN">0/3</em></li>
+        <li id="o3">Vylez šachtou pri kotolni <em></em></li>
+      </ol>
+    </div>
+  </div>
+  <div class="br">
+    <div>Čas <b id="clock">0:00</b> · Dych <b id="bpm">14</b>/min · Svetlo <b id="lampSt">ZAP</b><span id="oxy" hidden> · Kyslík <b id="bar">200</b> bar</span></div>
+    <div class="kbhint"><kbd>WASD</kbd> chôdza · <kbd>Shift</kbd> beh · <kbd>ĽTM</kbd> streľba · <kbd>E</kbd> akcia · <kbd>F</kbd> baterka · <kbd>M</kbd> zvuk · <kbd>H</kbd> HUD · <kbd>F3</kbd> výkon</div>
+  </div>
+</div>
+<div id="perf" class="panel" hidden>
+  <h3>Diagnostika <span>F3</span></h3>
+  <dl>
+    <dt>FPS</dt><dd id="pfFps">—</dd>
+    <dt>Frame-time</dt><dd id="pfMs">—</dd>
+    <dt>GPU ms</dt><dd id="pfGpu">—</dd>
+    <dt>Draw calls</dt><dd id="pfCalls">—</dd>
+    <dt>Trojuholníky</dt><dd id="pfTris">—</dd>
+    <dt>Render scale</dt><dd id="pfScale">100 %</dd>
+    <dt>Rozlíšenie</dt><dd id="pfRes">—</dd>
+    <dt>GPU</dt><dd id="pfDev" class="dev">—</dd>
+  </dl>
+</div>
+<div id="prompt"><div class="t"></div><div class="bar"><i></i></div></div>
+<div id="radio" class="panel"></div>
+<div id="cpToast" class="panel"></div>
+<div id="fail"></div>
+<div id="skip">Medzerník — preskočiť</div>
+
+<div id="pause" hidden>
+  <div class="pbox panel">
+    <div class="eyebrow">Kanál K-7 · pozastavené</div>
+    <h2>Pauza</h2>
+    <div id="pauseMeta" class="pmeta">Záchytný bod zatiaľ neuložený.</div>
+    <div id="pauseStat" class="pstat">Mreže 0/3 · Kyslík 200 bar · Zostáva ~280 m</div>
+    <div class="pset">
+      <label for="pSens">Citlivosť myši <output id="pSensOut">1.0×</output>
+        <input id="pSens" type="range" min="0.3" max="2.5" step="0.05" value="1">
+      </label>
+      <label for="pVol">Hlasitosť zvuku <output id="pVolOut">80 %</output>
+        <input id="pVol" type="range" min="0" max="1" step="0.05" value="0.8">
+      </label>
+      <div class="srow"><span>Titulky rádia</span><button type="button" id="pSubs">Bežné</button></div>
+    </div>
+    <div class="pbtns">
+      <button type="button" id="pResume" class="primary">Pokračovať</button>
+      <button type="button" id="pCheckpoint" disabled>Od záchytného bodu</button>
+      <button type="button" id="pHelp">Ovládanie (F1)</button>
+      <button type="button" id="pEpilogue">Historický epilóg</button>
+      <button type="button" id="pRestart">Reštartovať od začiatku</button>
+      <a class="btn" data-main-link href="./">Výber kapitol</a>
+    </div>
+  </div>
+</div>
+
+<div id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="hbox panel">
+    <div class="eyebrow">Kanál K-7 · príručka</div>
+    <h2 id="helpTitle">Ovládanie</h2>
+    <p class="touchNote">Dotykové ovládanie: ľavá polovica displeja je joystick (až na okraj = beh), pravá rozhliadanie. Tlačidlo <b>Akcia</b> (ruka) podrž pri mrežiach a ventile, <b>Svetlo</b> prepína baterku. Citlivosť a rozloženie nastavíš ozubeným kolesom.</p>
+    <div class="hgrp">
+      <h3>Pohyb</h3>
+      <dl>
+        <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Chôdza a plazenie v závale</dd>
+        <dt><kbd>Shift</kbd></dt><dd>Beh (rýchlejšie dýchanie a zahmlievanie priezoru)</dd>
+        <dt><kbd>Myš</kbd></dt><dd>Rozhliadanie a mierenie</dd>
+      </dl>
+    </div>
+    <div class="hgrp">
+      <h3>Akcia a výstroj</h3>
+      <dl>
+        <dt><kbd>E</kbd> (držať)</dt><dd>Prekonať mreže, zavrieť ventil pary, nasadiť masku, vyliezť</dd>
+        <dt><kbd>F</kbd></dt><dd>Zapnúť / vypnúť baterku</dd>
+        <dt><kbd>ĽTM</kbd></dt><dd>Streľba (v acetylénovom plyne nestrieľaj!)</dd>
+      </dl>
+    </div>
+    <div class="hgrp">
+      <h3>Zobrazenie a zvuk</h3>
+      <dl>
+        <dt><kbd>H</kbd></dt><dd>Filmový režim (skryť / obnoviť HUD)</dd>
+        <dt><kbd>F3</kbd></dt><dd>Diagnostika výkonu (FPS, draw calls)</dd>
+        <dt><kbd>M</kbd> · <kbd>Esc</kbd> · <kbd>F1</kbd></dt><dd>Stlmiť zvuk · Pauza · Ovládanie</dd>
+      </dl>
+    </div>
+    <button type="button" id="helpClose">Zavrieť</button>
+  </div>
+</div>
+
+<div id="brief" class="cardwrap">
+  <div class="card">
+    <div class="eyebrow">Leopoldov · Kapitola 3 · 28. 3. · 11:15</div>
+    <h1>Leopoldovská vzbura</h1>
+    <div class="tag">Kanál pod múrom</div>
+    <p>Rokuje sa už hodiny a väzni medzitým zabarikádovali bránu bloku C. Ak príde rozkaz, treba vedieť o inej ceste. Jediná vedie starým kanálom pod múrom až ku kotolni: tri zamrežované priechody, jedna slepá vetva, tesná plazivka, tma. Dole ťa istí kamarát SOKOL-2. Na chrbte máš dýchací prístroj s kyslíkom, kukla visí na hrudi. Budeš ju potrebovať.</p>
+    <dl class="keys">
+      <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · <kbd>Myš</kbd></dt><dd>Chôdza, rozhliadanie · <kbd>Shift</kbd> beh (zadýchaš sa, sklá sa zahmlia)</dd>
+      <dt><kbd>E</kbd></dt><dd>Držať — vylomiť, prestrihnúť, vytrhnúť mrežu · nasadiť prístroj · vyliezť</dd>
+      <dt><kbd>ĽTM</kbd> <kbd>F</kbd> <kbd>M</kbd></dt><dd>Streľba (nie v plyne!) · svetlo na zbrani · zvuk</dd>
+    </dl>
+    <p class="fine">Najlepšie so slúchadlami. Cesta trvá asi päť minút.</p>
+    <div id="progRow" class="prog" hidden></div>
+    <div class="btnrow">
+      <button id="go" disabled>Načítavam…</button>
+      <button type="button" id="epIntroBtn" class="ghost">Čo sa naozaj stalo v roku 1990</button>
+    </div>
+    <a data-main-link href="./">← výber kapitol</a>
+  </div>
+</div>
+
+<div id="end" class="cardwrap">
+  <div class="card">
+    <div class="eyebrow">Kanál K-7 · prejdený</div>
+    <h1>Na druhej strane</h1>
+    <p id="endText"></p>
+    <div id="endEval" class="eval"></div>
+    <div id="endStats" class="stats"></div>
+    <div class="btnrow">
+      <a class="btn primary" id="endNextBtn" data-main-link data-query="?level=brana" href="./?level=brana">Pokračovať: Brána →</a>
+      <button id="again" class="ghost">Znova</button>
+      <a class="btn" id="endMainBtn" data-main-link href="./">Výber kapitol</a>
+      <button type="button" id="epBtn" class="ghost">Čo sa naozaj stalo v roku 1990</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="src/underground.js"></script>
+</body>
+</html>

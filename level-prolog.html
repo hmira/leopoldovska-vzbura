@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vzbura"><link rel="manifest" href="src/app/manifest.webmanifest"><link rel="apple-touch-icon" href="src/app/icon-180.png">
+<title>Leopoldovská vzbura · Prológ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d1114'/%3E%3Crect x='6' y='8' width='20' height='15' rx='2' fill='none' stroke='%23f0b232' stroke-width='2.5'/%3E%3Cpath d='M12 27h8' stroke='%23ebe6da' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+/* Prológ "Televízne noviny": the evening before, the standby room of the rapid-deployment unit in Bratislava. First person,
+   a television in the corner, the minister of the interior on the screen. Same dark tactical look as the main game. */
+:root {
+  --night: #0d1114; --panel: rgba(13, 17, 20, .66); --fog: #9aa4ab; --paper: #ebe6da; --hazard: #f0b232;
+  --ok: #8fc46a; --mate: #6fb2e6; --line: rgba(235, 230, 218, .16);
+  --display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; overflow: hidden; background: #000; color: var(--paper); font-family: var(--mono); }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+kbd { font: inherit; font-size: 10px; color: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 4px; border-radius: 2px; background: rgba(235, 230, 218, .06); }
+.panel { background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hud { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s; }
+body.playing .hud { opacity: 1; }
+.tl { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); left: 18px; display: grid; gap: 8px; }
+.stamp { font: 800 20px var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.sub { color: var(--fog); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.obj { padding: 10px 12px; width: 270px; }
+.obj h2 { margin: 0 0 6px; font: 600 12px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--hazard); }
+.obj ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.obj li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; align-items: center; font-size: 11px; }
+.obj li::before { content: ""; width: 9px; height: 9px; border: 1px solid var(--fog); }
+.obj li.opt { color: var(--fog); }
+.obj li.done { color: var(--fog); text-decoration: line-through; }
+.obj li.done::before { background: var(--ok); border-color: var(--ok); }
+.obj li[hidden] { display: none; }
+#cross { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: rgba(235, 230, 218, .55); }
+#prompt { position: absolute; left: 50%; top: calc(50% + 34px); transform: translateX(-50%); font-size: 12px; padding: 5px 10px; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+#prompt.on { opacity: 1; }
+#subs { position: absolute; left: 50%; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(780px, 88vw); text-align: center; display: grid; gap: 6px; }
+#subs p { margin: 0; justify-self: center; padding: 6px 12px; font-size: 14px; line-height: 1.45; background: rgba(8, 10, 12, .72); border-left: 2px solid var(--hazard); animation: subIn .25s ease-out; }
+#subs p.tv { border-left-color: var(--mate); }
+#subs p b { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--hazard); margin-right: 8px; }
+#subs p.tv b { color: var(--mate); }
+#subs p small { display: block; color: var(--fog); font-size: 10px; letter-spacing: .08em; margin-top: 2px; }
+@keyframes subIn { from { opacity: 0; transform: translateY(6px); } }
+#mapView { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5, 7, 9, .82); z-index: 30; }
+#mapView[hidden] { display: none; }
+#mapView .card { padding: 18px 20px; max-width: 92vw; }
+#mapView h2 { margin: 0 0 4px; font: 700 18px var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--hazard); }
+#mapView p { margin: 8px 0 0; color: var(--fog); font-size: 11px; }
+#mapView svg { width: min(620px, 86vw); height: auto; display: block; background: #d9d1bd; }
+#intro, #end { position: fixed; inset: 0; z-index: 40; display: grid; align-content: center; justify-items: start; padding: 0 8vw; background: linear-gradient(90deg, rgba(7, 9, 11, .94) 0%, rgba(7, 9, 11, .8) 46%, rgba(7, 9, 11, .2) 100%); }
+#intro[hidden], #end[hidden] { display: none; }
+.eyebrow { color: var(--fog); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+h1 { font: 800 clamp(38px, 6vw, 76px)/0.95 var(--display); letter-spacing: .04em; text-transform: uppercase; margin: 10px 0 14px; }
+h1 span { color: var(--hazard); }
+.lede { max-width: 560px; font-size: 13px; line-height: 1.65; color: #d8d3c7; margin: 0 0 18px; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 11px; color: var(--fog); margin: 0 0 22px; }
+.keys dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button.go, a.go { font: 700 15px var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--night); background: var(--hazard); border: 0; padding: 11px 22px; cursor: pointer; text-decoration: none; }
+button.go:disabled { opacity: .55; cursor: progress; }
+a.ghost { font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); border: 1px solid var(--line); padding: 10px 16px; text-decoration: none; }
+a.ghost:hover { border-color: var(--hazard); color: var(--hazard); }
+#loadTxt { font-size: 11px; color: var(--fog); }
+#end { background: #050608; justify-items: center; text-align: center; opacity: 0; transition: opacity 1.6s; }
+#end.on { opacity: 1; }
+#end h1 { font-size: clamp(34px, 5.4vw, 70px); }
+#end .lede { text-align: center; }
+#fade { position: fixed; inset: 0; z-index: 35; background: #000; opacity: 1; pointer-events: none; transition: opacity 1.2s; }
+#fade.clear { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Prológ: pohotovostná miestnosť"></canvas>
+<div class="hud">
+  <div class="tl">
+    <div class="panel" style="padding:8px 12px"><div class="stamp">Leopoldovská vzbura</div><div class="sub">Prológ · Bratislava · 27. 3. 1990 · 19:30</div></div>
+    <div class="panel obj"><h2>Večer pred zásahom</h2><ol id="objs">
+      <li data-o="tv">Pozri si Televízne noviny</li>
+      <li data-o="map" class="opt">Nepovinné: mapa väznice na nástenke</li>
+      <li data-o="bajza" class="opt">Nepovinné: porozprávaj sa s Bajzom</li>
+      <li data-o="stefko" class="opt">Nepovinné: porozprávaj sa so Štefkom</li>
+      <li data-o="gear" hidden>Vyzdvihni si výstroj pri skrinke</li>
+    </ol></div>
+  </div>
+  <div id="cross"></div>
+  <div id="prompt" class="panel"></div>
+  <div id="subs" aria-live="polite"></div>
+</div>
+<div id="mapView" hidden><div class="card panel">
+  <h2>Ústav na výkon trestu Leopoldov</h2>
+  <svg viewBox="0 0 600 460" role="img" aria-label="Náčrt väznice: šesťcípa pevnosť, Hrad v strede, brána VIII, Leopoldova brána, kanál K-7">
+    <rect width="600" height="460" fill="#d9d1bd"/>
+    <g fill="none" stroke="#5b4a32" stroke-width="2">
+      <polygon points="300,40 480,135 480,325 300,420 120,325 120,135" fill="#cfc5ad"/>
+      <polygon points="300,62 462,147 462,313 300,398 138,313 138,147" stroke-dasharray="5 4" stroke-width="1"/>
+    </g>
+    <g fill="#8d7c60" stroke="#4a3c28" stroke-width="1.5">
+      <rect x="250" y="190" width="100" height="70"/><rect x="190" y="150" width="40" height="120"/><rect x="370" y="150" width="40" height="120"/>
+      <rect x="230" y="300" width="60" height="34"/><rect x="320" y="300" width="50" height="34"/>
+    </g>
+    <rect x="250" y="190" width="100" height="70" fill="#b8312a" fill-opacity=".85" stroke="#5a120e" stroke-width="2"/>
+    <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#2a2116">
+      <text x="300" y="229" text-anchor="middle" fill="#fff" font-weight="700">HRAD</text>
+      <text x="300" y="246" text-anchor="middle" fill="#fff" font-size="10">III. a IV. oddiel</text>
+      <text x="300" y="440" text-anchor="middle">Leopoldova brána → cesta, Hlohovec</text>
+      <text x="350" y="372" font-weight="700" fill="#b8312a">brána VIII</text>
+      <text x="402" y="214" font-size="10">dielne</text><text x="160" y="214" font-size="10">dielne</text>
+      <text x="236" y="350" font-size="10">kotolňa</text>
+      <text x="470" y="400" font-size="10" fill="#2f5d86">kanál K-7</text>
+      <text x="22" y="30" font-size="11">VB · ÚRN · pohotovosť · 27. 3. 1990</text>
+      <text x="22" y="46" font-size="10" fill="#6b5a40">náčrt, nie v mierke</text>
+    </g>
+    <path d="M300 398 L300 422" stroke="#2a2116" stroke-width="5"/>
+    <circle cx="336" cy="366" r="9" fill="none" stroke="#b8312a" stroke-width="3"/>
+    <path d="M300 395 C330 380 340 330 330 300" fill="none" stroke="#b8312a" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+    <path d="M520 420 C470 400 430 380 380 340" fill="none" stroke="#2f5d86" stroke-width="2" stroke-dasharray="2 4"/>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b8312a"/></marker></defs>
+  </svg>
+  <p>Červenou: smer postupu cez bránu VIII k Hradu. <kbd>E</kbd> alebo <kbd>Esc</kbd> zavrie.</p>
+</div></div>
+<section id="intro">
+  <div class="eyebrow">Leopoldovská vzbura · Prológ</div>
+  <h1>Televízne <span>noviny</span></h1>
+  <p class="lede">Utorok 27. marca 1990, večer. Pohotovostná miestnosť útvaru rýchleho nasadenia v Bratislave. Už takmer mesiac sa v leopoldovskej väznici drží v budove zvanej Hrad vyše dvesto vzbúrencov – tých, ktorých obišla januárová amnestia. V televízii začínajú správy.</p>
+  <dl class="keys">
+    <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · myš</dt><dd>Chôdza · rozhliadanie</dd>
+    <dt><kbd>E</kbd></dt><dd>Prezrieť si · prihovoriť sa</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Pauza</dd>
+  </dl>
+  <div class="actions"><button class="go" id="start" disabled>Načítavam…</button><a class="ghost" href="./">Späť do menu</a><span id="loadTxt"></span></div>
+</section>
+<section id="end" hidden>
+  <div class="eyebrow">28. marec 1990 · 5:00 · nástup</div>
+  <h1>Dvanásť hodín <span>do Pohybu</span></h1>
+  <p class="lede" id="endTxt">Ráno nasadnú do dodávok. Zbrane zostávajú v sklade – obušok, štít, plynová maska. O tom, čo bude v Leopoldove, sa rozhodne bez nich.</p>
+  <div class="actions"><a class="go" href="./?level=prijazd">Pokračovať: Príjazd →</a><a class="ghost" href="./">Menu kampane</a></div>
+</section>
+<div id="fade"></div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="src/prolog.js"></script>
+</body>
+</html>

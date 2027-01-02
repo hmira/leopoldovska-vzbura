@@ -1,0 +1,792 @@
+{
+  "cycles": [
+    {
+      "n": 0,
+      "date": "2026-11-29",
+      "task": "Východiskový audit a založenie slučky",
+      "result": "Kánon 20 faktov z 5 zdrojov, 7 kritérií, 15 úloh v backlogu. Hra je technicky solídna, ale historicky ešte nehovorí o vzbure z roku 1990.",
+      "commit": null,
+      "scores": {
+        "history": 2,
+        "story": 1,
+        "gameplay": 4,
+        "visual": 6,
+        "audio": 3,
+        "language": 2,
+        "tech": 6
+      },
+      "shots": []
+    },
+    {
+      "n": 1,
+      "date": "2026-11-29",
+      "task": "Epilóg „Čo sa naozaj stalo“",
+      "result": "Nový src/epilogue.js: história vzbury zo zdrojov (z improve/canon.json) s vyznačenými spornými bodmi. Otvára sa tlačidlom na úvodnej karte a sama po dokončení misie (hra sa pozastaví). Kánon: počet zabitých dozorcov pri úteku 1991 overený ďalším zdrojom (5, nie 4). Snímka je z pracovnej verzie, v ktorej iná relácia rozpracovala dážď a dav.",
+      "commit": "13d8c06",
+      "scores": {
+        "history": 3,
+        "story": 3,
+        "gameplay": 4,
+        "visual": 6,
+        "audio": 3,
+        "language": 2,
+        "tech": 6
+      },
+      "shots": [
+        "c001-1.jpg"
+      ]
+    },
+    {
+      "n": 2,
+      "date": "2026-11-30",
+      "task": "Celé UI po slovensky, volacie znaky SOKOL-1/2",
+      "result": "Úvodná karta, HUD, ciele výcviku, kompas (S/SV/V…), rádio, hlášky a stavy parťáka, nastavenia a chybové hlášky sú po slovensky; SALT-1/2 (zvyšok starého názvu) nahradil SOKOL-1/2, CONTROL je VELÍN. Audit našiel na vestách nápis POLÍCIA, ktorý je pre rok 1990 anachronizmus: nová úloha b16.",
+      "commit": "76f1a36",
+      "scores": {
+        "history": 3,
+        "story": 3,
+        "gameplay": 4,
+        "visual": 7,
+        "audio": 3,
+        "language": 7,
+        "tech": 6
+      },
+      "shots": [
+        "c002-1.jpg"
+      ]
+    },
+    {
+      "n": 3,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – textúry/označenie): na veste hráča a parťáka už nie je nápis „POLÍCIA“ (v marci 1990 VB/ZNB), holá vesta ako na dobových záberoch",
+      "result": "Náhodná snímka: Brána, smer +95°, 5,7 s chôdze, kamera −10°. Posudok 4/10: anachronický nápis POLÍCIA na chrbte a hrudi hráča, plochý fľakatý terén, múr v hmle bez detailu, SOKOL-2 drží samopal nezvyčajne vysoko. Oprava: súprava riot (squad_gear.js) zahodí kus mesh-u s nášivkou a písmenami (zdieľaná geometria, LOD ju zjednoduší raz), main.js oblečie hráča a parťáka. Overené na Bráne a na Dvore, konzola bez chýb.",
+      "commit": "96caa88",
+      "scores": {
+        "visual": 7,
+        "realism": 4
+      },
+      "shots": [
+        "improve/shots/c003-1.jpg",
+        "improve/shots/c003-2.jpg",
+        "improve/shots/c003-3.jpg"
+      ]
+    },
+    {
+      "n": 4,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – textúry): transparenty väzňov ručne maľované štetcom namiesto počítačového písma Arial Black",
+      "result": "Náhodné snímky: Brána (smer 196°, 2,9 s) a Kotolňa (109°, 8,3 s). Posudok 5/10: na Bráne čata mieri na strechu (zámerná mechanika, nie chyba), múr a strecha sa strácajú v hmle; v Kotolni transparent „AMNESTIU PRE VŠETKÝCH!“ pôsobí ako vytlačená tabuľa (dokonalé písmo Arial Black, rovná červená páska), baret výsadkára je plochý tanier. Oprava (riot.js bannerTex): písmená po jednom – nerovnaká veľkosť, náklon, kolísajúca základná čiara, natlačené na konci riadku, široký štetec v jednej vrstve farby, vyschnutý štetec, stekanie farby s kvapkou, rozpitie do bavlny, sklady plachty, červený pás z krátkych ťahov. Overené: konzola bez chýb, CPU 8,8 ms/snímku.",
+      "commit": "3794ba8",
+      "scores": {
+        "visual": 7,
+        "realism": 5
+      },
+      "shots": [
+        "improve/shots/c004-1.jpg",
+        "improve/shots/c004-2.jpg",
+        "improve/shots/c004-3.jpg",
+        "improve/shots/c004-4.jpg"
+      ]
+    },
+    {
+      "n": 5,
+      "date": "2026-12-10",
+      "task": "Realizmus (a – remodelovanie): baret výsadkára z plstenej koruny stiahnutej cez pravé ucho namiesto plochého taniera",
+      "result": "Náhodná snímka: Kotolňa, smer 273°, 5,1 s (c005-1). Posudok 6/10: budovy a OT-64 pôsobia dobovo; žltá čiara na asfalte dvora je sporná (môže byť hranica pre väzňov), baret výsadkára z predchádzajúceho cyklu je tuhý vodorovný disk. Oprava (squad_gear.js beret): korunu tvorí deformovaná guľa – plochá nad ľavým obočím, okraj padá k pravému uchu a k tylu, priliehá k hlave, jemné vlny v plsti; menší náklon celej čiapky. Overené na rovnakom mieste (c005-2), konzola bez chýb.",
+      "commit": "e8836ae",
+      "scores": {
+        "visual": 7,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c005-1.jpg",
+        "improve/shots/c005-2.jpg"
+      ]
+    },
+    {
+      "n": 6,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – textúry): plachta „NEPUSTÍME VÁS“ nad bránou ručne maľovaná červenou farbou (spoločná funkcia paintSlogan s transparentmi)",
+      "result": "Náhodná snímka: Dvor, smer 91° (c006-1) – pri skrytom paneli hra beží ~4 FPS, takže hráč sa takmer nepohol; dvor, dodávka s cisternou a budovy pôsobia dobovo (6/10), postoj hráča v pohotovosti s vz. 58 je prirodzený. Hľadanie chyby v oblasti c) (póza) na Bráne neodhalilo jasnú chybu pri tomto rozlíšení; najväčšia viditeľná chyba bola plachta nad bránou s počítačovým písmom Arial Black (c006-2). Oprava: ručné maľovanie písmen z riot.js vyčlenené do exportovanej paintSlogan(x, w, h, lines, rnd, {color, fill, maxSize}), použité pre transparenty aj plachtu nad bránou (+ sklady plachty). Overené (c006-3), konzola bez chýb.",
+      "commit": "07f919b",
+      "scores": {
+        "visual": 7,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c006-1.jpg",
+        "improve/shots/c006-2.jpg",
+        "improve/shots/c006-3.jpg"
+      ]
+    },
+    {
+      "n": 7,
+      "date": "2026-12-10",
+      "task": "Realizmus (c – póza): väzeň na dvore v pokoji necháva ruky voľne visieť pri tele namiesto pozície pištoľníka",
+      "result": "Náhodná snímka: Dvor, smer 246° (c007-1), 6/10. Samopal SOKOLA-2 vyzeral zvislo, no meranie ukázalo správnu nízku pohotovosť (23° nadol, skrátenie perspektívou). Väzeň v pokoji (c007-2): ramená 27–35° od zvislice – strnulá póza „pištoľníka“ z retargetovaného Mixamo Idle; ďalej spozorované: väzeň do pol pása v marcovej hmle, debna s anglickým nápisom „C-BLOCK STORES“. Oprava (inmate.js relaxArms): po mixéri sa ramená otočia k telu na ~10° od zvislice, váhou Idle (pri chôdzi a rukách hore sa nemení). Overené meraním 12°/14° a snímkou c007-3, konzola bez chýb.",
+      "commit": "2283350",
+      "scores": {
+        "visual": 7,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c007-1.jpg",
+        "improve/shots/c007-2.jpg",
+        "improve/shots/c007-3.jpg"
+      ]
+    },
+    {
+      "n": 8,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – textúry): debna na dvore so slovenským šablónovým nápisom „BLOK C · SKLAD / Č. 0417 · 38 kg“ namiesto anglického „C-BLOCK STORES / NO 0417 · 38 KG“",
+      "result": "Náhodná snímka: Príjazd, smer 268° (c008-1) – hráč je ešte v kabíne dodávky VB; prázdna sivá palubná doska bez prístrojov, ale dodávku a level_arrival.js práve rozrába druhé prostredie (neskomitnuté), preto som ich nechal tak. Vybraná chyba zo zoznamu z c007: anglický nápis na debne. Oprava (world.js crateTex): šablóna sprejom – mäkký rozprašok okolo písmen, mostíky šablóny, farba nechytená na vlákne; náhoda cez Math.random, aby sa neposunulo semienko rozmiestnenia levelu. Overené (c008-2), konzola bez chýb.",
+      "commit": "6a81044",
+      "scores": {
+        "visual": 7,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c008-1.jpg",
+        "improve/shots/c008-2.jpg"
+      ]
+    },
+    {
+      "n": 9,
+      "date": "2026-12-10",
+      "task": "Realizmus (c – póza): uvoľnené ruky aj pre dav väzňov na čistom Mixamo Idle (spoločná relaxUpperArms v gait.js), bez zásahu do opierania sa o bránu",
+      "result": "Náhodná snímka: Brána, smer 234°, 6,8 s (c009-1), 6/10 – čata kryje strechu, tmavé fľaky na tráve sú zámerné ušliapané blato (shader turf), nie tiene mrakov. Meranie ramien davu: opierajúci sa 65° (správne), na čistom Idle 29° (pištoľník ako väzeň na dvore); vzdialení väzni v T-póze sú mimo záberu a animujú sa hneď po vstupe do neho (nie chyba). Oprava: relaxUpperArms presunutá do gait.js, použitá v inmate.js aj crowd.js – pred braceArms a s váhou (1 − braceK), aby opieranie ostalo. Prvá verzia opieranie pokazila (18°), opravené; overené: opierajúci 64–66°, väzeň na dvore 14°, konzola bez chýb.",
+      "commit": "f55f4ae",
+      "scores": {
+        "visual": 7,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c009-1.jpg"
+      ]
+    },
+    {
+      "n": 10,
+      "date": "2026-12-10",
+      "task": "Realizmus (a – remodelovanie): väzeň na dvore v hrubej šedomodrej košeli s dlhým rukávom namiesto holého trupu v marcovej hmle",
+      "result": "Náhodná snímka: Dvor, smer 286°, 9,7 s (c010-1), 6,5/10 – dvor, OT-64, autovrak a horiaci sud pôsobia dobovo; prilba parťáka zmeraná 28 × 31 cm (primeraná, nie prerastená). Vozidlá a dodávka sú z Blender skriptov, ktoré rozrába druhé prostredie, preto oprava inde: väzeň do pol pása pri ~5 °C. Oprava (inmate.js prisonShirt): košeľa z vlastnej siete tela – trojuholníky, ktoré nesú chrbtica, plecia a ruky, odsunuté po normále (voľnejšie predlaktia), skinnované na tú istú kostru, bavlnená textúra s väzbou a pokrčením. ~1 500 trojuholníkov. Overené (c010-2), konzola bez chýb.",
+      "commit": "b9642fa",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c010-1.jpg",
+        "improve/shots/c010-2.jpg"
+      ]
+    },
+    {
+      "n": 11,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – textúry): uniforma výsadkára v dobovom vzore ČSLA vz. 60 „jehličí“ (krátke tmavé zvislé čiarky na svetlej khaki) namiesto fľakatého vzoru typu woodland",
+      "result": "Náhodná snímka: Kotolňa, smer 162°, 2,5 s (c011-1), 6,5/10 – ručne maľovaný transparent v scéne pôsobí dobre; výsadkár mal tmavé fľakaté maskovanie typu woodland (to prišlo až s vz. 92/95). Oprava (squad_gear.js dye, uCamo): procedurálny dažďový vzor v priestore kostry – stĺpce 11 mm, čiarky 34 mm s náhodnou dĺžkou a posunom, hnedé a zelené, na nerovnomerne vyblednutej khaki. Overené (c011-2), konzola bez chýb.",
+      "commit": "2510c52",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c011-1.jpg",
+        "improve/shots/c011-2.jpg"
+      ]
+    },
+    {
+      "n": 12,
+      "date": "2026-12-10",
+      "task": "Realizmus (a – remodelovanie): okná cel v úvodnom zábere Kanála K-7 s rámom, mrežami a parapetom namiesto plochých čiernych obdĺžnikov",
+      "result": "Náhodná snímka: Dvor, smer 241° (c012-0), 6,5/10 – podobné ako c007, bez novej veľkej chyby; skúška chôdze väzňa z boku pri 4 FPS skrytého panela nevypovedá. Úvod levelu Kanál K-7 (c012-1), 5/10: blok ciel za múrom má okná ako ploché čierne obdĺžniky bez rámu a mreží. Oprava (underground.js): každé z 27 okien má oceľový rám s priečnikom, 5 zvislých tyčí a 2 ploché priečky, betónový parapet; zlúčené do 2 sietí (2 volania kreslenia navyše). Overené (c012-2), konzola bez chýb.",
+      "commit": "b1511f4",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c012-0.jpg",
+        "improve/shots/c012-1.jpg",
+        "improve/shots/c012-2.jpg"
+      ]
+    },
+    {
+      "n": 13,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – mierka textúr): PVC dlaždice v pohotovostnej miestnosti prológu 30 × 30 cm namiesto 50 cm, tlmenejšie farby, každá dlaždica trochu iná",
+      "result": "Náhodná snímka: Kanál K-7, úsek 6, smer 125° (c013-1) – betónový zberač s debniacimi doskami, potrubím a ventilmi pôsobí veľmi dobre (7/10), bez veľkej chyby. Chrbtová kamera v Kotolni tiež v poriadku. Prológ (c013-2), 6/10: šachovnicová dlažba s dlaždicami ~50 cm (pri stoličkách vyzerá ako veľkoformát), sivá pod žiarivkou svieti takmer nabielo. Oprava (prolog_room.js floorTex): opakovanie 2,4 m na 8 dlaždíc → 30 cm, tmavšia sivá a voloveková červená, odtieň každej dlaždice náhodne (Math.random, aby sa neposunulo semienko miestnosti), výraznejšie škáry. Overené (c013-3); v konzole iba známa chyba pointer-lock pri automatickom kliknutí (aj pred zmenou).",
+      "commit": "4061d74",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c013-1.jpg",
+        "improve/shots/c013-2.jpg",
+        "improve/shots/c013-3.jpg"
+      ]
+    },
+    {
+      "n": 14,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – osvetlenie materiálu): biely strop pohotovostnej miestnosti prológu osvetlený rozptylom zo žiarivky namiesto tmavomodrej prázdnoty",
+      "result": "Náhodná snímka: Kotolňa, smer 291° (c014-1), 6,5/10 – bez novej veľkej chyby (trosky, OT-64, chodník). Prológ: strop má materiál #cfc8b4, ale žiarivka svieti iba reflektorom nadol, takže strop bral len modrastý ambient a pôsobil ako tmavomodré nebo. Oprava (prolog.js): reflektor tubeUp mierený nahor 1,3 m pod stropom (šírka 83°, bez tieňa) – otvorené svietidlo hádže časť svetla na strop a horné steny. Prvý pokus tesne pod svietidlom dal ostrý kruh, znížené a rozšírené. Overené (c014-2); v konzole iba známa chyba pointer-lock pri automatickom kliknutí.",
+      "commit": "81e7467",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c014-1.jpg",
+        "improve/shots/c014-2.jpg"
+      ]
+    },
+    {
+      "n": 15,
+      "date": "2026-12-10",
+      "task": "Realizmus (a – remodelovanie): soklová lišta 8 cm (hnedá olejová farba na dreve) okolo celej pohotovostnej miestnosti prológu, prerušená pri dverách",
+      "result": "Náhodná snímka: Prológ, smer +52°, 1,5 m (c015-1), 6,5/10 – nástenka, skrinky a olejový sokel steny pôsobia dobovo; dlažba sa však stretáva so stenou v ostrej čiare bez soklovej lišty. Oprava (prolog_room.js): päť dosiek 8 × 1,6 cm pozdĺž všetkých stien, na západnej stene vynechané dvere (z −2,32 … −1,28). Overené (c015-2), konzola bez nových chýb.",
+      "commit": "17dfd5b",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c015-1.jpg",
+        "improve/shots/c015-2.jpg"
+      ]
+    },
+    {
+      "n": 16,
+      "date": "2026-12-10",
+      "task": "Realizmus (b – textúry): betónové zábrany pred bránou s blatom pri päte a usadenou špinou na šikmej ploche (vertexové farby), každý blok trochu iný odtieň",
+      "result": "Náhodná snímka: Brána, smer 5°, 2 s (c016-1), 6,5/10 – fasáda, okná s mrežami a ručne maľovaná plachta pôsobia dobre; šesť betónových zábran je jednotne čistých, akoby práve z výrobne, bez blata pri zemi. Oprava (level_gate.js barrier): vertexové farby podľa výšky – päta (0–13 cm) tmavá od rozstreknutého blata, šikmá časť mierne zašpinená, vrch svetlý; náhodný odtieň každého bloku. Overené (c016-2), v konzole iba známa chyba pointer-lock pri automatickom kliknutí.",
+      "commit": "785859b",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c016-1.jpg",
+        "improve/shots/c016-2.jpg"
+      ]
+    },
+    {
+      "n": 17,
+      "date": "2026-12-10",
+      "task": "Realizmus (a – ľudia): kolegovia v prológu bez čiapok majú každý iné proporcie hlavy a hrúbku krku (podľa mena), už nie štyri rovnaké tváre",
+      "result": "Náhodná snímka: Prológ, pohľad od televízora na sediacich (c017-1), 6,5/10 – pózy pri sedení sú prirodzené (hrnček, predlaktie na kolene), no všetci zdieľajú jednu upečenú hlavu dôstojníka, takže bez čiapok pôsobia ako klony. Oprava (prolog.js mk): pre postavy s cap === false deterministická mierka kosti hlavy (šírka 0,93–1,06, výška 0,96–1,05, hĺbka 0,95–1,04) a hrúbka krku 0,94–1,10 s kompenzáciou dedenej mierky; v ostatných leveloch (prilby na kosti hlavy) bez zmeny. Overené (c017-2), konzola bez nových chýb.",
+      "commit": "ce148e6",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c017-1.jpg",
+        "improve/shots/c017-2.jpg"
+      ]
+    },
+    {
+      "n": 18,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): vyhodené väzenské matrace na dvore s pruhovaným ťažným plátnom, mapami od vody a prepálenými dierami namiesto hladkej sivomodrej dosky",
+      "result": "Náhodná snímka: Brána, smer 15°, 4,4 m (c018-1), 6,5/10 – fasáda so zvodmi a ručne maľovaná plachta v poriadku; strešní väzni (kývanie, päste, hod) pôsobia prirodzene; postoj čaty: rozkročený strelecký postoj (16 cm do strany, viac dopredu) – v poriadku. Príjazd ostáva v kabíne dodávky (rozrobené druhým prostredím). Na Dvore (c018-2) leží matrac ENV_cloth z väznice ako hladká bezfarebná doska bez textúry. Oprava (world.js mattressTicking): plátno s modrosivými pruhmi (16 na meter, UV sú v metroch), mapy od vody, 2 prepálené diery, tlmená farba aby nesvietil vo vlhkom dvore. Overené (c018-3), konzola bez nových chýb.",
+      "commit": "291c2e2",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c018-1.jpg",
+        "improve/shots/c018-2.jpg",
+        "improve/shots/c018-3.jpg"
+      ]
+    },
+    {
+      "n": 19,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): rozpis služieb a pokyn POHOTOVOSŤ na nástenke v prológu ako z písacieho stroja (Courier, nerovný úder a vyblednutá páska) namiesto moderného písma Menlo",
+      "result": "Náhodná snímka: Dvor, smer 100°, 2,9 m (c019-1), 6,5/10; meranie postoja hráča a parťáka: puška 14° do strany a 23° nadol, hrudník natočený ~30° (strelecký postoj) – v poriadku. Kotolňa zblízka (c019-2), 7/10 – väzeň s rukami hore, druhý si kryje hlavu, výsadkár v jehličí – prirodzené. Najväčšia istá chyba: zoznam na nástenke v prológu písaný systémovým monospace (na Macu Menlo) pôsobí ako z počítača. Oprava (prolog_room.js typed): každý znak Courier New s náhodným posunom ±0,5 px, výškou ±0,45 px a sýtosťou 62–100 %. Overené (c019-3), konzola bez nových chýb.",
+      "commit": "21650bf",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c019-1.jpg",
+        "improve/shots/c019-2.jpg",
+        "improve/shots/c019-3.jpg"
+      ]
+    },
+    {
+      "n": 20,
+      "date": "2026-12-11",
+      "task": "Realizmus – audit bez zmeny kódu (overenie podozrení)",
+      "result": "Náhodná snímka: Dvor, smer 77° (c020-1), 6,5/10. Overené podozrenia, ktoré sa ukázali ako zámerné alebo v poriadku: (1) póza „ruky hore“ v Kotolni (c020-2) – lakte ohnuté do U, prirodzené; (2) žltá čiara na dvore – v prison.py zámerne „žltá čiara, za ktorú sa nesmie, meter od obrubníka“ (hranica pre väzňov); (3) plameň v sude – procedurálny shader s dymom a iskrami; (4) koše na basketbal – zlúčená sieť so svetovými UV, značky by nesedeli. Bajza fajčiaci pri okne (c020-3) má trochu strnulé ruky pri cigarete, ale animácie prológu rozrába druhé prostredie (blender/mixamo/prolog), preto bez zásahu. Žiadna zmena kódu.",
+      "commit": "bd172c0",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c020-1.jpg",
+        "improve/shots/c020-2.jpg",
+        "improve/shots/c020-3.jpg"
+      ]
+    },
+    {
+      "n": 21,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): značky šácht v Kanáli K-7 („K-7/2 STOKA B“) striekané cez šablónu – mostíky v písmenách, rozprašok, stekanie farby",
+      "result": "Náhodná snímka: Kanál K-7, úsek 0 na 95 %, smer 349° (c021-1), 6,5/10 – betónové skruže šachty pôsobia dobre, označenie šachty je však ostré počítačové písmo. Oprava (underground.js stencil): písmo na samostatnej vrstve, prerušené mostíkmi šablóny, zložené s mäkkým rozprašovaním (rozmazanie 4 px, 30 %) a ostrejšou vrstvou, 3 stekance farby na riadok; pôvodné opotrebovanie zostalo. Účinok na diaľku jemný. Overené (c021-2), konzola bez chýb.",
+      "commit": "6b8f3e2",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c021-1.jpg",
+        "improve/shots/c021-2.jpg"
+      ]
+    },
+    {
+      "n": 22,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – ľudia): vlastné proporcie hlavy a krku pre každého príslušníka vo všetkých leveloch (squad_gear.individualHead), nielen v prológu",
+      "result": "Náhodná snímka: Kotolňa, smer 75° (c022-1), 6,5/10 – trojica SOKOL zdieľa jednu upečenú hlavu. Oprava: variácia z c017 presunutá z prolog.js do squad_gear.dress (každý level ju volá), mierka podľa mena; v hre ju prepisovali kľúče mierky v klipoch a main.js (zmenšovanie hlavy hráča v hrudnej kamere) – preto Officer.update ju po mixéri znovu nastaví a main.js obnovuje vlastnú mierku hráča. Prilby a barety visia na kosti hlavy cez attach, veľkosť si držia. Overené: SOKOL-1/2/3 0,99/0,94/0,99 šírka, prológ rovnaké hodnoty ako predtým (c022-2), konzola bez chýb.",
+      "commit": "82615f2",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c022-1.jpg",
+        "improve/shots/c022-2.jpg"
+      ]
+    },
+    {
+      "n": 23,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – hlava a správanie): väzeň na dvore sleduje prichádzajúcich ozbrojených príslušníkov – otáča hlavu a krk k hráčovi (do 60°, do 12 m)",
+      "result": "Náhodná snímka: Kanál K-7, úsek 4 na 64 %, smer 10° (c023-1), 7/10 – betónový zberač bez väčšej chyby. Pre oblasť c): presun váhy z nohy na nohu by bez horizontálneho pripnutia chodidiel (plantFeet iba dvíha) posúval celú postavu, preto odložené. Väzeň na dvore doteraz pozeral iba v smere tela, aj keď k nemu prichádzali ozbrojení muži. Oprava (inmate.js): v stave pause/walk a do 12 m sa hlava (60 %) a krk (40 %) plynulo otáčajú k hráčovi, limit ±60°. Overené meraním: smer hlavy 1,91 rad k hráčovi 1,85 rad pri tele 0,60 rad; konzola bez chýb.",
+      "commit": "8ef1904",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c023-1.jpg",
+        "improve/shots/c023-2.jpg"
+      ]
+    },
+    {
+      "n": 24,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry/mierka): betónový obvodový múr s dilatačnými škárami každých 5 m a stekancami pod nimi (surface.js, trieda ground, zvislé plochy)",
+      "result": "Náhodná snímka: Brána, smer 249°, 5,5 m (c024-1), 6,5/10 – dlhý obvodový múr je jedna rovná sivá plocha bez škár, takže stráca mierku. Oprava (surface.js FRAG_ALBEDO pod S_REFL): na zvislých betónových plochách (ENV_concrete, trieda ground) tenká tmavá škára každých 5 m po vodorovnej súradnici steny, vyhladená cez fwidth, a nepravidelný špinavý stekanec okolo nej. Overené (c024-2) – múr ukazuje mierku; Dvor bez artefaktov na obrubníkoch; konzola bez chýb.",
+      "commit": "a3155b6",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c024-1.jpg",
+        "improve/shots/c024-2.jpg"
+      ]
+    },
+    {
+      "n": 25,
+      "date": "2026-12-11",
+      "task": "Realizmus – audit bez zmeny kódu",
+      "result": "Kotolňa, smer 6° (c025-1) a pohľad zhora (c025-2), 7/10. Svetlé kryty na vodnom dele sú zámerné podľa dobových záberov (vehicles_truck.py). Nájdená, neopravená: osemhranná lavička okolo stromu bez stromu (stromy z levelu odstránené) – kandidát na pníček. Slučka ukončená predčasne pre vyčerpaný limit použitia.",
+      "commit": null,
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c025-1.jpg",
+        "improve/shots/c025-2.jpg"
+      ]
+    },
+    {
+      "n": 26,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – remodelovanie): osemhranná lavička na dvore stála okolo ničoho – procedurálne orezaná holá lipa (marec) s koreňovými nábehmi, hrčami a prútmi, jama s hlinou a lístím, vrátená kolízia lavičky",
+      "result": "Náhodná snímka: Dvor, smer 79°, 6,2 m (c026-1, c026-2), 4/10 – kruhová lavička okolo prázdneho asfaltu (stromy sú z levelu vyhodené kvôli alfa listom) a dalo sa cez ňu prejsť (COL_tree išiel do greenery). Oprava (world.js bareLinden): 3 500 trojuholníkov, materiál Bark z väznice, 6 zalomených konárov z hlavy kmeňa, 14–24 jednoročných prútov na každej hlave, kruhová hlina s lístím v lavičke; COL_tree/COL_trunk pri lipe ostávajú. Overené (c026-3): 6,5/10, konzola bez chýb.",
+      "commit": "72a3933",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c026-1.jpg",
+        "improve/shots/c026-2.jpg",
+        "improve/shots/c026-3.jpg"
+      ]
+    },
+    {
+      "n": 27,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): Kanál K-7 – steny a rúra vyzerali ako drevo; stekance ako jednotlivé behy, vápenaté vyluhovanie pri škárach organické, menší lesk, rúra s mierkou textúry 0,5 m",
+      "result": "Náhodná snímka: Kanál K-7, úsek 1 na 17 %, smer 169° (c027-1), 4,5/10 – steny pokrývali husté zvislé lesklé pruhy (šum natiahnutý 78:1 a drsnosť 0,09) a vodovodná rúra mala jednu dlaždicu hrdze natiahnutú na desiatky metrov, takže pôsobila ako drevené zábradlie. Oprava (ug_tex.js WALL/RING/rust, underground.js run): stekance ako jednotlivé behy v 4 cm stĺpcoch (každý šiesty, náhodný začiatok, dĺžka, vlnenie, rozpad), drsnosť stekancov 0,42 namiesto 0,09, vápenec a hrdza pri škárach cez fbm 4:1, stekance pod rúrou riedke, kalcit na prstencovej stene iba miestami; UV rúry v ~0,5 m dlaždiciach. Overené (c027-2): 6,5/10, konzola bez chýb.",
+      "commit": "9a2bd87",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c027-1.jpg",
+        "improve/shots/c027-2.jpg"
+      ]
+    },
+    {
+      "n": 28,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – postoj): väzni na streche nad bránou – nerovnomerne po dvoch pri komínoch a jeden vyššie na svahu, medzi hodmi každý stojí po svojom (päste, ruky v bok, prekrížené ruky) a občas postoj zmení",
+      "result": "Náhodná snímka: Brána, smer 279°, 3,6 m (c028-1), 5/10 – šesť mužov na hrane strechy v rovnakých 2,5 m rozostupoch a v rovnakej póze Fists ako šachové figúrky. Oprava (level_gate.js ROOF + roofMan, crowd.js nový stav roofidle): pozície v dvojiciach pri komínoch a rôzne vysoko na svahu, každý má vlastný klip medzi hodmi, ktorý sa mení každých 7–19 s, pomalšie sledovanie dvora (face 2,5), náhodné natočenie na začiatku. Overené (c028-2): 6/10, hádzanie, krytie aj zostup do dvora fungujú, konzola bez chýb.",
+      "commit": "d619c0b",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c028-1.jpg",
+        "improve/shots/c028-2.jpg"
+      ]
+    },
+    {
+      "n": 29,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – remodelovanie): stôl a stoličky v pohotovostnej miestnosti (prológ) ako dobový nábytok z rúrok – umakartová doska s hliníkovou lištou na zváranom ráme so zásterou a pätkami, ohýbané rúrkové stoličky s preglejkovým sedadlom a zahnutým operadlom",
+      "result": "Náhodná snímka: Prológ, smer 106° (c029-1), 5,5/10 – stôl bola doska 4 cm na štyroch paličkách a stoličky hrubé dosky na hranoloch. Oprava (prolog_room.js): stôl s doskou 22 mm, hliníkovou hranou, rámom zo štvorhrannej rúrky so zásterou a čiernymi pätkami; stolička z dvoch bočných rámov z rúrky (predná noha, sedadlová lyžina, zadná noha prechádzajúca do stĺpika operadla), priečky, tvarované sedadlo so zaobleným okrajom a zahnuté preglejkové operadlo. Výška sedadla ostáva 0,45 m (sediaci chlapi sedia správne). Overené (c029-2): 6/10, konzola bez chýb. Ďalší kandidát: červeno-biela šachovnica podlahy pôsobí ako pizzéria.",
+      "commit": "0c4523e",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c029-1.jpg",
+        "improve/shots/c029-2.jpg"
+      ]
+    },
+    {
+      "n": 30,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): vodorovné značenie a čiary ihriska ako roky stará farba – vyšúchaná, odlúpená až na asfalt, zašpinená, so stopami pneumatík a topánok (svetový šum, bez UV)",
+      "result": "Náhodná snímka: Kotolňa, smer 101°, 4,8 m (c030-1), 5,5/10 – čiary basketbalového ihriska a ciest žiarili ostrou čistou bielou ako včera natreté. Oprava (world.js wornPaint pre Paint_White a Paint_Yellow, onBeforeCompile): vo svetových súradniciach široké vyšúchané úseky, šupiny až na asfalt (discard, ~1/5), stenčená farba s presvitajúcim asfaltom, špina a priečne stopy; drsnosť ≥ 0,85. Prvý pokus zmazal čiary takmer celé, prah upravený. Overené (c030-2): 6,5/10, čiary čitateľné a staré, konzola bez chýb.",
+      "commit": "66f1358",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c030-1.jpg",
+        "improve/shots/c030-2.jpg"
+      ]
+    },
+    {
+      "n": 31,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – postoj): pri kapitulácii asi polovica väzňov dáva ruky za hlavu so zopnutými prstami a lakťami do strán (dvojkostné IK nad animáciou), nie všetci rovnako ruky kolmo hore",
+      "result": "Náhodná snímka: najprv Príjazd (kabína dodávky, bez ľudí – level má rozrobené cudzie zmeny, preto prelosované), potom Kotolňa, smer 18°, 2,9 m (c031-1), 5/10 – päť kľačiacich väzňov v úplne rovnakej póze s rukami kolmo hore. Oprava (gait.js twoBoneIK, crowd.js handsOnHead): každý väzeň si raz vyberie spôsob (50 % ruky za hlavu), IK položí dlane na zátylok a lakte vytočí do strán; platí pre HandsUp, Beg a kľačiacu časť GetDown, plynulé prelínanie. Overené meraním (dlane 12 cm od hlavy) a snímkou (c031-2): 6/10, konzola bez chýb.",
+      "commit": "21ceedd",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c031-1.jpg",
+        "improve/shots/c031-2.jpg"
+      ]
+    },
+    {
+      "n": 32,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – remodelovanie): vodovod v Kanáli K-7 ako liatinové rúry s hrdlovými spojmi každých 5 m (hrdlo, okraj, olovené tesnenie) na nástenných konzolách s plochou oceľou, kotevnou platňou, skrutkou a objímkou",
+      "result": "Náhodná snímka: Kanál K-7, úsek 1 na 3,4 m, smer 48° (c032-1), 5,5/10 – rúra bola jeden hladký valec dlhý 30 m na malých kockách. Oprava (underground.js run, iba pre r ≥ 5 cm, káble ostávajú): hrdlá, okraje a tesnenia zlúčené do jednej siete hrdzavého materiálu, konzoly (plochá oceľ k stene, platňa, skrutka, objímka okolo rúry) zlúčené do jednej pozinkovanej – +2 draw cally na úsek. Overené (c032-2): 6,5/10, konzola bez chýb.",
+      "commit": "56ab32a",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c032-1.jpg",
+        "improve/shots/c032-2.jpg"
+      ]
+    },
+    {
+      "n": 33,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): podlaha v prológu ako mramorované PVC dlaždice 80. rokov – žilkovanie, každá dlaždica otočená o 90°, kúsky plniva, čierne škáry od vosku, odlepené hrany, šmuhy od podpätkov, tlmenejšie farby a saténový lesk",
+      "result": "Náhodná snímka: Prológ, smer 109° (pred = c029-2, takmer rovnaký pohľad), 5/10 – sýta červeno-biela šachovnica ako v pizzérii, dlaždice dokonale jednoliate a pod žiarivkou lesklé. Oprava (prolog_room.js floorTex 1024², vlastný generátor náhody, aby zostalo rozloženie miestnosti; rnd() sa spotrebuje rovnako ako predtým): mramorovanie, škáry, chyby, šmuhy, opotrebovaný stred, tmavšie a bližšie farby, materiál stmavený, drsnosť 0,68. Overené (c033-1): 6,5/10, rozloženie rekvizít sa nezmenilo, konzola bez chýb.",
+      "commit": "9e5535f",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c029-2.jpg",
+        "improve/shots/c033-1.jpg"
+      ]
+    },
+    {
+      "n": 34,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – postoj): pri mierení líce na pažbe – krk sa skloní a nakloní, aby pravé oko bolo za hľadím nad lícnicou pažby; pažba vyššie v ramennej jamke",
+      "result": "Náhodná snímka: Brána bloku C, smer 180°, 3,3 m (c034-1) – čata v pohybe pôsobí dobre; detail mieriaceho parťáka z boku (c034-2), 5,5/10: hlava vzpriamená vysoko nad puškou držanou na úrovni hrude, žiadny kontakt líca s pažbou, mierenie naslepo. Oprava (officer.js, koniec pose(): dorovnanie krku a hlavy k bodu nad lícnicou, max 0,5 rad, len pri mierení, nie pri štíte/prebíjaní; pažba o 3 cm vyššie). Overené (c034-3): 7/10, hlava na pažbe, ruky na zbrani sedia, konzola bez chýb.",
+      "commit": "d7f45cf",
+      "scores": {
+        "visual": 7,
+        "realism": 7
+      },
+      "shots": [
+        "improve/shots/c034-1.jpg",
+        "improve/shots/c034-2.jpg",
+        "improve/shots/c034-3.jpg"
+      ]
+    },
+    {
+      "n": 35,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – assety): plechová valbová strecha strážnice na dvore – stojaté drážky každých 60 cm orezané na nárožiach, hrebeňová a nárožné lišty, polkruhové odkvapy s háčikmi a lemom, štyri zvody s kolenom, objímkami a výtokovým kolenom",
+      "result": "Náhodná snímka: dvor bloku C, smer 107°, 7,9 m (c035-1), 5,5/10 – strecha strážnice ako štyri hladké sivé plochy bez drážok, odkvapov a zvodov, ako z hracej kocky. Oprava (world.js tinRoofDetail: geometria odvodená z vlastnej siete strechy, 2 zlúčené siete – plech a pozinkované odkvapy/zvody; komín je už v modeli). Overené (c035-2): 6,5/10, konzola bez chýb.",
+      "commit": "0e2e006",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c035-1.jpg",
+        "improve/shots/c035-2.jpg"
+      ]
+    },
+    {
+      "n": 36,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): strop Kanála K-7 ako matný betón – vlhkosť presakuje pri škárach panelov (drsnosť 0,55 namiesto zrkadlových 0,22), biely vápenný výkvet pozdĺž škár, hrdzavé pásy nad plytko uloženou výstužou",
+      "result": "Náhodná snímka: Príjazd (kabína dodávky je v cudzom rozpracovanom level_arrival.js, preto nové losovanie) → Kanál K-7, úsek 7 (c036-1), 5/10 – strop sa leskne ako čierne zrkadlo s trblietkami, mokré škvrny bez vzťahu k škáram. Oprava (ug_tex.js CEIL: wet podľa vzdialenosti od škáry, bloom, rust, nová drsnosť). Overené (c036-2): 6,5/10, konzola bez chýb.",
+      "commit": "3991321",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c036-1.jpg",
+        "improve/shots/c036-2.jpg"
+      ]
+    },
+    {
+      "n": 37,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – postoj): stoj príslušníkov so zbraňou na širokej základni – chodidlá na šírku ramien a podporná noha len krok vpred (IK chodidiel podľa váhy klipu Idle), kolená nad špičkami",
+      "result": "Náhodná snímka: dvor bloku C, smer 340°, 3,9 m (c037-1); detail stojaceho parťáka spredu (c037-2), 5/10 – klip Idle kladie chodidlá 60 cm za sebou, no do strán len 9 cm od seba: stojí ako na lane, nohy takmer prekrížené. Oprava (officer.js plantFeet: standW tlmené podľa Idle, posun chodidiel k ±14 cm do strán a +19/−17 cm vpred/vzad, pól kolena von). Overené (c037-3): 6,5/10, rozostup 23 cm, krok 38 cm, konzola bez chýb.",
+      "commit": "df46ace",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c037-1.jpg",
+        "improve/shots/c037-2.jpg",
+        "improve/shots/c037-3.jpg"
+      ]
+    },
+    {
+      "n": 38,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – assety): betónové zvodidlá pred bránou bloku C ako prefabrikát – odvodňovacie otvory 22 × 10 cm v päte, dve oceľové zdvíhacie slučky na korune, spojovacie oká na oboch čelách, otlčené horné hrany čiel",
+      "result": "Náhodná snímka: Brána bloku C, smer 285°, 6,2 m (c038-1), 5,5/10 – zvodidlá ako hladký vytiahnutý profil bez akýchkoľvek detailov prefabrikátu. Oprava (level_gate.js barrier(): spodný pás po segmentoch s medzerami, horný profil cez celú dĺžku, zlúčené; hrdzavé slučky v jednej sieti ako dieťa; chips na vrcholoch čiel). Overené (c038-2, c038-3 nízko pri zemi): 6,5/10, zrážkový objem a prechodnosť nezmenené, konzola bez chýb.",
+      "commit": "b5d72f5",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c038-1.jpg",
+        "improve/shots/c038-2.jpg",
+        "improve/shots/c038-3.jpg"
+      ]
+    },
+    {
+      "n": 39,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry/lesk): vyšľapané blato na trávnikoch (pred bránou bloku C) ako hnedá hlina – suché hrebene matné a svetlejšie, mokré priehlbiny tmavé a lesklé, prežívajúce chumáče zľahnutej trávy, drobná štruktúra stôp",
+      "result": "Náhodná snímka: Brána bloku C, smer 229°, 2,8 m (c039-1), 5/10 – trávnik pred blokom vyzerá ako modrosivý štrk: blato takmer čierne s jednotnou drsnosťou 0,32 rovnomerne odrážalo sivú oblohu. Oprava (surface.js S_TURF: clay suchá/mokrá podľa šumu, chumáče, drsnosť 0,78–0,3 podľa vlhkosti; cache kľúč surf19). Prvý pokus príliš svetlý béžový piesok, stmavené. Overené (c039-2): 6/10 – teplejšie a nerovnomerné, celkový farebný grading scény však zostáva sivý; konzola bez chýb.",
+      "commit": "c5cf10f",
+      "scores": {
+        "visual": 6.5,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c039-1.jpg",
+        "improve/shots/c039-2.jpg"
+      ]
+    },
+    {
+      "n": 40,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – postoj): v stoji nie hlboký bojový podrep – telo sa zdvihne o 6 cm a IK chodidiel ich nechá na zemi, kolená z ~55° na ~28°, vzpriamenejší trup",
+      "result": "Náhodná snímka: dvor bloku C, smer 95°, 5,7 m (c040-1); hráč v pokoji z boku (c040-2), 5,5/10 – klip Idle drží príslušníka stále v hlbokom podrepe (kolená 54–56°), akoby sa chystal skočiť, aj keď čaká na dvore. Oprava (officer.js plantFeet: visual.y = 0,06·standW mimo kopov, cieľ chodidiel znížený o to isté). Overené (c040-3): 6,5/10, kolená 26–31°, boky 1,04 m, členky na zemi; pri chôdzi sa zdvih plynule vypne; konzola bez chýb.",
+      "commit": "ea84222",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c040-1.jpg",
+        "improve/shots/c040-2.jpg",
+        "improve/shots/c040-3.jpg"
+      ]
+    },
+    {
+      "n": 41,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – assety): žiarivkové svietidlá v prológu ako prisadené dvojtrubicové svietidlo 80. rokov – lisované plechové teleso lichobežníkového prierezu v zažltnutom bielom smalte, čelá, štyri plastové objímky, dve okrúhle trubice T8 s hliníkovými koncovkami a sčernenými koncami elektród",
+      "result": "Najprv overený prechod z c040 (parťák: pri chôdzi standW 0 a zdvih 0, po zastavení nábeh za ~0,5 s na 6 cm, členky 0,14–0,15 m na zemi). Náhodná snímka: Prológ (kamera prológu smer ignoruje), c041-1, 5,5/10 – svietidlo ako plochá doska s dvoma svietiacimi hranolmi. Oprava (prolog_room.js: Extrude teleso + zlúčené objímky/čelá; trubice ako jedna sieť na materiál, takže prolog.js môže druhé svietidlo naďalej vypínať cez tubeMat2). Overené (c041-2): 6/10, konzola bez chýb.",
+      "commit": "f4a43c7",
+      "scores": {
+        "visual": 7,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c041-1.jpg",
+        "improve/shots/c041-2.jpg"
+      ]
+    },
+    {
+      "n": 42,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): stropy a podhľady (materiál Soffit, všetky budovy) ako vápenný náter – sivo-slonovinový, ťahy štetca, zažltnutie od dymu, zatečené fľaky s okrajmi, vlasové praskliny, opadaný náter; bez normálovej mapy dosiek",
+      "result": "Náhodná snímka: Kotolňa, smer 58°, 5,5 m – interiér strážnice (c042-1), 5/10 – strop hnedý s jemnou mriežkou ako tkaná rohož (256 px textúra dosiek opakovaná každé 2 m). Oprava (world.js limewashCeiling 1024², map + normalMap null + farba + drsnosť 0,95). Overené (c042-2): 6/10, strop ako stará omietka, konzola bez chýb.",
+      "commit": "f57eea0",
+      "scores": {
+        "visual": 6.5,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c042-1.jpg",
+        "improve/shots/c042-2.jpg"
+      ]
+    },
+    {
+      "n": 43,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – postoj): väzni, ktorí sa vzdávajú s rukami hore (druhá polovica, nie ruky za hlavou), ukazujú otvorené dlane vo výške tváre s pokrčenými lakťami smerom von a dole – nie ruky natiahnuté kolmo nad hlavu ako rozhodca; výška, šírka a mierna nesúmernosť náhodne pre každého",
+      "result": "Náhodná snímka: Prológ (pevná kamera, ľudí zblízka nemožno posúdiť) → nové losovanie Kotolňa, smer 239°, 5,3 m (c043-1); detail väzňa s rukami hore (c043-2), 5,5/10 – obe ruky vystreté zvisle nad hlavou, symetricky, strnulo. Oprava (crowd.js handsShown: twoBoneIK k bodu pri ramene vo výške hlavy, pól lakťa dole a von; upK pri handsup/freeze a kľačaní). Overené (c043-3): 6,5/10, konzola bez chýb.",
+      "commit": "787169b",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c043-1.jpg",
+        "improve/shots/c043-2.jpg",
+        "improve/shots/c043-3.jpg"
+      ]
+    },
+    {
+      "n": 44,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – assety): trosky pred bránou bloku C – dosky so zubatými odštiepenými koncami, v niektorých klinec s ohnutým hrotom, kovové kusy ako zohnuté uholníky z postelí namiesto 26 hladkých kvádrov",
+      "result": "Náhodná snímka: Brána bloku C, smer 202°, 4,2 m (c044-1). Lampa a nástenné svietidlá sú súčasťou zlúčeného modelu z Blenderu (blender/* je cudzia rozpracovaná práca), preto detail vstupu (c044-2), 5/10 – trosky na zemi ako dokonalé kvádre. Oprava (level_gate.js brokenBoard/angleIron, rovnaký počet rnd() na kus, takže sa rozloženie levelu neposunie; klince cez Math.random). Overené (c044-3): 6/10, konzola bez chýb.",
+      "commit": "1ddcca4",
+      "scores": {
+        "visual": 6.5,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c044-1.jpg",
+        "improve/shots/c044-2.jpg",
+        "improve/shots/c044-3.jpg"
+      ]
+    },
+    {
+      "n": 45,
+      "date": "2026-12-11",
+      "task": "Realizmus (b – textúry): cvičná bedňa na dvore – hrubo rezané borovicové dosky s letokruhmi ohnutými okolo uzlov, tmavé škáry, svetlejší rám a diagonálna vzpera vystupujúce nad výplň, páry klincov s hrdzavým lemom, otĺkané hrany a blato pri spodku; textúra 1024², samostatná výšková mapa na bump (nápis už nevystupuje)",
+      "result": "Náhodná snímka: Dvor bloku C, smer 325°, 1,9 m (c045-1); detail bedne (c045-2), 5/10 – šedá krabica bez kresby dreva, rám a vzpera ploché. Prvý pokus po farebnom spracovaní scény splýval do šeda, preto silnejší kontrast výplne a rámu. Overené (c045-3): 6,5/10, rozloženie levelu bez zmeny (rnd() ťahy zachované), konzola bez chýb.",
+      "commit": "7c45ff8",
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c045-1.jpg",
+        "improve/shots/c045-2.jpg",
+        "improve/shots/c045-3.jpg"
+      ]
+    },
+    {
+      "n": 46,
+      "date": "2026-12-11",
+      "task": "Realizmus (c – postoj): väzni na strmej streche nad bránou už nestoja kolmo so vystretými nohami ako na dlažbe – podrep (bedrá o 13 cm nižšie), pokrčené kolená, jedna noha o krok nižšie po spáde, chodidlá na škridle naklonené so sklonom, trup mierne predklonený; sklon strechy sa meria raycastom pri každom stanovišti",
+      "result": "Náhodná snímka: Brána bloku C, smer 209°, 2,9 m (c046-1; officer.js je cudzia rozpracovaná práca, preto väzni); detail strechy (c046-2), 5/10 – vzpriamení muži so vystretými nohami na sklone ~34°. Oprava (crowd.js roofStance: twoBoneIK nôh k rovine strechy, pokles rootu, sklon chodidla; level_gate.js P.slope). Overené (c046-3): 6/10, členky 10–13 cm nad škridlou, konzola bez chýb. Zostáva: muži na streche nevrhajú tieň, a preto pôsobia, akoby sa vznášali.",
+      "commit": "1d89557",
+      "scores": {
+        "visual": 6.5,
+        "realism": 6
+      },
+      "shots": [
+        "improve/shots/c046-1.jpg",
+        "improve/shots/c046-2.jpg",
+        "improve/shots/c046-3.jpg"
+      ]
+    },
+    {
+      "n": 47,
+      "date": "2026-12-11",
+      "task": "Realizmus (a – assety): horiaci sud na dvore ako 200-litrový oceľový sud – zrolované okraje hore a dole, dve vylisované obruče, otvorený horný okraj s hrúbkou steny, preliačiny; žiariace dierky na ťah pri spodku a zuhoľnatené konce dosiek trčiace cez okraj",
+      "result": "Náhodná snímka: Dvor, smer 188°, 2,2 m (c047-1); detail sudu (c047-2), 5/10 – hladký valec bez okrajov a obručí. Oprava (props.js drumGeo LatheGeometry, drumHoleGeo, drumWoodGeo). Overené (c047-3): 6,5/10, konzola bez chýb.",
+      "commit": null,
+      "scores": {
+        "visual": 7,
+        "realism": 6.5
+      },
+      "shots": [
+        "improve/shots/c047-1.jpg",
+        "improve/shots/c047-2.jpg",
+        "improve/shots/c047-3.jpg"
+      ]
+    }
+  ],
+  "night_summary_2026_12_10": {
+    "cycles": "c003–c025 (23 cyklov, 22:40–00:35; ukončené predčasne – vyčerpaný limit použitia, nie o 06:40)",
+    "a_remodelovanie": [
+      "c005 baret výsadkára",
+      "c010 košeľa väzňa na dvore",
+      "c012 okná ciel v úvode Kanála",
+      "c015 soklová lišta v prológu",
+      "c017+c022 vlastné proporcie hlavy každého príslušníka"
+    ],
+    "b_textury": [
+      "c003 vesty bez POLÍCIA",
+      "c004+c006 ručne maľované transparenty a plachta",
+      "c008 debna BLOK C · SKLAD",
+      "c011 maskovanie vz. 60 jehličí",
+      "c013 PVC dlaždice 30 cm",
+      "c014 osvetlený strop prológu",
+      "c016 špina na betónových zábranách",
+      "c018 matrace s plátnom",
+      "c019 rozpis služieb z písacieho stroja",
+      "c021 šablónové značky šácht",
+      "c024 dilatačné škáry obvodového múru"
+    ],
+    "c_poza_pohyb": [
+      "c007+c009 uvoľnené ruky v Idle (väzeň aj dav)",
+      "c023 väzeň sleduje hlavou príslušníkov"
+    ],
+    "audit": [
+      "c020",
+      "c025"
+    ],
+    "score_start": 4,
+    "score_end": 7,
+    "next": [
+      "lavička okolo stromu bez stromu → pníček",
+      "presun váhy u príslušníkov (vyžaduje horizontálne pripnutie chodidiel)",
+      "strnulé ruky Bajzu pri cigarete (po dokončení prológu druhým prostredím)"
+    ],
+    "link": "https://leopoldovska-vzbura.web.app"
+  }
+}

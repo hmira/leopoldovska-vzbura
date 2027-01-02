@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dielňa · Leopoldovská vzbura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Saira+Condensed:wght@500;600;700;800&display=swap">
+<style>
+/* Admin "workshop": the self-improvement loop of the game. Same dark look as the game HUD. */
+:root {
+  --night: #0d1114; --steel: #151c20; --steel2: #1b2328; --fog: #9aa4ab; --paper: #ebe6da;
+  --hazard: #f0b232; --rust: #d8643a; --ok: #8fc46a; --mate: #6fb2e6; --line: rgba(235, 230, 218, .13);
+  --display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, rgba(216, 100, 58, .13), transparent 60%), var(--night); color: var(--paper); font: 13px/1.55 var(--mono); }
+a { color: var(--mate); text-decoration: none; } a:hover { text-decoration: underline; }
+main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .08em; margin: 0; }
+h2 { font-size: 15px; letter-spacing: .2em; color: var(--hazard); font-weight: 600; }
+.eyebrow { color: var(--fog); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.panel { background: linear-gradient(180deg, var(--steel2), var(--steel)); border: 1px solid var(--line); border-radius: 4px; padding: 20px 22px; }
+.muted { color: var(--fog); }
+.tab { font-variant-numeric: tabular-nums; }
+
+header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+header h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; line-height: .9; }
+header h1 span { color: var(--rust); }
+header p { max-width: 640px; margin: 12px 0 0; color: var(--fog); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 3px; color: var(--paper); font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; background: rgba(235, 230, 218, .04); }
+.btn.primary { background: var(--hazard); color: var(--night); border-color: var(--hazard); }
+.btn:hover { text-decoration: none; filter: brightness(1.1); }
+
+.top { display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
+.goal { display: grid; gap: 16px; align-content: start; }
+.ring { position: relative; width: 200px; height: 200px; margin: 4px auto 0; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .v { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring .v b { font: 800 52px/1 var(--display); }
+.ring .v small { color: var(--fog); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 12px; }
+.kv dt { color: var(--fog); } .kv dd { margin: 0; text-align: right; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 600 13px var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--fog); }
+.status.run i { background: var(--ok); box-shadow: 0 0 0 0 rgba(143, 196, 106, .6); animation: pulse 1.6s infinite; }
+.status.wait i { background: var(--hazard); }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(143, 196, 106, 0); } 100% { box-shadow: 0 0 0 0 rgba(143, 196, 106, 0); } }
+
+.loop { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: center; }
+.loop svg { width: 100%; height: auto; overflow: visible; }
+.loop .node circle { fill: var(--steel); stroke: var(--line); stroke-width: 1.5; transition: .2s; }
+.loop .node text { fill: var(--paper); font: 600 13px var(--display); letter-spacing: .1em; text-transform: uppercase; text-anchor: middle; dominant-baseline: middle; }
+.loop .node .n { fill: var(--fog); font: 500 10px var(--mono); letter-spacing: 0; }
+.loop .node.on circle { stroke: var(--hazard); fill: rgba(240, 178, 50, .14); }
+.loop .node.cur circle { stroke: var(--ok); fill: rgba(143, 196, 106, .18); }
+.loop .arc { fill: none; stroke: rgba(235, 230, 218, .25); stroke-width: 1.5; marker-end: url(#arw); }
+.loop .core text { text-anchor: middle; fill: var(--paper); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 28px 110px 1fr; gap: 10px; padding: 8px 10px; border-radius: 3px; cursor: default; }
+.steps li::before { counter-increment: s; content: counter(s, decimal-leading-zero); color: var(--fog); }
+.steps li b { font: 600 14px var(--display); letter-spacing: .12em; text-transform: uppercase; }
+.steps li.on, .steps li:hover { background: rgba(240, 178, 50, .08); }
+.steps li span { color: var(--fog); }
+
+.crit { display: grid; gap: 14px; }
+.cr { display: grid; grid-template-columns: 170px 1fr 54px; gap: 4px 16px; align-items: center; }
+.cr h3 { font-size: 15px; font-weight: 600; letter-spacing: .08em; }
+.cr h3 small { color: var(--fog); font: 400 10px var(--mono); letter-spacing: 0; text-transform: none; margin-left: 6px; }
+.bar { position: relative; height: 10px; background: rgba(235, 230, 218, .07); border-radius: 2px; }
+.bar u { position: absolute; inset: 0 auto 0 0; border-radius: 2px; text-decoration: none; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+.bar s { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--paper); opacity: .55; }
+.bar .ghost { position: absolute; top: 2px; height: 6px; width: 2px; background: var(--fog); opacity: .7; }
+.cr .sc { font: 800 26px/1 var(--display); text-align: right; }
+.cr p { grid-column: 2 / 4; margin: 0; color: var(--fog); font-size: 12px; }
+.cr p em { color: var(--paper); font-style: normal; }
+.legend { display: flex; gap: 16px; color: var(--fog); font-size: 11px; margin-top: 4px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 6px; background: var(--paper); opacity: .55; }
+
+.two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: start; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.cov { display: flex; height: 6px; border-radius: 2px; overflow: hidden; background: rgba(235, 230, 218, .07); margin-bottom: 16px; }
+.cov i { display: block; height: 100%; }
+.acts { display: grid; gap: 18px; }
+.act h3 { font-size: 13px; color: var(--fog); letter-spacing: .2em; margin-bottom: 6px; font-weight: 600; }
+.fact { display: grid; grid-template-columns: 12px 118px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.fact .dot { width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; border: 1.5px solid var(--fog); }
+.fact[data-g="partial"] .dot { border-color: var(--hazard); background: linear-gradient(90deg, var(--hazard) 50%, transparent 50%); }
+.fact[data-g="done"] .dot { border-color: var(--ok); background: var(--ok); }
+.fact .when { color: var(--fog); font-size: 11px; padding-top: 1px; }
+.fact .txt { font-size: 12px; }
+.fact .meta { display: block; margin-top: 3px; font-size: 11px; color: var(--fog); }
+.fact .meta .d { color: var(--rust); }
+.fact .meta .g { color: var(--hazard); }
+.src a { font-size: 10px; padding: 0 4px; border: 1px solid var(--line); border-radius: 2px; margin-right: 3px; }
+
+.bl { display: grid; gap: 6px; }
+.task { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; background: rgba(13, 17, 20, .35); }
+.task.next { border-color: var(--hazard); background: rgba(240, 178, 50, .07); }
+.task.done { opacity: .5; } .task.done .t { text-decoration: line-through; }
+.task .t { font-size: 12px; }
+.task .pr { font: 700 16px var(--display); color: var(--hazard); text-align: right; }
+.task .tags { grid-column: 1 / 3; display: flex; gap: 6px; flex-wrap: wrap; font-size: 10px; color: var(--fog); }
+.task .tags span { border: 1px solid var(--line); padding: 0 5px; border-radius: 2px; }
+.task .tags .nx { color: var(--night); background: var(--hazard); border-color: var(--hazard); }
+.filters { display: flex; gap: 4px; }
+.filters button { font: 600 11px var(--display); letter-spacing: .14em; text-transform: uppercase; background: none; color: var(--fog); border: 1px solid var(--line); border-radius: 2px; padding: 3px 8px; cursor: pointer; }
+.filters button[aria-pressed="true"] { color: var(--night); background: var(--paper); }
+
+.log { display: grid; gap: 0; }
+.cyc { display: grid; grid-template-columns: 56px 1fr 240px; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.cyc .no { font: 800 30px/1 var(--display); color: var(--fog); }
+.cyc h3 { font-size: 15px; letter-spacing: .06em; margin-bottom: 4px; }
+.cyc p { margin: 0; color: var(--fog); font-size: 12px; }
+.cyc .shots { display: flex; gap: 6px; }
+.cyc .shots img { width: 100%; max-width: 240px; border-radius: 2px; border: 1px solid var(--line); }
+.spark { width: 240px; height: 40px; }
+.idea { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+.idea p { margin: 6px 0 0; color: var(--fog); max-width: 720px; }
+code { background: rgba(235, 230, 218, .07); padding: 1px 5px; border-radius: 2px; }
+footer { color: var(--fog); font-size: 11px; text-align: center; }
+
+@media (max-width: 1100px) {
+  .loop { grid-template-columns: 1fr; } .loop svg { max-width: 320px; margin: 0 auto; }
+}
+@media (max-width: 900px) {
+  header, .top, .loop, .two, .idea { grid-template-columns: 1fr; }
+  .actions { justify-content: flex-start; }
+  .cr { grid-template-columns: 120px 1fr 44px; }
+  .cyc { grid-template-columns: 40px 1fr; } .cyc .shots { grid-column: 2; }
+  .loop svg { max-width: 340px; margin: 0 auto; }
+}
+
+[hidden] { display: none !important; }
+.lips { max-width: none; padding: 14px 24px 18px; }
+.lips .note { max-width: 1180px; margin: 0 auto 10px; line-height: 1.5; }
+.lips .note a { color: var(--hazard); }
+.lipframe { height: calc(100vh - 150px); min-height: 560px; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.lipframe iframe { width: 100%; height: 100%; border: 0; display: block; background: #111317; }
+.tabs { max-width: 1180px; margin: 0 auto; padding: 18px 24px 0; display: flex; gap: 6px; }
+.tabs button { font: 700 14px var(--display); letter-spacing: .16em; text-transform: uppercase; background: none; color: var(--fog); border: 1px solid var(--line); border-radius: 3px; padding: 7px 16px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--night); background: var(--hazard); border-color: var(--hazard); }
+.tune { max-width: 1480px; display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; padding-top: 20px; }
+.tune .ctl { display: grid; gap: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips button { font: 600 12px var(--display); letter-spacing: .1em; text-transform: uppercase; background: none; color: var(--fog); border: 1px solid var(--line); border-radius: 2px; padding: 4px 9px; cursor: pointer; }
+.chips button[aria-pressed="true"] { color: var(--night); background: var(--paper); }
+.sl { display: grid; grid-template-columns: 1fr 64px; gap: 2px 10px; align-items: center; }
+.sl label { font-size: 12px; } .sl label.chg { color: var(--hazard); }
+.sl output { text-align: right; color: var(--fog); font-size: 11px; }
+.sl input[type=range] { grid-column: 1 / 3; width: 100%; accent-color: var(--hazard); }
+.sl input[type=color] { justify-self: end; width: 56px; height: 24px; padding: 0; border: 1px solid var(--line); background: none; }
+.stage { position: sticky; top: 12px; height: calc(100vh - 40px); min-height: 480px; padding: 0; overflow: hidden; }
+.stage iframe { width: 100%; height: 100%; border: 0; display: block; background: #0d1114; }
+.cat { display: grid; gap: 6px; } .cat h4 { margin: 0; font: 600 10px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fog); }
+#who { display: grid; gap: 12px; }   /* no own scroll box: macOS hides its scrollbar and whole categories looked gone */
+.chips button[data-k^="lv_"] { border-style: dashed; }
+.sub { font: 600 13px var(--display); letter-spacing: .16em; color: var(--hazard); text-transform: uppercase; margin: 8px 0 -4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.note { color: var(--fog); font-size: 11px; margin: 0; }
+@media (max-width: 1000px) { .tune { grid-template-columns: 1fr; } .stage { order: -1; height: 60vh; min-height: 0; } }
+/* Storyline tab */
+.story { gap: 22px; }
+.story .logline { font-size: 14px; max-width: 820px; color: var(--paper); margin: 10px 0 0; }
+.cast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cast div b { display: block; font: 700 15px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--paper); }
+.cast div span { color: var(--fog); font-size: 12px; }
+.rules { margin: 8px 0 0; padding-left: 18px; color: var(--fog); font-size: 12px; }
+.strip { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+.strip button { flex: 1 0 auto; min-width: 112px; text-align: left; font: 600 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--paper); background: rgba(13,17,20,.4); border: 1px solid var(--line); border-top: 3px solid var(--st); border-radius: 2px; padding: 7px 10px; cursor: pointer; }
+.strip button small { display: block; font: 400 10px var(--mono); letter-spacing: .04em; text-transform: none; color: var(--fog); }
+.strip button[aria-pressed="true"] { background: var(--paper); color: var(--night); }
+.strip button[aria-pressed="true"] small { color: rgba(13,17,20,.7); }
+.act h2 { display: flex; gap: 12px; align-items: baseline; } .act h2 span { color: var(--fog); font: 400 11px var(--mono); letter-spacing: .06em; text-transform: none; }
+.act > p { margin: 4px 0 12px; color: var(--fog); }
+.lv { border-top: 1px solid var(--line); padding: 16px 0 6px; display: grid; grid-template-columns: 48px 1fr; gap: 14px; scroll-margin-top: 20px; }
+.lv .no { font: 800 34px/1 var(--display); color: var(--st); }
+.lv h3 { font-size: 20px; letter-spacing: .06em; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
+.lv h3 small { font: 500 12px var(--mono); letter-spacing: .04em; text-transform: none; color: var(--fog); }
+.badge { font: 600 10px var(--display); letter-spacing: .14em; padding: 1px 6px; border-radius: 2px; color: var(--night); background: var(--st); }
+.lv .meta { color: var(--fog); font-size: 11px; margin: 4px 0 8px; }
+.lv .goal { margin: 0 0 10px; }
+.script { border-left: 2px solid var(--hazard); padding: 4px 0 4px 14px; margin: 0 0 10px; display: grid; gap: 6px; background: rgba(240,178,50,.04); }
+.script p { margin: 0; font-size: 12.5px; } .script b { color: var(--hazard); font-weight: 500; letter-spacing: .04em; }
+.lv ul { margin: 0 0 10px; padding-left: 18px; font-size: 12px; color: var(--fog); }
+.lv .refs { display: flex; flex-wrap: wrap; gap: 5px; font-size: 10px; color: var(--fog); margin-bottom: 8px; }
+.lv .refs span { border: 1px solid var(--line); padding: 0 5px; border-radius: 2px; cursor: help; }
+.lv .tech { font-size: 11px; color: var(--mate); margin: 0 0 8px; }
+@media (max-width: 800px) { .cast { grid-template-columns: 1fr; } }
+
+/* ---- Pipeline tab ---- */
+.pipe { max-width: 1320px; gap: 22px; }
+.pipe .funnel { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.pipe .funnel div { padding: 10px 12px; border: 1px solid var(--line); border-right-width: 0; position: relative; }
+.pipe .funnel div:last-child { border-right-width: 1px; }
+.pipe .funnel b { display: block; font: 800 28px/1 var(--display); }
+.pipe .funnel span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--fog); }
+.pipe .asp { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.pipe .asp > div { border: 1px solid var(--line); padding: 10px 12px; border-radius: 3px; }
+.pipe .asp h3 { font-size: 13px; color: var(--paper); }
+.pipe .asp .big { font: 800 30px/1.1 var(--display); }
+.pipe .asp small { color: var(--fog); font-size: 10px; display: block; }
+.pipe .asp svg { width: 100%; height: 30px; }
+.pipe .bar2 { height: 5px; background: rgba(235,230,218,.08); border-radius: 3px; position: relative; margin-top: 4px; }
+.pipe .bar2 u { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.pipe .filt { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pipe .filt button, .pipe .chipb { all: unset; cursor: pointer; padding: 3px 9px; border: 1px solid var(--line); border-radius: 2px; font: 600 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--fog); }
+.pipe .filt button[aria-pressed="true"] { border-color: var(--hazard); color: var(--hazard); }
+.pipe .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.pipe .card { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; cursor: pointer; background: rgba(0,0,0,.18); }
+.pipe .card[aria-pressed="true"] { border-color: var(--hazard); }
+.pipe .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #000; }
+.pipe .card .m { padding: 8px 10px; display: grid; gap: 4px; font-size: 11px; }
+.pipe .card .m b { font: 700 13px var(--display); letter-spacing: .08em; }
+.pipe .pill { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 2px; font-size: 10px; color: var(--fog); margin: 0 4px 2px 0; }
+.pipe .pill i { font-style: normal; font-weight: 600; }
+.pipe .detail { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 20px; }
+.pipe .detail .frame { position: relative; }
+.pipe .detail .frame img { width: 100%; display: block; border-radius: 2px; border: 1px solid var(--line); }
+.pipe .rounds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pipe .rounds button { all: unset; cursor: pointer; width: 120px; border: 1px solid var(--line); border-radius: 2px; overflow: hidden; font-size: 10px; color: var(--fog); }
+.pipe .rounds button[aria-pressed="true"] { border-color: var(--hazard); }
+.pipe .rounds button img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+.pipe .rounds button span { display: block; padding: 3px 5px; }
+.pipe table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.pipe th, .pipe td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.pipe th { color: var(--fog); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.pipe td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.pipe .find { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font-size: 12px; }
+.pipe .find .tag { color: var(--night); background: var(--hazard); padding: 0 5px; border-radius: 2px; font-size: 10px; align-self: start; }
+.pipe .find .tag.fixed { background: var(--ok); } .pipe .find .tag.review { background: var(--mate); }
+.pipe details { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.pipe summary { cursor: pointer; color: var(--fog); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.pipe .how { font-size: 12px; color: var(--fog); max-width: 900px; }
+.pipe .how kbd { color: var(--paper); border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 5px; border-radius: 2px; }
+@media (max-width: 900px) { .pipe .detail { grid-template-columns: 1fr; } }
+/* ---- Hlasy tab: improve/voice/lines.json (tools/voice_lines.py) ---- */
+.voice { gap: 22px; }
+.voice .sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.voice .sum div { border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; }
+.voice .sum b { display: block; font: 800 28px/1.1 var(--display); }
+.voice .sum span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--fog); }
+.voice .meter { height: 5px; background: rgba(235,230,218,.08); border-radius: 3px; margin-top: 6px; position: relative; overflow: hidden; }
+.voice .meter u { position: absolute; inset: 0 auto 0 0; background: var(--hazard); }
+.voice .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.voice .bar input { flex: 1 1 220px; font: 13px var(--mono); color: var(--paper); background: rgba(13,17,20,.5); border: 1px solid var(--line); border-radius: 2px; padding: 6px 10px; }
+.voice .bar button { all: unset; cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; font: 600 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--fog); }
+.voice .bar button[aria-pressed="true"] { border-color: var(--hazard); color: var(--hazard); }
+.voice .jump { display: flex; gap: 4px; overflow-x: auto; }
+.voice .jump a { flex: 1 0 auto; border: 1px solid var(--line); border-top: 3px solid var(--st, var(--line)); border-radius: 2px; padding: 5px 9px; color: var(--paper); font: 600 12px var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.voice .jump a small { display: block; font: 400 10px var(--mono); letter-spacing: 0; text-transform: none; color: var(--fog); }
+.voice .jump a.none { opacity: .45; }
+.voice .cast2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.voice .cast2 button { all: unset; cursor: pointer; border: 1px solid var(--line); border-left: 3px solid var(--c); border-radius: 2px; padding: 7px 10px; display: grid; gap: 1px; }
+.voice .cast2 button[aria-pressed="true"] { background: rgba(235,230,218,.08); border-color: var(--c); }
+.voice .cast2 b { font: 700 14px var(--display); letter-spacing: .08em; color: var(--paper); }
+.voice .cast2 span { font-size: 11px; color: var(--fog); }
+.voice .cast2 i { font-style: normal; font-size: 10px; color: var(--rust); }
+.voice .cast2 i.ok { color: var(--ok); }
+.voice .lvh { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; scroll-margin-top: 20px; }
+.voice .lvh .no { font: 800 30px/1 var(--display); color: var(--st); }
+.voice .lvh h2 { font-size: 20px; color: var(--paper); letter-spacing: .06em; }
+.voice .lvh span { color: var(--fog); font-size: 11px; }
+.voice table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.voice td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+.voice td.who { width: 150px; white-space: nowrap; font: 700 12.5px var(--display); letter-spacing: .08em; color: var(--c); }
+.voice td.txt { font-size: 13px; }
+.voice td.k { width: 64px; } .voice td.st { width: 92px; text-align: right; white-space: nowrap; }
+.voice td.src { width: 150px; font-size: 10px; color: var(--fog); white-space: nowrap; }
+.voice .kb { font: 600 10px var(--display); letter-spacing: .12em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; border: 1px solid currentColor; }
+.voice .kb.radio { color: var(--mate); } .voice .kb.voice { color: var(--paper); } .voice .kb.tv { color: var(--hazard); } .voice .kb.shout { color: var(--rust); }
+.voice .pend { color: var(--fog); font-size: 11px; }
+.voice .play { all: unset; cursor: pointer; color: var(--ok); font-size: 12px; }
+.voice .empty { color: var(--fog); font-size: 12px; margin: 8px 0 0; }
+@media (max-width: 800px) { .voice .sum { grid-template-columns: 1fr 1fr; } .voice td.src, .voice td.k { display: none; } .voice td.who { width: 90px; white-space: normal; } }
+/* ---- Busta tab: the bust pipeline, stage by stage (improve/bust/<id>/report.json, tools/bust_pipeline.py) ---- */
+.bust { max-width: 1400px; }
+.bust .flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.bust .st { all: unset; cursor: pointer; border: 1px solid var(--line); border-radius: 3px; background: rgba(0,0,0,.2); display: grid; grid-template-rows: auto 1fr; overflow: hidden; position: relative; }
+.bust .st[aria-pressed="true"] { border-color: var(--hazard); box-shadow: 0 0 0 1px var(--hazard) inset; }
+.bust .st.ctl { opacity: .72; border-style: dashed; }
+.bust .st img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #000; }
+.bust .st .m { padding: 8px 10px 10px; display: grid; gap: 6px; }
+.bust .st .no { font: 600 10px var(--mono); letter-spacing: .14em; color: var(--fog); text-transform: uppercase; }
+.bust .st b.t { font: 700 15px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.bust .kp { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bust .kp div { border-top: 1px solid var(--line); padding-top: 4px; }
+.bust .kp span { display: block; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--fog); }
+.bust .kp strong { font: 800 24px/1.05 var(--display); font-variant-numeric: tabular-nums; }
+.bust .kp em { font-style: normal; font-size: 11px; margin-left: 4px; }
+.bust .up { color: var(--ok); } .bust .down { color: var(--rust); } .bust .flat { color: var(--fog); }
+.bust .find { display: grid; gap: 6px; }
+.bust .find div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; font-size: 12px; }
+.bust .find i { font-style: normal; font: 600 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; color: var(--night); text-align: center; }
+.bust .heat { width: 100%; border-collapse: collapse; font-size: 11px; }
+.bust .heat th, .bust .heat td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.bust .heat th { color: var(--fog); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.bust .heat td.c { text-align: center; cursor: pointer; font: 700 13px var(--display); font-variant-numeric: tabular-nums; width: 11%; }
+.bust .heat td.c small { display: block; font: 400 9px var(--mono); opacity: .75; }
+.bust .heat tr.grp td { color: var(--hazard); font: 600 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; padding-top: 12px; }
+.bust .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.bust .shot { border: 1px solid var(--line); border-radius: 3px; overflow: hidden; background: rgba(0,0,0,.2); }
+.bust .shot.hl { border-color: var(--hazard); }
+.bust .shot img { width: 100%; display: block; cursor: zoom-in; }
+.bust .shot .m { padding: 6px 8px 8px; font-size: 11px; display: grid; gap: 3px; }
+.bust .shot .m b { font: 700 13px var(--display); letter-spacing: .06em; display: flex; justify-content: space-between; }
+.bust .shot ul { margin: 0; padding-left: 16px; color: var(--fog); }
+.bust .shot li.s3 { color: var(--paper); }
+.bust .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 18px; }
+.bust .lk { width: 100%; border-collapse: collapse; font-size: 11px; } .bust .lk td { padding: 3px 6px; border-bottom: 1px solid var(--line); } .bust .lk td.n { text-align: right; }
+.bust .zoom { position: fixed; inset: 0; background: rgba(5,7,9,.92); z-index: 50; display: grid; place-items: center; cursor: zoom-out; }
+.bust .zoom img { max-width: 94vw; max-height: 94vh; }
+@media (max-width: 1000px) { .bust .flow { grid-auto-flow: row; } .bust .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="tabs" role="tablist"><button role="tab" id="tabBtnWork" aria-selected="true">Dielňa</button><button role="tab" id="tabBtnStory" aria-selected="false">Storyline</button><button role="tab" id="tabBtnTune" aria-selected="false">Ladenie vzhľadu</button><button role="tab" id="tabBtnPipe" aria-selected="false">Pipeline</button><button role="tab" id="tabBtnVoice" aria-selected="false">Hlasy</button><button role="tab" id="tabBtnLips" aria-selected="false">Lipsync</button><button role="tab" id="tabBtnChars" aria-selected="false">Postavy</button><button role="tab" id="tabBtnBust" aria-selected="false">Busta</button></nav>
+<main id="tabWork">
+  <header>
+    <div>
+      <div class="eyebrow">Dielňa · samovylepšovanie hry</div>
+      <h1>Leopoldovská <span>vzbura</span></h1>
+      <p id="goal">Načítavam…</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" id="playBtn" href="./">Hrať aktuálnu verziu</a>
+      <a class="btn" id="ideaBtn" href="https://github.com/hmira/leopoldov/issues/new?labels=napad&title=N%C3%A1pad%3A%20" target="_blank" rel="noopener">Pridať nápad</a>
+    </div>
+  </header>
+
+  <section class="top">
+    <div class="panel goal">
+      <h2>Ako ďaleko je cieľ</h2>
+      <div class="ring" id="ring"></div>
+      <dl class="kv">
+        <dt>Stav slučky</dt><dd id="loopStatus">–</dd>
+        <dt>Posledný cyklus</dt><dd id="lastRun" class="tab">–</dd>
+        <dt>Ďalší cyklus</dt><dd id="nextRun" class="tab">–</dd>
+        <dt>Rytmus</dt><dd id="cadence">–</dd>
+        <dt>Kánon pokrytý</dt><dd id="covPct" class="tab">–</dd>
+        <dt>Hotové úlohy</dt><dd id="doneCt" class="tab">–</dd>
+      </dl>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>Slučka</h2><span class="muted">jeden cyklus = jedna vylepšená vec, otestovaná a nasadená</span></div>
+      <div class="loop">
+        <svg viewBox="0 0 340 340" id="loopSvg" role="img" aria-label="Cyklus: kánon, audit, výber, úprava, overenie, nasadenie"></svg>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="head"><h2>Hodnotenie hry</h2><span class="muted">audit pri každom cykle · 0–10 · váha v zátvorke</span></div>
+    <div class="crit" id="crit"></div>
+    <div class="legend"><span><i></i>cieľ</span><span><i style="background:var(--fog);height:6px;width:2px;opacity:.7"></i>skóre na začiatku</span></div>
+  </section>
+
+  <section class="two">
+    <div class="panel">
+      <div class="head"><h2>Historický kánon · marec 1990</h2><span class="muted" id="covTxt"></span></div>
+      <div class="cov" id="cov"></div>
+      <div class="acts" id="acts"></div>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>Backlog</h2>
+        <div class="filters" id="filters"><button data-f="todo" aria-pressed="true">Otvorené</button><button data-f="done" aria-pressed="false">Hotové</button><button data-f="all" aria-pressed="false">Všetko</button></div>
+      </div>
+      <div class="bl" id="bl"></div>
+      <p class="muted" style="font-size:11px;margin:14px 0 0">Priorita = dopad × váha kritéria × (cieľ − skóre) ÷ náročnosť. Slučka berie najvyššiu.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="head"><h2>Denník cyklov</h2><svg class="spark" id="spark" viewBox="0 0 240 40" aria-label="Vývoj celkového skóre"></svg></div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="panel idea">
+    <div>
+      <h2>Ako slučku kŕmiť</h2>
+      <p>Nápad, chyba alebo historický detail: <b>Pridať nápad</b> otvorí GitHub issue s labelom <code>napad</code>. Slučka ho pri ďalšom cykle prečíta a zaradí do backlogu. Pravidlá cyklu sú v <code>improve/PROMPT.md</code>, stav v <code>improve/*.json</code>.</p>
+    </div>
+    <a class="btn" href="https://github.com/hmira/leopoldov/issues?q=is%3Aissue+label%3Anapad" target="_blank" rel="noopener">Všetky nápady</a>
+  </section>
+
+  <footer id="foot"></footer>
+</main>
+
+<main id="tabStory" class="story" hidden>
+  <section class="panel">
+    <div class="eyebrow">Navrhovaná storyline · kampaň</div>
+    <h1 id="stTitle" style="font-size:30px;margin-top:4px">Načítavam…</h1>
+    <p class="logline" id="stLog"></p>
+  </section>
+  <section class="panel"><div class="head"><h2>Postavy</h2><span class="muted">vymyslené – skutoční ľudia iba v TV, rádiu a epilógu</span></div><div class="cast" id="stCast"></div><ul class="rules" id="stRules"></ul></section>
+  <section class="panel"><div class="head"><h2>Levely</h2><span class="muted" id="stCount"></span></div><div class="strip" id="stStrip"></div></section>
+  <div id="stActs" style="display:grid;gap:22px"></div>
+  <p class="note">Zdroj: <code>improve/storyline.json</code> · fakty <code>canon.json</code> · úlohy <code>backlog.json</code></p>
+</main>
+
+<main id="tabTune" class="tune" hidden>
+  <div class="panel ctl">
+    <div>
+      <h2>Ladenie vzhľadu</h2>
+      <p class="note" style="margin-top:6px">Všetky assety hry: postavy, vozidlá, rekvizity z každého levelu aj celé scény. Ukážka je priamo kód hry (rovnaké modely, materiály, svetlo). Posuvníky menia tie isté hodnoty, ktoré číta hra (<code>src/tuning.js</code>) – otvorená hra ich prevezme hneď.</p>
+    </div>
+    <div id="who"></div>
+    <div class="chips" id="anim"></div>
+    <div class="chips" id="view"><button data-v="spin" aria-pressed="false">Točiť</button><button data-v="game" aria-pressed="false">Otvoriť hru</button></div>
+    <div id="sliders" class="ctl"></div>
+    <div class="chips"><button id="reset">Obnoviť túto skupinu</button><button id="copy">Kopírovať JSON</button></div>
+    <p class="note" id="tuneNote"></p>
+  </div>
+  <div class="panel stage"><iframe id="viewer" title="Ukážka" src="tuner.html"></iframe></div>
+</main>
+
+<main id="tabPipe" class="pipe" hidden>
+  <section class="panel">
+    <div class="head"><h2>Pipeline vylepšovania</h2><span class="muted" id="pLive">–</span></div>
+    <p class="how">V hre klikni na tlačidlá v pravom dolnom rohu: Q (textúry · LOD), W (realizmus · postoj) alebo E (čokoľvek, s poznámkou). Hra uloží snímku, polohu kamery, dáta levelu, výkon a súpis scény (trojuholníky, textúry, vzdialenosti) do <code>improve/pipeline/</code> (cez <code>serve.py</code>). Textúry a LOD sa ohodnotia hneď automaticky; realizmus a postoj hodnotí slučka pohľadom na snímku. Potom príde oprava, nová snímka z rovnakého miesta a porovnanie „pred / po“.</p>
+    <div class="funnel" id="pFunnel"></div>
+  </section>
+  <section class="panel"><div class="head"><h2>Aspekty</h2><span class="muted" id="pAspNote"></span></div><div class="asp" id="pAsp"></div></section>
+  <section class="panel">
+    <div class="head"><h2>Snímky</h2><div class="filt" id="pFilt"></div></div>
+    <div class="grid" id="pGrid"></div>
+    <p class="muted" id="pEmpty" hidden>Zatiaľ nič. Spusti hru lokálne (<code>python3 serve.py</code>, port 8765) a klikni na tlačidlá Q/W/E v pravom dolnom rohu.</p>
+  </section>
+  <section class="panel" id="pDetail" hidden></section>
+</main>
+
+<main id="tabVoice" class="voice" hidden>
+  <section class="panel">
+    <div class="eyebrow">Hlasy · ElevenLabs</div>
+    <h1 style="font-size:30px;margin-top:4px">Repliky podľa levelov</h1>
+    <p class="note" style="margin-top:6px">Všetko, čo v hre niekto povie, do rádia, v miestnosti, v televízii alebo z davu. Nahovorenie (ElevenLabs) je ďalší krok; tu je prehľad, čo sa bude nahovárať a kto to hovorí.</p>
+    <div class="sum" id="vSum"></div>
+  </section>
+  <section class="panel" id="vBake" hidden><div class="head"><h2>Slovenské hlasy</h2><span class="muted">kandidáti z knižnice (Starter) · vyber hlas pre postavu</span></div><p class="note" id="vBakeNote" style="margin:6px 0 10px"></p><table id="vBakeT"></table></section>
+  <section class="panel"><div class="head"><h2>Postavy</h2><span class="muted" id="vCastNote">klikni na postavu a uvidíš len jej repliky</span></div><div class="cast2" id="vCast" style="margin-top:12px"></div></section>
+  <section class="panel" style="display:grid;gap:12px">
+    <div class="jump" id="vJump"></div>
+    <div class="bar"><input id="vQ" type="search" placeholder="Hľadať v replikách…"><span id="vKinds"></span></div>
+  </section>
+  <div id="vLevels" style="display:grid;gap:22px"></div>
+  <p class="note">Zdroj: <code>improve/voice/lines.json</code>, vytiahnuté z kódu skriptom <code>python3 tools/voice_lines.py</code> (spusti ho znova po zmene replík) · levely z <code>improve/storyline.json</code></p>
+</main>
+
+<!-- Lipsync: the lab page (lipsync.html) — Pali and Imro talking with the NVIDIA Audio2Face-3D lipsync of their lines -->
+<main id="tabLips" class="lips" hidden>
+  <p class="note">Busty policajtov (Pali Kňazovič · SOKOL-1, Imro Bajza · SOKOL-2/BAJZA) hovoria svoje nahovorené repliky — lipsync z NVIDIA Audio2Face-3D, rovnaký ako v hre pri vysielačke.
+    Klikni repliku, prepínaj pohľady, kliknutím do zvukovej stopy skáčeš v čase. Prepočet s novými parametrami a hlava Mark idú len lokálne:
+    <code>python3 serve.py</code> → <a href="http://localhost:8765/lipsync.html">localhost:8765/lipsync.html</a>. <a href="lipsync.html" target="_blank" rel="noopener">Otvoriť na celú obrazovku ↗</a></p>
+  <div class="lipframe"><iframe id="lipsFrame" title="Lipsync lab" allow="autoplay"></iframe></div>
+</main>
+
+<!-- Postavy: the characters' heads/busts (postavy.html, models/busts/characters.json) — Astra 6.3, ready for lipsync -->
+<main id="tabChars" class="lips" hidden>
+  <p class="note">Postavy hry ako 3D busty: Astra 6.3 (Blender + MPFB) vo vysokej kvalite, s 52 ARKit tvarmi z NVIDIA Audio2Face-3D, takže na ne ide lipsync.
+    Ďalší krok: telo a vloženie do hry. <a href="postavy.html" target="_blank" rel="noopener">Otvoriť na celú obrazovku ↗</a></p>
+  <div class="lipframe"><iframe id="charsFrame" title="Postavy" allow="autoplay"></iframe></div>
+</main>
+
+<!-- Busta: the bust pipeline stage by stage, each stage scored for likeness and brokenness (tools/bust_pipeline.py) -->
+<main id="tabBust" class="bust" hidden>
+  <section class="panel">
+    <div class="eyebrow">Busta · pipeline · <span id="bWhen">–</span></div>
+    <h1 style="font-size:30px;margin-top:4px">Mečiar — kde sa to kazí</h1>
+    <p class="muted" style="max-width:980px;margin:8px 0 0">Každý krok výroby busty vyrenderovaný v hre z rovnakých pohľadov (s úpravami za behu, aby bol vidieť len vplyv kroku) a ohodnotený dvoma číslami.
+      <b style="color:var(--paper)">Podoba</b>: ArcFace, priemer 5 pohľadov (0°, ±30°, ±55°) proti 4 skutočným fotkám z 90. rokov — vyššie je lepšie; skutočné fotky Mečiara medzi sebou dávajú 0,57–0,86, to je strop.
+      <b style="color:var(--paper)">Rozbitosť</b>: 0–10, nižšie je lepšie — posudok modelu <span id="bJudge">–</span> (Hugging Face) na 8 celkových a 10 detailných záberoch, a výpočet (fľaky, pruhy, švy na pleti).</p>
+  </section>
+  <section class="panel"><div class="flow" id="bFlow"></div></section>
+  <section class="panel" id="bOpt" hidden><div class="head" style="display:flex;justify-content:space-between;align-items:baseline"><h2>Učenie — busta sa zlepšuje sama</h2><span class="muted" id="bOptLive"></span></div>
+    <p class="muted" style="margin:6px 0 10px;max-width:1000px">Slučka (<code>tools/bust_optimize.py</code>) v každom pokuse zmení pár parametrov jednej skupiny — detail textúry, retuš alebo vzhľad v hre —, prestavia len to, čo od nich závisí, a ohodnotí výsledok.
+      Cieľ <b style="color:var(--paper)" id="bObj">J</b>. Zmena sa ponechá, len ak J stúpne nad šum a podoba neklesne o viac ako 0,015 ani rozbitosť nestúpne o viac ako 0,5, a nezhoršia sa miesta, ktoré vyzerali ako úraz (nos zdola, uši, čeľuste, profily — <i>zóna</i>). Kto prejde, meria sa druhýkrát a rozhoduje priemer. Tmavé šmuhy (<i>škvrny</i>) sa merajú výpočtom, lebo HF posudok ich prehliadol.
+      Skupiny, ktoré pomáhajú, sa skúšajú častejšie; krok rastie po úspechu a zmenšuje sa po neúspechu; úspešný smer sa skúsi znova. Do hry ide len verzia, ktorá porazí nasadenú.</p>
+    <div class="two"><div><svg id="bChart" viewBox="0 0 800 260" style="width:100%;height:auto;display:block"></svg><div class="kp" id="bOptKp" style="grid-template-columns:repeat(4,1fr);margin-top:8px"></div></div>
+      <div><div class="shots" id="bOptImg" style="grid-template-columns:repeat(3,1fr);gap:6px"></div><table class="lk" id="bGroups" style="margin-top:8px"></table></div></div>
+    <table class="lk" id="bTrials" style="margin-top:12px"></table></section>
+  <section class="panel"><h2>Kde sa to kazí</h2><div class="find" id="bFind" style="margin-top:10px"></div></section>
+  <section class="panel"><div class="head" style="display:flex;justify-content:space-between;align-items:baseline"><h2>Rozbitosť podľa miesta a kroku</h2><span class="muted">HF posudok 0–10 · pod ním výpočet · klik = záber</span></div>
+    <table class="heat" id="bHeat" style="margin-top:10px"></table></section>
+  <section class="panel" id="bDetail"></section>
+  <section class="panel"><h2>Behy</h2><table class="lk" id="bHist" style="margin-top:8px"></table>
+    <p class="muted" style="margin-top:10px">Spustenie (lokálne, beží <code>serve.py</code> na :8812): <code>.a2f/img3d/venv/bin/python -I tools/bust_pipeline.py</code> · len niektoré kroky: <code>--stages s3,s4</code> · bez HF: <code>--no-vlm</code>. Zdrojové fotky sa nezverejňujú — len rendery busty a jej zapečená textúra.</p></section>
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module">
+import { SCHEMA, TUNE, setLocal, resetLocal, exportJSON, hasLocal } from './src/tuning.js';
+const $ = (s) => document.querySelector(s);
+const tabs = { Work: $('#tabWork'), Story: $('#tabStory'), Tune: $('#tabTune'), Pipe: $('#tabPipe'), Voice: $('#tabVoice'), Lips: $('#tabLips'), Chars: $('#tabChars'), Bust: $('#tabBust') };
+const HASH = { Tune: '#ladenie', Story: '#storyline', Pipe: '#pipeline', Voice: '#hlasy', Lips: '#lipsync', Chars: '#postavy', Bust: '#busta' };
+const onTab = [];
+function tab(n) {
+  for (const k in tabs) { tabs[k].hidden = k !== n; $('#tabBtn' + k).setAttribute('aria-selected', String(k === n)); }
+  history.replaceState(null, '', HASH[n] || location.pathname);
+  window.dispatchEvent(new CustomEvent('admintab', { detail: n }));
+}
+for (const k in tabs) $('#tabBtn' + k).onclick = () => tab(k);
+window.addEventListener('admintab', (e) => { const f = $('#lipsFrame'); if (e.detail === 'Lips' && !f.src) f.src = 'lipsync.html'; });
+window.addEventListener('admintab', (e) => { const f = $('#charsFrame'); if (e.detail === 'Chars' && !f.src) f.src = 'postavy.html'; });   // big GLBs: only when opened
+for (const k in HASH) if (location.hash === HASH[k]) tab(k);
+
+// Všetky assety hry po kategóriách: [kľúč pre ukážku (tuner.html), názov, skupina ladenia v src/tuning.js alebo null]
+const LV = (k, l, url) => [k, l, null, url];
+const CATS = [
+  ['Policajti', [['kit_riot', 'Kňazovič (hráč): tmavá vesta, prilba s priezorom', null], ['kit_bajza', 'Bajza: svetlá vesta, oceľová prilba, kapsa', null], ['kit_spojar', 'Bajza s vysielačkou', null], ['kit_tunic', 'Veliteľ čaty: služobná blúza, čiapka', null], ['kit_field', 'Okrskár: čiapka, páska', null], ['kit_coat', 'Stráž pri bráne: kabát', null], ['psovod', 'Psovod s nemeckým ovčiakom', null], ['ovciak', 'Nemecký ovčiak', null], ['kit_driver', 'Vodič Hudec', null], ['kit_flak', 'Daniš: vesta, vysielačka', null], ['kit_vestman', 'Hudák: vesta, kapsa cez plece', null], ['kit_gas', 'Kollár: plynová maska', null], ['kit_para', 'Výsadkár: baret, ruksak', null], ['kit_shield', 'Štefko: pohotovostný pluk, štít', null], ['kit_shield2', 'Mráz: pohotovostný pluk, štít', null]]],
+  ['Policajti v iných leveloch', [['kit_offStefko', 'Prológ: Štefko', null], ['kit_offMraz', 'Prológ: Mráz', null], ['kit_offKollar', 'Prológ: Kollár', null], ['kit_offBajza', 'Prológ: Bajza', null], ['kit_crewPick', 'Chodby: Bajza s krompáčom', null], ['kit_crewCap', 'Chodby: kabát a čiapka', null], ['kit_crewBeam', 'Chodby: tmavá kombinéza', null], ['kit_fire', 'Hasič', null]]],
+  ['Výstroj', [['riotshield', 'Štít', null], ['baton', 'Obušok', null]]],
+  ['Kanál K-7', [['ug_officer', 'Kňazovič s dýchacím prístrojom', null], ['ug_buddy', 'Bajza s dýchacím prístrojom', null], ['hands', 'Ruky (z pohľadu hráča)', null], ['rat', 'Potkan', null], LV('lv_ug', 'Celý level ↗', 'level-underground.html')]],
+  ['Väzni', [['inmate', 'Väzeň (hlavný)', 'inmate']]],      // + dav z models/crowd/roster.json (doplní sa po načítaní)
+  ['Vozidlá', [['van', 'Dodávka VB (Príjazd)', null], ['truck', 'Vodné delo', 'truck'], ['apc', 'OT-64', 'apc'], ['zhiguli', 'Žiguli VB (VAZ 2107)', 'zhiguli'], ['mi8', 'Mi-8', 'mi8'], ['mi2', 'Mi-2', 'mi2']]],
+  ['Prológ: miestnosť pohotovosti', [['tv', 'Televízor Tesla (TV noviny)', null], ['room', 'Celá miestnosť', null], ['chair', 'Stolička', null], LV('lv_prolog', 'Celý level ↗', 'level-prolog.html')]],
+  ['Brána: barikáda a dvor', [['bed', 'Kovová posteľ', null], ['mattress', 'Matrac', null], ['table', 'Stôl', null], ['locker', 'Skrinka zelená', null], ['locker2', 'Skrinka sivá', null], ['door', 'Dvere', null], ['bench', 'Lavica', null], ['planks', 'Dosky', null], ['tyres', 'Pneumatiky', null], ['boards', 'Zatlčené dvere', null], ['barrier', 'Betónová zábrana', null], ['lamp', 'Holá žiarovka', null], ['banner', 'Transparent nad bránou', null], ['tile', 'Škridla zo strechy', null], ['can', 'Slzný plyn', null], LV('lv_brana', 'Celý level ↗', './?level=brana')]],
+  ['Zabarikádovaní: chodby Hradu', [LV('lv_chodby', 'Celý level ↗', 'level-chodby.html')]],
+  ['Vpád do budovy', [['firetruck', 'Hasičské auto', null], ['vpadprops', 'Nábytok a vybavenie izieb', null], LV('lv_vpad', 'Celý level ↗', './?level=vpad')]],
+  ['Väznica a dvor', [['prison', 'Pevnosť Leopoldov (celý model)', null], ['linden', 'Holá lipa na dvore', null], ['drum', 'Horiaci sud', null], ['drum_out', 'Vyhorený sud', null], ['beam', 'Svetlo reflektora', null], ['crate', 'Terčová bedňa', null], LV('lv_dvor', 'Výcvikový dvor ↗', './'), LV('lv_prijazd', 'Príjazd ↗', './?level=prijazd'), LV('lv_kotolna', 'Kotolňa ↗', './?level=kotolna')]],
+  ['Zdroje', [['soldier', 'Soldier.glb (zdroj pre Blender)', null]]],
+];
+let WHO = CATS.flatMap(([, list]) => list);
+const OFF = [['idle', 'Stojí'], ['walk', 'Chôdza'], ['run', 'Beh']];
+const CROWD = [['idle', 'Stojí'], ['walk', 'Chôdza'], ['HandsUp', 'Ruky hore'], ['ProneHands', 'Na zemi'], ['Beg', 'Prosí'], ['Cower', 'Krčí sa'], ['Fists', 'Päste'], ['Taunt', 'Provokuje'], ['Throw', 'Hádže'], ['Beckon', 'Kýva'], ['IdleSmoke', 'Fajčí'], ['IdleTalk', 'Rozpráva']];
+const animsOf = (k) => (k === 'psovod' || k === 'ovciak' ? [['idle', 'Pes sedí'], ['stand', 'Stojí'], ['walk', 'Chôdza'], ['run', 'Klus'], ['bark', 'Šteká']] : k === 'officer' || k === 'partner' || k.startsWith('kit_') ? OFF : k === 'soldier' ? OFF
+  : k === 'inmate' ? [['idle', 'Stojí'], ['walk', 'Chôdza'], ['handsup', 'Ruky hore'], ['prone', 'Na zemi']]
+  : k.startsWith('crowd_') ? CROWD : k.startsWith('ug_') ? [['idle', 'Stojí (maska na hrudi)'], ['walk', 'Chôdza'], ['hood', 'Maska nasadená']] : []);
+fetch('models/crowd/roster.json').then((r) => r.json()).then((r) => {
+  CATS.find((c) => c[0] === 'Väzni')[1].push(...r.chars.map((c) => ['crowd_' + c.id, c.nick && c.nick !== c.name ? `${c.name} „${c.nick}“` : c.name, null]));
+  WHO = CATS.flatMap(([, list]) => list); pick();
+}).catch(() => {});
+let who = 'kit_riot', anim = 'idle';
+const frame = $('#viewer');
+const send = (m) => frame.contentWindow?.postMessage(m, '*');
+const chips = (el, items, sel, on) => { el.innerHTML = items.map(([k, l]) => `<button data-k="${k}" aria-pressed="${k === sel}">${l}</button>`).join(''); el.querySelectorAll('button').forEach((b) => (b.onclick = () => on(b.dataset.k))); };
+const entry = () => WHO.find((w) => w[0] === who) || WHO[0];
+const group = () => entry()[2];
+
+function sliders() {
+  const g = group();
+  if (!g) { $('#sliders').innerHTML = '<p class="note">Tento asset nemá posuvníky ladenia – je tu na prezretie (ťahaj myšou, koliesko približuje).</p>'; return; }
+  const p = TUNE[g], def = Object.fromEntries(SCHEMA[g].params.map((x) => [x.k, x.def]));
+  let lastGroup = null;
+  $('#sliders').innerHTML = SCHEMA[g].params.map((x) => (x.group !== lastGroup ? (lastGroup = x.group, x.group ? `<h3 class="sub">${x.group}</h3>` : '') : '') + (x.type === 'color'
+    ? `<div class="sl"><label data-k="${x.k}" class="${p[x.k] !== def[x.k] ? 'chg' : ''}">${x.label}</label><input type="color" data-k="${x.k}" value="${p[x.k]}"></div>`
+    : `<div class="sl"><label data-k="${x.k}" class="${p[x.k] !== def[x.k] ? 'chg' : ''}">${x.label}</label><output>${(+p[x.k]).toFixed(2)}</output><input type="range" data-k="${x.k}" min="${x.min}" max="${x.max}" step="${x.step}" value="${p[x.k]}"></div>`)).join('');
+  $('#sliders').querySelectorAll('input').forEach((i) => i.addEventListener('input', () => {
+    const k = i.dataset.k, v = i.type === 'color' ? i.value : +i.value;
+    setLocal(g, k, v);
+    const row = i.closest('.sl'); row.querySelector('label').classList.toggle('chg', v !== def[k]);
+    if (i.type !== 'color') row.querySelector('output').textContent = v.toFixed(2);
+    note();
+  }));
+}
+function note() {
+  $('#tuneNote').textContent = hasLocal()
+    ? 'Zmeny sú zatiaľ len v tomto prehliadači (hra aj ukážka ich už používajú). Aby platili pre všetkých, skopíruj JSON a pošli ho – vloží sa do models/tuning.json.'
+    : 'Žiadne vlastné úpravy: platia hodnoty vydané s hrou.';
+}
+function choose(k) {
+  const lv = WHO.find((w) => w[0] === k)?.[3];
+  if (lv) { window.open(lv, '_blank'); return; }          // celé levely: otvoria sa v novej karte
+  who = k; anim = 'idle'; pick(); send({ type: 'show', who, anim });
+}
+function pick() {
+  $('#who').innerHTML = CATS.map(([name], i) => `<div class="cat"><h4>${name}</h4><div class="chips" data-i="${i}"></div></div>`).join('');
+  CATS.forEach(([, list], i) => chips($(`#who .chips[data-i="${i}"]`), list.map((w) => [w[0], w[1]]), who, choose));
+  const a = animsOf(who);
+  $('#anim').hidden = !a.length; if (a.length) chips($('#anim'), a, anim, (k) => { anim = k; pick(); send({ type: 'anim', anim }); });
+  sliders(); note();
+  $('#reset').parentElement.hidden = $('#tuneNote').hidden = !group();
+}
+let spin = false;
+$('#view').querySelector('[data-v=spin]').onclick = (e) => { spin = !spin; e.target.setAttribute('aria-pressed', spin); send({ type: 'spin', on: spin }); };
+$('#view').querySelector('[data-v=game]').onclick = () => window.open('./', '_blank');
+$('#reset').onclick = () => { if (group()) resetLocal(group()); pick(); };
+$('#copy').onclick = async (e) => { try { await navigator.clipboard.writeText(exportJSON()); e.target.textContent = 'Skopírované ✓'; } catch { prompt('Skopíruj JSON:', exportJSON()); } setTimeout(() => (e.target.textContent = 'Kopírovať JSON'), 1500); };
+addEventListener('message', (e) => { if (e.data?.type === 'ready') send({ type: 'show', who, anim }); });
+pick();
+</script>
+
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const get = (f) => fetch(`improve/${f}?t=${Date.now()}`).then((r) => r.json());
+const [canon, state, backlog, log] = await Promise.all(['canon.json', 'state.json', 'backlog.json', 'log.json'].map(get));
+
+const crit = state.criteria, T = state.target;
+const W = crit.reduce((a, c) => a + c.weight, 0);
+const weighted = (sc) => crit.reduce((a, c) => a + c.weight * (sc[c.id] ?? 0), 0) / W;
+const nowScores = Object.fromEntries(crit.map((c) => [c.id, c.score]));
+const firstScores = log.cycles[0]?.scores ?? nowScores;
+const facts = canon.facts;
+const cov = facts.reduce((a, f) => a + (f.game === 'done' ? 1 : f.game === 'partial' ? 0.5 : 0), 0) / facts.length;
+// overall progress: game quality toward the target and canon coverage toward 90 %, equally
+const progress = Math.min(1, 0.5 * Math.min(1, weighted(nowScores) / T) + 0.5 * Math.min(1, cov / 0.9));
+
+$('#goal').textContent = state.goal;
+const fmt = (d) => (d ? new Date(d).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–');
+const st = state.loop.status || '–';
+$('#loopStatus').innerHTML = `<span class="status ${st.startsWith('beží') ? 'run' : 'wait'}"><i></i>${esc(st)}</span>`;
+$('#lastRun').textContent = fmt(state.loop.lastRun);
+$('#nextRun').textContent = fmt(state.loop.nextRun);
+$('#cadence').textContent = state.loop.cadence;
+$('#covPct').textContent = `${Math.round(cov * 100)} %`;
+const items = backlog.items;
+$('#doneCt').textContent = `${items.filter((i) => i.status === 'done').length} / ${items.length}`;
+
+// progress ring
+const R = 86, C = 2 * Math.PI * R;
+$('#ring').innerHTML = `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(235,230,218,.08)" stroke-width="10"/>
+  <circle cx="100" cy="100" r="${R}" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="ringArc" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/>
+  <defs><linearGradient id="g"><stop offset="0" stop-color="#d8643a"/><stop offset="1" stop-color="#f0b232"/></linearGradient></defs></svg>
+  <div class="v"><b class="tab">${Math.round(progress * 100)}<small style="font-size:22px"> %</small></b><small>na ceste k cieľu</small></div>`;
+requestAnimationFrame(() => requestAnimationFrame(() => ($('#ringArc').style.strokeDashoffset = C * (1 - progress))));
+
+// loop diagram
+const steps = state.loop.steps, n = steps.length, cx = 170, cy = 170, rr = 125;
+const curId = st.startsWith('beží') ? (steps.find((s) => st.toLowerCase().includes(s.name.toLowerCase())) || {}).id : null;
+const pos = (i) => { const a = -Math.PI / 2 + (i / n) * 2 * Math.PI; return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
+let svg = `<defs><marker id="arw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="rgba(235,230,218,.45)"/></marker></defs>`;
+for (let i = 0; i < n; i++) {
+  const a0 = -Math.PI / 2 + ((i + 0.24) / n) * 2 * Math.PI, a1 = -Math.PI / 2 + ((i + 0.76) / n) * 2 * Math.PI;
+  svg += `<path class="arc" d="M${cx + rr * Math.cos(a0)},${cy + rr * Math.sin(a0)} A${rr},${rr} 0 0 1 ${cx + rr * Math.cos(a1)},${cy + rr * Math.sin(a1)}"/>`;
+}
+svg += `<g class="core"><text x="${cx}" y="${cy - 10}" style="font:800 40px var(--display)" class="tab">${log.cycles.length - 1}</text><text x="${cx}" y="${cy + 18}" style="font:500 10px var(--mono);fill:var(--fog);letter-spacing:.16em">CYKLOV</text></g>`;
+steps.forEach((s, i) => {
+  const [x, y] = pos(i);
+  svg += `<g class="node${s.id === curId ? ' cur' : ''}" data-i="${i}"><circle cx="${x}" cy="${y}" r="34"/><text x="${x}" y="${y - 6}" class="n">0${i + 1}</text><text x="${x}" y="${y + 9}">${esc(s.name)}</text></g>`;
+});
+$('#loopSvg').innerHTML = svg;
+$('#steps').innerHTML = steps.map((s, i) => `<li data-i="${i}"><b>${esc(s.name)}</b><span>${esc(s.does)}</span></li>`).join('');
+const hi = (i) => { document.querySelectorAll('.node').forEach((g) => g.classList.toggle('on', g.dataset.i === i)); document.querySelectorAll('.steps li').forEach((l) => l.classList.toggle('on', l.dataset.i === i)); };
+document.querySelectorAll('.node, .steps li').forEach((el) => { el.addEventListener('mouseenter', () => hi(el.dataset.i)); el.addEventListener('mouseleave', () => hi(null)); });
+
+// criteria
+const col = (v) => (v >= T ? 'var(--ok)' : v >= T / 2 ? 'var(--hazard)' : 'var(--rust)');
+$('#crit').innerHTML = crit.map((c) => `<div class="cr">
+  <h3>${esc(c.name)}<small>×${c.weight}</small></h3>
+  <div class="bar"><u style="width:0;background:${col(c.score)}" data-w="${c.score * 10}"></u><i class="ghost" style="left:calc(${(firstScores[c.id] ?? c.score) * 10}% - 1px)"></i><s style="left:calc(${T * 10}% - 1px)"></s></div>
+  <div class="sc tab" style="color:${col(c.score)}">${c.score}</div>
+  <p>${esc(c.why)} <em>Ďalej: ${esc(c.next)}</em></p></div>`).join('');
+requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('.bar u').forEach((u) => (u.style.width = u.dataset.w + '%'))));
+
+// canon
+const g = { done: facts.filter((f) => f.game === 'done').length, partial: facts.filter((f) => f.game === 'partial').length };
+g.missing = facts.length - g.done - g.partial;
+$('#cov').innerHTML = `<i style="width:${(g.done / facts.length) * 100}%;background:var(--ok)"></i><i style="width:${(g.partial / facts.length) * 100}%;background:var(--hazard)"></i>`;
+$('#covTxt').textContent = `${g.done} v hre · ${g.partial} čiastočne · ${g.missing} chýba`;
+const acts = [...new Set(facts.map((f) => f.act))];
+$('#acts').innerHTML = acts.map((a) => `<div class="act"><h3>${esc(a)}</h3>${facts.filter((f) => f.act === a).map((f) => `
+  <div class="fact" data-g="${f.game}" title="${{ done: 'v hre', partial: 'čiastočne v hre', missing: 'v hre chýba' }[f.game]}"><i class="dot"></i><div class="when">${esc(f.when)}</div>
+  <div class="txt">${esc(f.text)}<span class="meta"><span class="src">${f.src.map((s) => `<a href="${esc(canon.sources[s]?.url)}" target="_blank" rel="noopener" title="${esc(canon.sources[s]?.title)}">${s}</a>`).join('')}</span>
+  ${f.disputed ? `<span class="d">Sporné: ${esc(f.disputed)}</span> ` : ''}${f.note ? `<span class="g">Hra: ${esc(f.note)}</span>` : ''}</span></div></div>`).join('')}</div>`).join('');
+
+// backlog
+const critById = Object.fromEntries(crit.map((c) => [c.id, c]));
+const prio = (it) => Math.max(...it.criteria.map((id) => { const c = critById[id]; return c ? c.weight * Math.max(0, T - c.score) : 0; })) * it.impact / it.effort;
+const open = items.filter((i) => i.status === 'todo' || i.status === 'doing').sort((a, b) => (b.status === 'doing') - (a.status === 'doing') || prio(b) - prio(a));
+const nextId = open[0]?.id;
+const renderBl = (f) => {
+  const list = f === 'todo' ? open : f === 'done' ? items.filter((i) => i.status === 'done') : [...open, ...items.filter((i) => i.status !== 'todo' && i.status !== 'doing')];
+  $('#bl').innerHTML = list.map((it) => `<div class="task${it.id === nextId ? ' next' : ''}${it.status === 'done' ? ' done' : ''}">
+    <div class="t">${esc(it.title)}</div><div class="pr tab">${it.status === 'done' ? '✓' : prio(it).toFixed(0)}</div>
+    <div class="tags">${it.id === nextId ? `<span class="nx">${it.status === 'doing' ? 'práve teraz' : 'na rade'}</span>` : ''}${it.criteria.map((c) => `<span>${esc(critById[c]?.name ?? c)}</span>`).join('')}<span>dopad ${it.impact}</span><span>náročnosť ${it.effort}</span>${it.issue ? `<span>#${it.issue}</span>` : ''}</div></div>`).join('') || '<p class="muted">Nič tu nie je.</p>';
+};
+renderBl('todo');
+document.querySelectorAll('#filters button').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('#filters button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); renderBl(b.dataset.f); }));
+
+// log
+const cyc = [...log.cycles].reverse();
+$('#log').innerHTML = cyc.map((c) => `<div class="cyc"><div class="no tab">${String(c.n).padStart(2, '0')}</div>
+  <div><h3>${esc(c.task)}</h3><p>${esc(c.result)}</p><p style="margin-top:6px">${esc(c.date)}${c.commit ? ` · <a href="https://github.com/hmira/leopoldov/commit/${esc(c.commit)}" target="_blank" rel="noopener">${esc(c.commit.slice(0, 7))}</a>` : ''} · skóre ${weighted(c.scores).toFixed(1)}</p></div>
+  <div class="shots">${(c.shots || []).slice(0, 1).map((s) => `<a href="improve/shots/${esc(s)}" target="_blank"><img src="improve/shots/${esc(s)}" alt="Snímka z cyklu ${c.n}" loading="lazy"></a>`).join('')}</div></div>`).join('');
+const pts = log.cycles.map((c) => weighted(c.scores));
+const sx = (i) => (pts.length < 2 ? 120 : 6 + (i / (pts.length - 1)) * 228), sy = (v) => 36 - (v / 10) * 32;
+$('#spark').innerHTML = `<line x1="0" x2="240" y1="${sy(T)}" y2="${sy(T)}" stroke="rgba(235,230,218,.3)" stroke-dasharray="3 3"/>
+  ${pts.length > 1 ? `<polyline fill="none" stroke="var(--hazard)" stroke-width="2" points="${pts.map((v, i) => `${sx(i)},${sy(v)}`).join(' ')}"/>` : ''}
+  ${pts.map((v, i) => `<circle cx="${sx(i)}" cy="${sy(v)}" r="3" fill="var(--hazard)"/>`).join('')}
+  <text x="236" y="${sy(T) - 4}" text-anchor="end" fill="var(--fog)" style="font:10px var(--mono)">cieľ ${T}</text>`;
+$('#foot').textContent = `Celkové skóre ${weighted(nowScores).toFixed(1)} / 10 · kánon ${facts.length} faktov z ${Object.keys(canon.sources).length} zdrojov`;
+// ---- Storyline tab: improve/storyline.json + canon/backlog for the reference chips ----
+Promise.all(['storyline.json', 'canon.json', 'backlog.json'].map(get)).then(([st, canon, bl]) => {
+  const ST = { 'hotové': 'var(--ok)', 'rozpracované': 'var(--hazard)', 'návrh': 'var(--mate)' };
+  const fact = Object.fromEntries(canon.facts.map((f) => [f.id, f]));
+  const task = Object.fromEntries(bl.items.map((t) => [t.id, t]));
+  const levels = st.acts.flatMap((a) => a.levels);
+  $('#stTitle').textContent = st.title;
+  $('#stLog').textContent = st.logline;
+  $('#stCast').innerHTML = [['Hráč', st.hero], ['Partner', st.partner], ['Väzeň', st.inmate]].map(([k, p]) =>
+    `<div><span class="eyebrow">${k}</span><b>${esc(p.name)}</b><span>${esc(p.role)}</span>${p.arc ? `<p class="note" style="margin-top:6px">${esc(p.arc)}</p>` : ''}</div>`).join('');
+  $('#stRules').innerHTML = st.rules.map((r) => `<li>${esc(r)}</li>`).join('');
+  const cnt = (s) => levels.filter((l) => l.status === s).length;
+  $('#stCount').innerHTML = Object.keys(ST).map((s) => `<span style="color:${ST[s]}">${s} ${cnt(s)}</span>`).join(' · ');
+  $('#stStrip').innerHTML = levels.map((l) => `<button data-id="${l.id}" style="--st:${ST[l.status]}" aria-pressed="false">${l.n}. ${esc(l.title)}<small>${esc(l.sub)} · ${l.status}</small></button>`).join('');
+  $('#stStrip').querySelectorAll('button').forEach((b) => (b.onclick = () => {
+    $('#stStrip').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.getElementById('lv-' + b.dataset.id).scrollIntoView({ behavior: 'smooth' });
+  }));
+  const line = (t) => { const m = /^([A-ZÁČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ][A-ZÁČĎÉÍĽĹŇÓÔŔŠŤÚÝŽ .„“]+?)( \([^)]*\))?:(.*)$/.exec(t); return m ? `<p><b>${esc(m[1])}</b>${m[2] ? `<span class="muted">${esc(m[2])}</span>` : ''}:${esc(m[3])}</p>` : `<p class="muted"><i>${esc(t)}</i></p>`; };
+  const ref = (id) => { const f = fact[id], t = task[id]; const tip = f ? `${f.when} – ${f.text}` : t ? `${t.status === 'done' ? '✓ ' : ''}${t.title}` : ''; return `<span title="${esc(tip)}">${id}${t?.status === 'done' ? ' ✓' : ''}</span>`; };
+  $('#stActs').innerHTML = st.acts.map((a) => `<section class="panel act"><h2>${esc(a.name)} <span>${esc(a.when)}</span></h2><p>${esc(a.summary)}</p>` +
+    a.levels.map((l) => `<article class="lv" id="lv-${l.id}" style="--st:${ST[l.status]}"><div class="no tab">${l.n}</div><div>
+      <h3>${esc(l.title)} <small>${esc(l.sub)}</small><span class="badge">${l.status}</span>${l.url ? `<a href="${esc(l.url)}" style="font:500 11px var(--mono);letter-spacing:0;text-transform:none">hrať →</a>` : ''}</h3>
+      <div class="meta">${esc(l.when)} · ${esc(l.where)}</div>
+      <p class="goal">${esc(l.goal)}</p>
+      ${l.scene?.length ? `<div class="script">${l.scene.map(line).join('')}</div>` : ''}
+      ${l.play?.length ? `<ul>${l.play.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      ${l.tech ? `<p class="tech">Technicky: ${esc(l.tech)}</p>` : ''}
+      <div class="refs">${(l.canon || []).map(ref).join('')}${(l.backlog || []).map(ref).join('')}</div>
+    </div></article>`).join('') + '</section>').join('');
+}).catch((e) => { $('#stTitle').textContent = 'Storyline sa nepodarilo načítať'; console.error(e); });
+</script>
+
+<script type="module">
+// ---- Pipeline tab: improve/pipeline/queue.json (+ aspects.json), refreshed every 4 s while the tab is open ----
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const getJ = (f) => fetch(`improve/pipeline/${f}?t=${Date.now()}`).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+let cfg = null, Q = { items: [] }, sel = null, selRound = null, filt = { aspect: 'all', level: 'all', stage: 'all' }, sig = '', active = false;
+const LV = { dvor: 'Dvor', brana: 'Brána', kotolna: 'Kotolňa', prijazd: 'Príjazd', prolog: 'Prológ', kanal: 'Kanál K-7', vpad: 'Vpád' };
+const lvName = (l) => LV[l] || l;
+const col = (v, T) => (v == null ? 'var(--fog)' : v >= T ? 'var(--ok)' : v >= T / 2 ? 'var(--hazard)' : 'var(--rust)');
+const latest = (it) => { const sc = {}; for (const r of it.rounds || []) Object.assign(sc, r.scores || {}); return sc; };
+const firstS = (it) => (it.rounds?.[0]?.scores) || {};
+const fmt = (d) => (d ? new Date(d).toLocaleString('sk-SK', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : '–');
+const STAGE = (it, st) => it.stage && st.includes(it.stage) ? st.indexOf(it.stage) : 0;
+
+async function load() {
+  try {
+    [cfg, Q] = await Promise.all([cfg ? cfg : getJ('aspects.json'), getJ('queue.json')]);
+  } catch (e) { $('#pLive').textContent = 'queue.json sa nepodarilo načítať'; return; }
+  const s = JSON.stringify(Q);
+  $('#pLive').textContent = `${Q.items.length} snímok · aktualizované ${new Date().toLocaleTimeString('sk-SK')}`;
+  if (s === sig) return; sig = s; draw();
+}
+function draw() {
+  const items = Q.items.slice().sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  const T = cfg.target, AS = cfg.aspects, st = cfg.stages;
+  $('#pFunnel').innerHTML = st.map((n, i) => `<div><b class="tab">${items.filter((it) => STAGE(it, st) === i).length}</b><span>${i + 1}. ${esc(n)}</span></div>`).join('');
+  // aspect overview: first-round avg → latest avg, + per-round trend
+  $('#pAsp').innerHTML = Object.entries(AS).map(([k, a]) => {
+    const withK = items.filter((it) => it.aspects?.includes(k) || latest(it)[k] != null);
+    const vals = withK.map((it) => latest(it)[k]).filter((v) => v != null), fv = withK.map((it) => firstS(it)[k]).filter((v) => v != null);
+    const avg = (x) => (x.length ? x.reduce((p, c) => p + c, 0) / x.length : null);
+    const now = avg(vals), was = avg(fv);
+    const rmax = Math.max(1, ...withK.map((it) => (it.rounds || []).length));
+    const trend = []; for (let r = 0; r < rmax; r++) { const v = withK.map((it) => { let x = null; (it.rounds || []).slice(0, r + 1).forEach((q) => { if (q.scores?.[k] != null) x = q.scores[k]; }); return x; }).filter((v) => v != null); if (v.length) trend.push(avg(v)); }
+    const pts = trend.map((v, i) => `${trend.length < 2 ? 50 : 4 + (i / (trend.length - 1)) * 92},${28 - (v / 10) * 26}`).join(' ');
+    return `<div><h3>${esc(a.name)}</h3><div class="big tab" style="color:${col(now, T)}">${now == null ? '–' : now.toFixed(1)}<small style="display:inline;margin-left:6px">${was != null && now != null && trend.length > 1 ? `z ${was.toFixed(1)}` : ''}</small></div>
+      <div class="bar2"><u style="width:${(now ?? 0) * 10}%;background:${col(now, T)}"></u></div>
+      <svg viewBox="0 0 100 30" preserveAspectRatio="none">${trend.length > 1 ? `<polyline fill="none" stroke="var(--hazard)" stroke-width="1.5" vector-effect="non-scaling-stroke" points="${pts}"/>` : ''}</svg>
+      <small>${a.auto ? 'automaticky zo scény' : 'hodnotí slučka pohľadom'} · ${vals.length} snímok</small></div>`;
+  }).join('');
+  $('#pAspNote').textContent = `cieľ ${T}/10 · zelená = splnené`;
+  // filters
+  const levels = [...new Set(items.map((i) => i.level))];
+  const fb = (grp, v, label) => `<button data-g="${grp}" data-v="${esc(v)}" aria-pressed="${filt[grp] === v}">${esc(label)}</button>`;
+  $('#pFilt').innerHTML = [fb('aspect', 'all', 'Všetko'), ...Object.entries(AS).map(([k, a]) => fb('aspect', k, a.name)), '<span class="muted">·</span>', fb('level', 'all', 'Všetky levely'), ...levels.map((l) => fb('level', l, lvName(l))), '<span class="muted">·</span>', fb('stage', 'all', 'Všetky fázy'), ...st.map((n) => fb('stage', n, n))].join('');
+  $('#pFilt').querySelectorAll('button').forEach((b) => (b.onclick = () => { filt[b.dataset.g] = b.dataset.v; draw(); }));
+  const list = items.filter((it) => (filt.aspect === 'all' || it.aspects?.includes(filt.aspect)) && (filt.level === 'all' || it.level === filt.level) && (filt.stage === 'all' || it.stage === filt.stage));
+  $('#pEmpty').hidden = items.length > 0;
+  $('#pGrid').innerHTML = list.map((it) => {
+    const sc = latest(it), f0 = firstS(it);
+    return `<div class="card" data-id="${esc(it.id)}" aria-pressed="${sel === it.id}"><img src="improve/${esc(it.rounds?.at(-1)?.frame || it.frame)}" loading="lazy" alt="">
+      <div class="m"><b>${esc(it.key)} · ${esc(lvName(it.level))}</b><span class="muted">${fmt(it.created)} · ${esc(it.stage)}${(it.rounds || []).length > 1 ? ` · ${it.rounds.length - 1}× vylepšené` : ''}</span>
+      <div>${(it.aspects || []).map((a) => `<span class="pill">${esc(AS[a]?.name || a)} <i style="color:${col(sc[a], T)}">${sc[a] ?? '?'}</i>${f0[a] != null && sc[a] !== f0[a] ? `<span> ← ${f0[a]}</span>` : ''}</span>`).join('')}</div>
+      ${it.note ? `<span>${esc(it.note.slice(0, 90))}</span>` : ''}</div></div>`;
+  }).join('');
+  $('#pGrid').querySelectorAll('.card').forEach((c) => (c.onclick = () => { sel = c.dataset.id; selRound = null; draw(); $('#pDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }));
+  detail(items.find((i) => i.id === sel));
+}
+function detail(it) {
+  const box = $('#pDetail');
+  if (!it) { box.hidden = true; return; }
+  box.hidden = false;
+  const T = cfg.target, AS = cfg.aspects, st = cfg.stages, rounds = it.rounds || [{ n: 0, frame: it.frame, scores: {} }];
+  const ri = selRound ?? rounds.length - 1, R = rounds[ri], base = rounds[0];
+  const keys = [...new Set([...(it.aspects || []), ...rounds.flatMap((r) => Object.keys(r.scores || {}))])];
+  const cn = it.census || {}, ld = it.level_data || {};
+  const flat = (o, p = '') => Object.entries(o || {}).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? flat(v, p + k + '.') : [[p + k, Array.isArray(v) ? v.join(', ') : v]]));
+  const stageBar = st.map((n, i) => `<span class="pill" style="${i <= STAGE(it, st) ? 'border-color:var(--hazard);color:var(--hazard)' : ''}">${i + 1}. ${esc(n)}</span>`).join('');
+  box.innerHTML = `<div class="head"><h2>${esc(it.key)} · ${esc(lvName(it.level))} · ${esc(it.id)}</h2><span>${stageBar}</span></div>
+  <div class="detail"><div>
+    <div class="frame"><img src="improve/${esc(R.frame || it.frame)}" alt="Snímka">${ri > 0 ? `<div class="muted" style="margin:6px 0 0">Kolo ${R.n}: ${esc(R.what || '')}${R.commit ? ` · <a href="https://github.com/hmira/leopoldov/commit/${esc(R.commit)}" target="_blank" rel="noopener">${esc(R.commit.slice(0, 7))}</a>` : ''}</div>` : ''}</div>
+    <div class="rounds">${rounds.map((r, i) => `<button data-i="${i}" aria-pressed="${i === ri}"><img src="improve/${esc(r.frame || it.frame)}" loading="lazy" alt=""><span>${i === 0 ? 'Pôvodne' : 'Kolo ' + r.n} · ${fmt(r.date)}<br>${Object.entries(r.scores || {}).map(([k, v]) => `${esc((AS[k]?.name || k).slice(0, 4))} ${v}`).join(' · ')}</span></button>`).join('')}</div>
+    ${it.note ? `<p style="margin:12px 0 0"><b>Poznámka:</b> ${esc(it.note)}</p>` : ''}
+  </div><div style="display:grid;gap:14px;align-content:start">
+    <div><h3 style="font-size:13px;color:var(--hazard);margin-bottom:6px">Skóre po kolách</h3><table><tr><th>Aspekt</th>${rounds.map((r, i) => `<th class="n">${i === 0 ? 'pôv.' : 'K' + r.n}</th>`).join('')}<th class="n">cieľ</th></tr>
+      ${keys.map((k) => { let last = null; return `<tr><td>${esc(AS[k]?.name || k)}</td>${rounds.map((r) => { const v = r.scores?.[k]; if (v != null) last = v; return `<td class="n" style="color:${col(v ?? null, T)}">${v ?? '·'}</td>`; }).join('')}<td class="n">${T}</td></tr>`; }).join('')}</table></div>
+    <div><h3 style="font-size:13px;color:var(--hazard);margin-bottom:6px">Nálezy</h3><div class="find">${(it.findings || []).map((f) => `<span class="tag ${f.status === 'fixed' ? 'fixed' : f.by === 'review' ? 'review' : ''}">${f.status === 'fixed' ? 'opravené' : f.by === 'review' ? 'slučka' : 'auto'}</span><span>${esc(AS[f.aspect]?.name || f.aspect)}: ${esc(f.text)}${f.fix ? ` <em class="muted">→ ${esc(f.fix)}</em>` : ''}</span>`).join('') || '<span></span><span class="muted">Žiadne nálezy. Realizmus a postoj ešte nikto neohodnotil.</span>'}</div></div>
+    <details><summary>Dáta levelu</summary><table>${flat(ld).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${esc(v)}</td></tr>`).join('')}${flat(it.perf).map(([k, v]) => `<tr><td>perf.${esc(k)}</td><td class="n">${esc(v)}</td></tr>`).join('')}</table></details>
+    <details><summary>Súpis scény · ${cn.visibleMeshes ?? '?'} meshov, ${Math.round((cn.visibleTris || 0) / 1000)} k trojuholníkov</summary>
+      <table><tr><th>Najťažšie</th><th class="n">m</th><th class="n">tris</th><th class="n">px/m</th></tr>${(cn.heavy || []).map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.dist}</td><td class="n">${r.tris}</td><td class="n">${r.texelsPerM ?? '–'}</td></tr>`).join('')}</table>
+      <table style="margin-top:8px"><tr><th>Najbližšie</th><th class="n">m</th><th class="n">tris</th><th class="n">px/m</th></tr>${(cn.nearest || []).map((r) => `<tr><td>${esc(r.name)}</td><td class="n">${r.dist}</td><td class="n">${r.tris}</td><td class="n">${r.texelsPerM ?? '–'}</td></tr>`).join('')}</table></details>
+    <details><summary>Poloha na opätovné nasnímanie</summary><p class="muted" style="font-size:11px">${esc(it.url)} · kamera ${esc((it.camera?.pos || []).join(', '))}</p></details>
+  </div></div>`;
+  box.querySelectorAll('.rounds button').forEach((b) => (b.onclick = () => { selRound = +b.dataset.i; detail(it); }));
+}
+window.addEventListener('admintab', (e) => { active = e.detail === 'Pipe'; if (active) { sig = ''; load(); } });
+if (location.hash === '#pipeline') { active = true; load(); }
+// only locally, where the queue changes: on the web each round would cost hosting transfer
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) setInterval(() => { if (active && !document.hidden) load(); }, 4000);
+</script>
+<script type="module">
+// ---- Hlasy tab: improve/voice/lines.json grouped by the levels of improve/storyline.json ----
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const get = (f) => fetch(`improve/${f}?t=${Date.now()}`).then((r) => (r.ok ? r.json() : Promise.reject(f + ' ' + r.status)));
+const KIND = { radio: 'Rádio', voice: 'Hlas', tv: 'TV', shout: 'Výkrik' };
+const ST = { 'hotové': 'var(--ok)', 'rozpracované': 'var(--hazard)', 'návrh': 'var(--mate)' };
+const FREE = 10000;                                   // ElevenLabs free plan: characters a month
+const PAL = ['#f0b232', '#6fb2e6', '#8fc46a', '#d8643a', '#c9a0e8', '#e8d36f', '#6fd6c4', '#e88fa6', '#a8b8ff', '#d6a36f'];
+let data = null, levels = [], only = null, kinds = new Set(Object.keys(KIND)), q = '', loaded = false;
+const base = (w) => (w.startsWith('VÄZEŇ') ? 'VÄZEŇ' : w);
+function colorOf(w) { if (base(w) === 'VÄZEŇ' || w === 'RUDO') return 'var(--rust)'; let h = 0; for (const c of w) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PAL[h % PAL.length]; }
+const show = (l) => (!only || l.who === only) && kinds.has(l.kind) && (!q || (l.text + ' ' + l.who).toLowerCase().includes(q));
+const chars = (ls) => ls.reduce((n, l) => n + l.text.length, 0);
+
+function render() {
+  const L = data.lines, done = L.filter((l) => l.file).length, ch = chars(L), who = [...new Set(L.map((l) => l.who))];
+  $('#vSum').innerHTML = [
+    [L.length, 'replík'], [who.length, 'hovoriacich'],
+    [`${ch.toLocaleString('sk')}`, `znakov · free plán ${FREE.toLocaleString('sk')}/mes.`, Math.min(1, ch / FREE)],
+    [`${done}/${L.length}`, done ? 'nahovorené' : 'nahovorené · zatiaľ nič', L.length ? done / L.length : 0],
+  ].map(([b, s, m]) => `<div><b class="tab">${b}</b><span>${s}</span>${m != null ? `<div class="meter"><u style="width:${(m * 100).toFixed(1)}%"></u></div>` : ''}</div>`).join('');
+  // the cast: one card per speaker, most lines first
+  const cast = who.map((w) => ({ w, ls: L.filter((l) => l.who === w) })).sort((a, b) => b.ls.length - a.ls.length || a.w.localeCompare(b.w, 'sk'));
+  $('#vCast').innerHTML = cast.map(({ w, ls }) => {
+    const lv = [...new Set(ls.map((l) => l.level))].map((id) => levels.find((x) => x.id === id)?.title || 'Spoločné').join(', ');
+    const voice = ls.find((l) => l.voice)?.voice;
+    return `<button data-w="${esc(w)}" style="--c:${colorOf(w)}" aria-pressed="${only === w}"><b>${esc(w)}</b><span>${ls.length} replík · ${chars(ls)} zn. · ${esc(lv)}</span><i class="${voice ? 'ok' : ''}">${voice ? 'hlas: ' + esc(voice) : 'hlas nepriradený'}</i></button>`;
+  }).join('');
+  $('#vCast').querySelectorAll('button').forEach((b) => (b.onclick = () => { only = only === b.dataset.w ? null : b.dataset.w; render(); }));
+  $('#vKinds').innerHTML = Object.entries(KIND).map(([k, n]) => `<button data-k="${k}" aria-pressed="${kinds.has(k)}">${n} ${L.filter((l) => l.kind === k).length}</button>`).join(' ') + (only ? ` <button data-clear aria-pressed="true">✕ ${esc(only)}</button>` : '');
+  $('#vKinds').querySelectorAll('button[data-k]').forEach((b) => (b.onclick = () => { kinds.has(b.dataset.k) ? kinds.delete(b.dataset.k) : kinds.add(b.dataset.k); render(); }));
+  const cl = $('#vKinds [data-clear]'); if (cl) cl.onclick = () => { only = null; render(); };
+  // the levels in campaign order, then the lines heard in several levels
+  const groups = [...levels, { id: 'common', n: '∗', title: 'Spoločné', sub: 'parťák a väzni v dave · počuť ich vo viacerých leveloch', status: null }];
+  $('#vJump').innerHTML = groups.map((g) => { const n = L.filter((l) => l.level === g.id).length; return `<a href="#hl-${g.id}" class="${n ? '' : 'none'}" style="--st:${ST[g.status] || 'var(--fog)'}">${g.n}. ${esc(g.title)}<small>${n ? n + ' replík' : 'bez replík'}</small></a>`; }).join('');
+  $('#vJump').querySelectorAll('a').forEach((a) => (a.onclick = (e) => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); }));
+  $('#vLevels').innerHTML = groups.map((g) => {
+    const all = L.filter((l) => l.level === g.id), ls = all.filter(show);
+    if (!all.length) return `<section class="panel" id="hl-${g.id}" style="--st:${ST[g.status] || 'var(--fog)'};padding:14px 22px"><div class="lvh"><div class="no tab">${g.n}</div><h2>${esc(g.title)}</h2><span>${esc(g.sub || '')} · zatiaľ bez replík</span></div></section>`;
+    return `<section class="panel" id="hl-${g.id}" style="--st:${ST[g.status] || 'var(--fog)'}"><div class="lvh"><div class="no tab">${g.n}</div><h2>${esc(g.title)}</h2>
+      <span>${esc(g.sub || '')} · ${all.length} replík · ${chars(all)} znakov · ${[...new Set(all.map((l) => l.who))].length} hovoriacich${ls.length !== all.length ? ` · zobrazených ${ls.length}` : ''}</span>${g.url ? `<a href="${esc(g.url)}" style="font-size:11px">hrať →</a>` : ''}</div>
+      ${ls.length ? `<table>${ls.map((l) => `<tr><td class="who" style="--c:${colorOf(l.who)}">${esc(l.who)}</td><td class="txt">${esc(l.text)}</td><td class="k"><span class="kb ${l.kind}">${KIND[l.kind] || l.kind}</span></td><td class="src" title="${esc(l.src)}">${esc(l.src.replace('src/', ''))}</td><td class="st">${l.file ? `<button class="play" data-f="${esc(l.file)}">▶ prehrať</button>` : '<span class="pend">čaká</span>'}</td></tr>`).join('')}</table>` : '<p class="empty">Nič nezodpovedá filtru.</p>'}
+    </section>`;
+  }).join('');
+  $('#vLevels').querySelectorAll('.play').forEach((b) => (b.onclick = () => new Audio(b.dataset.f).play()));
+}
+async function load() {
+  if (loaded) return; loaded = true;
+  try {
+    const [st, v] = await Promise.all([get('storyline.json'), get('voice/lines.json')]);
+    levels = st.acts.flatMap((a) => a.levels); data = v; render();
+    get('voice/bake.json').then((b) => {
+      const cols = Object.keys(b.voices).flatMap((vk) => Object.keys(b.lines).map((lk) => [vk, lk]));
+      $('#vBakeNote').innerHTML = esc(b.note) + '<br>' + Object.entries(b.lines).map(([k, t]) => `<b>${k.toUpperCase()}</b> ${esc(t)}`).join(' · ');
+      $('#vBakeT').innerHTML = `<tr><td></td>${cols.map(([vk, lk]) => `<td class="src">${esc(b.voices[vk])} · ${lk.toUpperCase()}</td>`).join('')}</tr>` +
+        b.configs.map((c) => `<tr><td class="txt">${esc(c.label)}</td>${cols.map(([vk, lk]) => { const f = c.takes[vk + '-' + lk]; return `<td>${f ? `<button class="play" data-f="${esc(f)}">▶</button>` : '–'}</td>`; }).join('')}</tr>`).join('');
+      $('#vBakeT').querySelectorAll('.play').forEach((x) => (x.onclick = () => new Audio(x.dataset.f).play()));
+      $('#vBake').hidden = false;
+    }).catch(() => {});
+  } catch (e) { loaded = false; $('#vSum').innerHTML = `<p class="note">Repliky sa nepodarilo načítať (${esc(e)}).</p>`; }
+}
+$('#vQ').oninput = (e) => { q = e.target.value.trim().toLowerCase(); if (data) render(); };
+window.addEventListener('admintab', (e) => { if (e.detail === 'Voice') load(); });
+if (location.hash === '#hlasy') load();
+</script>
+<script type="module">
+// ---- Busta tab: improve/bust/meciar/report.json (tools/bust_pipeline.py) ----
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const D = 'improve/bust/meciar/';
+let R = null, sel = null, hl = null;
+const f2 = (v, d = 2) => (v == null ? '–' : v.toFixed(d).replace('.', ','));
+const bad = (v) => (v == null ? 'var(--fog)' : v >= 6 ? 'var(--rust)' : v >= 3 ? 'var(--hazard)' : 'var(--ok)');
+const likeCol = (v) => (v == null ? 'var(--fog)' : v >= 0.5 ? 'var(--ok)' : v >= 0.42 ? 'var(--hazard)' : 'var(--rust)');
+const delta = (v, p, better, d = 2) => { if (v == null || p == null) return ''; const x = v - p; if (Math.abs(x) < (d === 1 ? 0.25 : 0.008)) return '<em class="flat">±0</em>';
+  return `<em class="${(x > 0) === (better === 'up') ? 'up' : 'down'}">${x > 0 ? '+' : '−'}${f2(Math.abs(x), d)}</em>`; };
+const heatBg = (v) => (v == null ? 'transparent' : `color-mix(in srgb, ${bad(v)} ${Math.round(12 + v * 5)}%, transparent)`);
+
+async function load() {
+  try { R = await (await fetch(D + 'report.json?t=' + Date.now())).json(); } catch { $('#bFlow').innerHTML = '<p class="muted">Zatiaľ žiadny beh pipeline.</p>'; return; }
+  $('#bWhen').textContent = new Date(R.at).toLocaleString('sk-SK'); $('#bJudge').textContent = R.judge_model;
+  sel ??= R.stages.find((s) => !s.raw && s.id === 's4')?.id || R.stages[0].id; render();
+}
+function render() {
+  const S = R.stages, main = S.filter((s) => !s.raw);
+  $('#bFlow').innerHTML = S.map((s, i) => { const p = s.raw ? null : main[main.indexOf(s) - 1];
+    return `<button class="st${s.raw ? ' ctl' : ''}" data-id="${s.id}" aria-pressed="${s.id === sel}"><img src="${D + s.views[0].img}" alt="" loading="lazy">
+      <div class="m"><span class="no">${s.raw ? 'kontrola' : 'krok ' + (main.indexOf(s) + 1)} · ${esc(s.id)}</span><b class="t">${esc(s.title)}</b>
+      <div class="kp"><div><span>podoba</span><strong style="color:${likeCol(s.likeness.mean)}">${f2(s.likeness.mean)}</strong>${delta(s.likeness.mean, p?.likeness.mean, 'up')}</div>
+      <div><span>rozbitosť</span><strong style="color:${bad(s.broken.judge)}">${f2(s.broken.judge, 1)}</strong>${delta(s.broken.judge, p?.broken.judge, 'down', 1)}</div></div>
+      <small class="muted">výpočet ${f2(s.broken.calc.close.total, 1)} · celok ${f2(s.broken.judge_views, 1)} · detail ${f2(s.broken.judge_close, 1)}</small></div></button>`; }).join('');
+  document.querySelectorAll('.bust .st').forEach((b) => { b.onclick = () => { sel = b.dataset.id; hl = null; render(); $('#bDetail').scrollIntoView({ behavior: 'smooth' }); }; });
+  // findings: where the likeness drops, where each region breaks (first stage ≥ 6) and whether a later stage mends it
+  const F = [];
+  for (let i = 1; i < main.length; i++) { const d = main[i].likeness.mean - main[i - 1].likeness.mean;
+    if (Math.abs(d) >= 0.02) F.push([d > 0 ? 'podoba +' : 'podoba −', d > 0 ? 'var(--ok)' : 'var(--rust)', `<b>${esc(main[i].title)}</b>: podoba ${d > 0 ? 'stúpne' : 'klesne'} z ${f2(main[i - 1].likeness.mean)} na ${f2(main[i].likeness.mean)}.`]); }
+  const regs = [...main[0].views.map((v, k) => ['views', k, v.name]), ...main[0].close.map((v, k) => ['close', k, v.name])];
+  const born = {}, mended = [];
+  for (const [g, k, n] of regs) { const sc = main.map((s) => s[g][k]?.judge); const b = sc.findIndex((v) => v != null && v >= 6);
+    if (b >= 0) { const last = sc[sc.length - 1]; (born[b] ??= []).push(n + (last != null && last < 6 ? ` (opravené v kroku „${main[sc.findIndex((v, j) => j > b && v != null && v < 6)]?.title}“)` : '')); } }
+  for (const b in born) F.push(['vzniká', 'var(--rust)', `<b>${esc(main[b].title)}</b>${b == 0 ? ' (geometria / rig — textúra to neopraví)' : ''}: ${born[b].map(esc).join(', ')}.`]);
+  const worst = regs.map(([g, k, n]) => [n, main[main.length - 1][g][k]?.judge]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  F.push(['v hre', 'var(--hazard)', 'Najhoršie miesta nasadenej busty: ' + worst.map(([n, v]) => `${esc(n)} ${f2(v, 0)}`).join(' · ') + '.']);
+  const best = main.reduce((a, s) => (s.likeness.mean > a.likeness.mean ? s : a));
+  if (best !== main[main.length - 1]) F.push(['strata', 'var(--mate)', `Najvyššia podoba je po kroku „${esc(best.title)}“ (${f2(best.likeness.mean)}); kroky po ňom ju strácajú — tam treba vkladať opravy rozbitosti, ktoré podobu nemenia.`]);
+  $('#bFind').innerHTML = F.map(([t, c, x]) => `<div><i style="background:${c}">${t}</i><span>${x}</span></div>`).join('');
+  // the heat table: rows = places, columns = stages
+  const col = S;
+  let h = `<tr><th>miesto</th>${col.map((s) => `<th style="text-align:center">${esc(s.title)}</th>`).join('')}</tr>`;
+  for (const [g, title] of [['views', 'celkové zábery'], ['close', 'detaily']]) {
+    h += `<tr class="grp"><td colspan="${col.length + 1}">${title}</td></tr>`;
+    main[0][g].forEach((v, k) => { h += `<tr><td>${esc(v.name)}</td>${col.map((s) => { const x = s[g][k]; const c = g === 'close' ? s.broken.calc.per_close?.[k] : null;
+      return `<td class="c" data-s="${s.id}" data-g="${g}" data-k="${k}" style="background:${heatBg(x?.judge)};color:${bad(x?.judge)}">${f2(x?.judge, 0)}${c != null ? `<small>${f2(c, 1)}</small>` : ''}</td>`; }).join('')}</tr>`; });
+  }
+  $('#bHeat').innerHTML = h;
+  document.querySelectorAll('#bHeat td.c').forEach((td) => { td.onclick = () => { sel = td.dataset.s; hl = td.dataset.g + td.dataset.k; render(); document.getElementById('bShot-' + hl)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }; });
+  detail(); hist();
+}
+function shot(s, g, v, k) {
+  const ds = (v.defects || []).map((d) => `<li class="s${d.severity}">${esc(d.note || d.type)}${d.type ? ` <span class="muted">(${esc(d.type)})</span>` : ''}</li>`).join('');
+  return `<div class="shot${hl === g + k ? ' hl' : ''}" id="bShot-${g}${k}"><img src="${D + v.img}" alt="${esc(v.name)}" loading="lazy">
+    <div class="m"><b><span>${esc(v.name)}</span><span style="color:${bad(v.judge)}">${f2(v.judge, 0)}</span></b>${ds ? `<ul>${ds}</ul>` : '<span class="muted">bez nálezov</span>'}</div></div>`;
+}
+function detail() {
+  const s = R.stages.find((x) => x.id === sel); if (!s) return;
+  const L = s.likeness.per_view;
+  $('#bDetail').innerHTML = `<div class="eyebrow">${s.raw ? 'kontrola' : 'krok'} · ${esc(s.id)} · ${esc(s.glb || 'models/busts/meciar.glb')}</div><h2 style="margin-top:4px">${esc(s.title)}</h2>
+    <div class="two" style="margin-top:10px"><p style="margin:0">${esc(s.what)}</p>
+    <table class="lk"><tr><td>podoba — priemer</td><td class="n" style="color:${likeCol(s.likeness.mean)}">${f2(s.likeness.mean, 3)}</td></tr>${Object.entries(L).map(([y, v]) => `<tr><td class="muted">pohľad ${y}°</td><td class="n">${f2(v, 3)}</td></tr>`).join('')}
+      <tr><td>rozbitosť — HF</td><td class="n">${f2(s.broken.judge, 1)}</td></tr><tr><td class="muted">výpočet: fľaky · pruhy · švy</td><td class="n">${f2(s.broken.calc.close.blotch, 1)} · ${f2(s.broken.calc.close.streak, 1)} · ${f2(s.broken.calc.close.seam, 1)}</td></tr></table></div>
+    <h3 style="margin:18px 0 8px;font-size:13px">Detaily</h3><div class="shots">${s.close.map((v, k) => shot(s, 'close', v, k)).join('')}</div>
+    <h3 style="margin:18px 0 8px;font-size:13px">Celkové zábery</h3><div class="shots">${s.views.map((v, k) => shot(s, 'views', v, k)).join('')}</div>
+    <h3 style="margin:18px 0 8px;font-size:13px">Textúra pleti (hlava)</h3><div class="shots" style="grid-template-columns:minmax(0,520px)"><div class="shot"><img src="${D + s.img.uv}" alt="textúra"></div></div>`;
+  $('#bDetail').querySelectorAll('img').forEach((im) => { im.onclick = () => { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${im.src}" alt="">`; z.onclick = () => z.remove(); $('#tabBust').append(z); }; });
+}
+function hist() {
+  const H = (R.history || []).slice(-12).reverse();
+  $('#bHist').innerHTML = '<tr><td class="muted">kedy</td>' + R.stages.map((s) => `<td class="muted n">${esc(s.title)}</td>`).join('') + '</tr>' +
+    H.map((h) => `<tr><td>${new Date(h.at).toLocaleString('sk-SK')}</td>${R.stages.map((s) => { const x = h.scores[s.id]; return `<td class="n">${x ? f2(x[0]) + ' · ' + f2(x[1], 1) : '–'}</td>`; }).join('')}</tr>`).join('');
+}
+window.addEventListener('admintab', (e) => { if (e.detail === 'Bust') load(); });
+if (location.hash === '#busta') load();
+// ---- Busta → Učenie: improve/bust/meciar/opt.json (tools/bust_optimize.py), refreshed while the tab is open ----
+{
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f = (v, d = 3) => (v == null ? '–' : (+v).toFixed(d).replace('.', ','));
+  let on = false;
+  async function opt() {
+    let L; try { L = await (await fetch('improve/bust/meciar/opt.json?t=' + Date.now())).json(); } catch { return; }
+    $('#bOpt').hidden = false; $('#bObj').textContent = L.objective;
+    const T = L.trials, last = T[T.length - 1], kept = T.filter((t) => t.accepted).length - 1;
+    $('#bOptLive').textContent = `${T.length - 1} pokusov · ${kept} ponechaných · posledný ${new Date(last.at).toLocaleTimeString('sk-SK')}`;
+    const d = L.deployed, b = L.best;
+    const kp = (lab, v, ref, dd, better) => `<div><span>${lab}</span><strong>${f(v, dd)}</strong>${ref != null && v != null && Math.abs(v - ref) > 1e-4 ? `<em class="${(v > ref) === (better === 'up') ? 'up' : 'down'}">${v > ref ? '+' : '−'}${f(Math.abs(v - ref), dd)}</em>` : ''}</div>`;
+    $('#bOptKp').innerHTML = kp('J najlepšie', b.J, d.J, 3, 'up') + kp('podoba', b.like, d.like, 3, 'up') + kp('rozbitosť', b.judge, d.judge, 1, 'down') + `<div><span>najlepší pokus</span><strong>#${b.trial}</strong><em class="flat">v hre ${f(d.J)}</em></div>`;
+    // the chart: every trial (kept green, dropped grey), the best so far as a step line that only rises
+    const js = T.map((t) => t.J).filter((v) => v != null), lo = Math.min(...js) - 0.005, hi = Math.max(...js) + 0.005, n = Math.max(T.length - 1, 1);
+    const X = (i) => 40 + (i / n) * 740, Y = (v) => 240 - ((v - lo) / (hi - lo || 1)) * 220;
+    let best = -1e9, path = ''; T.forEach((t, i) => { if (t.accepted && t.J != null) best = Math.max(best, t.J); if (best > -1e9) path += `${path ? 'L' : 'M'}${X(i).toFixed(1)},${Y(best).toFixed(1)}`; });
+    let svg = `<line x1="40" y1="${Y(d.J)}" x2="780" y2="${Y(d.J)}" stroke="var(--mate)" stroke-dasharray="4 4" opacity=".6"/><text x="44" y="${Y(d.J) - 4}" fill="var(--mate)" style="font:10px var(--mono)">v hre ${f(d.J)}</text>`;
+    for (const v of [lo, (lo + hi) / 2, hi]) svg += `<text x="0" y="${Y(v) + 3}" fill="var(--fog)" style="font:9px var(--mono)">${f(v)}</text>`;
+    svg += `<path d="${path}" fill="none" stroke="var(--ok)" stroke-width="2"/>`;
+    T.forEach((t, i) => { if (t.J != null) svg += `<circle cx="${X(i)}" cy="${Y(t.J)}" r="${t.accepted ? 4 : 3}" fill="${t.accepted ? 'var(--ok)' : 'rgba(154,164,171,.45)'}"><title>#${t.n} ${esc(L.names[t.group] || t.group)} · podoba ${f(t.like)} · rozbitosť ${f(t.judge, 1)} · J ${f(t.J)}</title></circle>`; });
+    $('#bChart').innerHTML = svg;
+    $('#bOptImg').innerHTML = ['v0', 'v1', 'v2'].map((v) => `<div class="shot"><img src="improve/bust/meciar/opt/best/${v}.jpg?t=${b.trial}" alt=""></div>`).join('');
+    const G = {}; for (const t of T.slice(1)) { const g = (G[t.group] ??= [0, 0]); g[0]++; if (t.accepted) g[1]++; }
+    $('#bGroups').innerHTML = '<tr><td class="muted">skupina</td><td class="muted n">pokusy</td><td class="muted n">ponechané</td><td class="muted n">krok</td></tr>' +
+      Object.keys(L.names).map((g) => `<tr><td>${esc(L.names[g])}</td><td class="n">${G[g]?.[0] || 0}</td><td class="n">${G[g]?.[1] || 0}</td><td class="n">${f(L.sigma[g], 2)}</td></tr>`).join('');
+    $('#bTrials').innerHTML = '<tr><td class="muted">#</td><td class="muted">skupina</td><td class="muted">zmena</td><td class="muted n">podoba</td><td class="muted n">rozbitosť</td><td class="muted n">zóna</td><td class="muted n">škvrny</td><td class="muted n">J</td><td class="muted"></td></tr>' +
+      T.slice().reverse().slice(0, 25).map((t) => `<tr><td>${t.n}</td><td>${esc(L.names[t.group] || 'štart')}${t.momentum ? ' ↻' : ''}</td><td class="muted">${Object.entries(t.changed || {}).map(([k, v]) => `${esc(k)} ${f(v[0], 3)}→${f(v[1], 3)}`).join(', ') || esc(t.note || '')}</td>
+        <td class="n">${f(t.like)}</td><td class="n">${f(t.judge, 1)}</td><td class="n">${f(t.zone, 1)}</td><td class="n">${f(t.stain, 1)}</td><td class="n">${f(t.J)}</td><td style="color:${t.accepted ? 'var(--ok)' : 'var(--fog)'}">${t.accepted ? 'ponechané' : t.revoked ? 'zrušené: ' + esc(t.revoked) : 'zahodené'}</td></tr>`).join('');
+  }
+  window.addEventListener('admintab', (e) => { on = e.detail === 'Bust'; if (on) opt(); });
+  if (location.hash === '#busta') { on = true; opt(); }
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) setInterval(() => { if (on && !document.hidden) opt(); }, 20000);
+}
+</script>
+</body>
+</html>

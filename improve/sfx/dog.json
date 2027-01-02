@@ -1,0 +1,5 @@
+{ "sfx": {
+  "bark": [4, 0.8, "One single loud deep bark of a large German Shepherd police dog, close, dry, outdoors, no echo, no music"],
+  "growl": [1, 2.2, "Low threatening growl of a large German Shepherd dog, close, dry, no music"],
+  "pant": [1, 4, "Calm steady panting of a large dog with open mouth, close, quiet, dry, seamless loop, no music", true]
+} }

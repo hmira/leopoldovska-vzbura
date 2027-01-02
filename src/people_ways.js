@@ -1,0 +1,25 @@
+// Leopoldovská vzbura — who the prisoners are and how they move (all made up). stand / talk / walk: clips of models/crowd/People.glb
+// (Kimodo, kimodo/people_jobs.json), older ones of Anims.glb by name; mood: the face at rest (src/people_look.js); nature: for the admin.
+export const PRISONERS = {
+  pupkac: { stand: ['PIdleWait', 'PStandCalm'], talk: ['PTalkExplain'], walk: 'PWalkHeavy', mood: 'fear', nature: 'Dobrák, čo sa bojí o deti. Prosí a sľubuje, kráča ťažko, často si oddýchne.' },
+  gejza: { stand: ['PIdlePockets', 'PStandCalm'], talk: ['PIdleListen', 'PTalkExplain', 'PTalkLeader'], walk: 'PWalkYoung', mood: 'smile', nature: 'Vždy má plán a kšeft. Rozpráva rukami, pri prvom výstrele je preč.' },
+  fuzac: { stand: ['IdleSmoke', 'PIdleWait'], talk: ['PTalkOld'], walk: 'PWalkCalm', mood: 'calm', nature: 'Skúsený väzeň, nič ho neprekvapí. Fajčí, čaká a radí mladším.' },
+  robo: { stand: ['PIdleWary', 'PStandEase'], talk: ['PTalkAngry', 'PShoutCrowd'], walk: 'PWalkHeavy', mood: 'angry', nature: 'Bitkár. Prsia vypnuté, ustúpi posledný.' },
+  dedo: { stand: ['PStandBack', 'PIdleWait'], talk: ['PTalkOld'], walk: 'PWalkOld', mood: 'fear', nature: 'Najstarší na oddelení. Chodí s rukami za chrbtom, je mu zima a chce pokoj.' },
+  maros: { stand: ['PIdlePockets', 'PIdleWary'], talk: ['PTalkAngry'], walk: 'PWalkYoung', mood: 'angry', nature: 'Provokatér. Ruky voľne spustené, kameň v dlani.' },
+  patrik: { stand: ['PIdleWary', 'PIdleWait'], talk: ['PTalkShy'], walk: 'PWalkShort', mood: 'fear', nature: 'Najmladší, prvý trest. Stále sa obzerá, chodí krátkymi krokmi pri stene.' },
+  marek: { stand: ['PIdleWary', 'PStandCalm'], talk: ['PTalkShy', 'PTalkExplain'], walk: 'PWalkYoung', mood: 'fear', nature: 'Nespokojný bežec. Hľadá cestu von skôr než ostatní.' },
+  lubo: { stand: ['PStandCalm', 'PIdleWait'], talk: ['PIdleListen', 'PTalkExplain', 'PTalkFormal'], walk: 'PWalkCalm', mood: 'calm', nature: 'Vyjednávač. Hovorí potichu, dlane otvorené, ruky drží tak, aby ich bolo vidieť.' },
+  lajos: { stand: ['PIdleWait', 'PIdlePockets'], talk: ['PTalkExplain'], walk: 'PWalkTired', mood: 'calm', nature: 'Kuchár z väzenskej kuchyne. Unavený, do ničoho sa nechce miešať.' },
+  stefan: { stand: ['PIdleWary', 'PStandEase'], talk: ['PTalkAngry'], walk: 'PWalkHeavy', mood: 'angry', nature: 'Prchký a tvrdohlavý. Hrozí prstom a nepustí nikoho cez dvere.' },
+  juraj: { stand: ['PIdleWary', 'PIdleWait'], talk: ['PTalkShy'], walk: 'PWalkYoung', mood: 'fear', nature: 'Vysoký, nervózny. Prestupuje z nohy na nohu a prvý sa rozbehne.' },
+  vlado: { stand: ['PIdleWait', 'PIdleWary'], talk: ['PTalkShy'], walk: 'PWalkTired', mood: 'fear', nature: 'Zlomený chlap. Ramená dole, hovorí do zeme, prosí o odpustenie.' },
+  karol: { stand: ['IdleSmoke', 'PStandBack'], talk: ['PTalkOld'], walk: 'PWalkOld', mood: 'calm', nature: 'Starý kriminálnik s fúzmi. Pomalý, pokojný, nikam sa neponáhľa.' },
+  rasto: { stand: ['PStandCalm', 'PStandBack'], talk: ['PTalkLeader', 'PTalkExplain'], walk: 'PWalkCalm', mood: 'calm', nature: 'Pravá ruka vodcu. Chladná hlava, poslúcha len toho, koho uzná.' },
+  dusan: { stand: ['PIdleWary', 'PIdlePockets'], talk: ['PTalkAngry'], walk: 'PWalkCalm', mood: 'angry', nature: 'Pomstivý. Pamätá si každého dozorcu a hádže prvý.' },
+  dezo: { stand: ['PStandEase', 'PIdleWait'], talk: ['PIdleListen', 'PTalkLeader', 'PTalkExplain'], walk: 'PWalkYoung', mood: 'smile', nature: 'Vtipkár a hudobník. Hlasný, rýchly, pri streľbe najrýchlejší.' },
+  igor: { stand: ['PStandBack', 'PIdleWait'], talk: ['PTalkFormal'], walk: 'PWalkFormal', mood: 'calm', nature: 'Bývalý účtovník. Drží sa rovno, hovorí slušne a spolupracuje.' },
+  kamil: { stand: ['PIdleWait', 'PIdleWary'], talk: ['PTalkShy'], walk: 'PWalkShort', mood: 'fear', nature: 'Tichý a chorľavý. Drží sa bokom, uhýba pohľadom.' },
+  viliam: { stand: ['PStandEase', 'PIdleWary'], talk: ['PTalkLeader', 'PTalkAngry'], walk: 'PWalkHeavy', mood: 'angry', nature: 'Chce byť vodcom. Stojí rozkročený a čaká, kto mu uhne.' },
+  polgari: { stand: ['PStandBack', 'PIdleWait'], talk: ['PTalkLeader', 'PTalkAngry', 'PShoutCrowd'], walk: 'PWalkCalm', mood: 'calm' },
+};

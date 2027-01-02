@@ -1,0 +1,258 @@
+{
+ "speakers": {
+  "SOKOL-1": {
+   "bust": "pali",
+   "name": "Pali Kňazovič"
+  },
+  "SOKOL-2": {
+   "bust": "imro",
+   "name": "Imro Bajza"
+  },
+  "BAJZA": {
+   "bust": "imro",
+   "name": "Imro Bajza"
+  }
+ },
+ "lines": [
+  {
+   "id": "f5913c7b43",
+   "who": "BAJZA",
+   "level": "arrival",
+   "text": "Na futbale ti nikto nepríde s nabrúsenou lyžicou.",
+   "file": "models/voice/f5913c7b43.mp3",
+   "done": true
+  },
+  {
+   "id": "dd132a3097",
+   "who": "BAJZA",
+   "level": "arrival",
+   "text": "Neviem. Ale dnu neveríš nikomu. Ani nám.",
+   "file": "models/voice/dd132a3097.mp3",
+   "done": true
+  },
+  {
+   "id": "b830016103",
+   "who": "BAJZA",
+   "level": "arrival",
+   "text": "Poď, Pali. Veliteľ nás už hľadá.",
+   "file": "models/voice/b830016103.mp3",
+   "done": true
+  },
+  {
+   "id": "6cab161f73",
+   "who": "SOKOL-1",
+   "level": "arrival",
+   "text": "Kňazovič a Bajza, posádka Sokol. Hlásime príchod.",
+   "file": "models/voice/6cab161f73.mp3",
+   "done": true
+  },
+  {
+   "id": "8b4e5c2219",
+   "who": "SOKOL-1",
+   "level": "arrival",
+   "text": "Rozumiem.",
+   "file": "models/voice/8b4e5c2219.mp3",
+   "done": true
+  },
+  {
+   "id": "8800d82e7b",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Pánty sú zhnité od hrdze. Opri sa do nej a vylom ju.",
+   "file": "models/voice/8800d82e7b.mp3",
+   "done": true
+  },
+  {
+   "id": "c7b224f9fa",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Reťaz a zámka. Kliešte máš na opasku. Rýchlo, plyn hustne.",
+   "file": "models/voice/c7b224f9fa.mp3",
+   "done": true
+  },
+  {
+   "id": "5cce793034",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Zapadla do bahna. Chyť ju oboma rukami a ťahaj, kryjem ťa.",
+   "file": "models/voice/5cce793034.mp3",
+   "done": true
+  },
+  {
+   "id": "eab7a1f336",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Pali, máš pod štyridsaťpäť barov. Nebež, dýchaj pomaly.",
+   "file": "models/voice/eab7a1f336.mp3",
+   "done": true
+  },
+  {
+   "id": "5ada2cc2e1",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Dochádza ti kyslík! Pomaly, ale k šachte, hneď!",
+   "file": "models/voice/5ada2cc2e1.mp3",
+   "done": true
+  },
+  {
+   "id": "82f894d354",
+   "who": "SOKOL-1",
+   "level": "canal",
+   "text": "Poklop dole. Svetlo mám, prístroj mám. Aj tú flintu, čo nám vraj nedajú.",
+   "file": "models/voice/82f894d354.mp3",
+   "done": true
+  },
+  {
+   "id": "8fd38400d5",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Počujem ťa. Zberač ide pod múrom až ku kotolni. Po ceste sú mreže.",
+   "file": "models/voice/8fd38400d5.mp3",
+   "done": true
+  },
+  {
+   "id": "d64bb42994",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Stoj! Hore pri vpustiach niekto je. Niečo spúšťajú dole…",
+   "file": "models/voice/d64bb42994.mp3",
+   "done": true
+  },
+  {
+   "id": "fdae36c994",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Praská to! Nezastavuj, plaz sa!",
+   "file": "models/voice/fdae36c994.mp3",
+   "done": true
+  },
+  {
+   "id": "b68e4f12cc",
+   "who": "SOKOL-1",
+   "level": "canal",
+   "text": "Idem… ešte pár metrov.",
+   "file": "models/voice/b68e4f12cc.mp3",
+   "done": true
+  },
+  {
+   "id": "db8a4d15f9",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Strop spadol. Ale pozri dole, niekto tu vyhrabal dieru a podoprel ju doskami.",
+   "file": "models/voice/db8a4d15f9.mp3",
+   "done": true
+  },
+  {
+   "id": "be68f7f4d2",
+   "who": "SOKOL-1",
+   "level": "canal",
+   "text": "Hrnček, sviečka… Toto nekopali včera. Kopali to mesiace.",
+   "file": "models/voice/be68f7f4d2.mp3",
+   "done": true
+  },
+  {
+   "id": "097b5ad790",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Prešiel si. Idem za tebou.",
+   "file": "models/voice/097b5ad790.mp3",
+   "done": true
+  },
+  {
+   "id": "6be1d267d2",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Som dole. Choď prvý, som za tebou.",
+   "file": "models/voice/6be1d267d2.mp3",
+   "done": true
+  },
+  {
+   "id": "1c24d84b3d",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Aj ja mám kuklu. Choď, kryjem ťa.",
+   "file": "models/voice/1c24d84b3d.mp3",
+   "done": true
+  },
+  {
+   "id": "7ee9b1d8b8",
+   "who": "SOKOL-1",
+   "level": "canal",
+   "text": "Je dole. Ten rachot museli počuť až hore.",
+   "file": "models/voice/7ee9b1d8b8.mp3",
+   "done": true
+  },
+  {
+   "id": "ed7702abd5",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Dobre. Na ďalšej križovatke pozor, jedna vetva je zavalená. Pamätám si ju ešte zo služby.",
+   "file": "models/voice/ed7702abd5.mp3",
+   "done": true
+  },
+  {
+   "id": "092af5e4e2",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Posledná. Šachta je kúsok, nad ňou je kotolňa.",
+   "file": "models/voice/092af5e4e2.mp3",
+   "done": true
+  },
+  {
+   "id": "2d77694aac",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Ventil je zavretý. Môžeš ísť.",
+   "file": "models/voice/2d77694aac.mp3",
+   "done": true
+  },
+  {
+   "id": "ae0f23e626",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Para z kotolne! Počkaj, kým to povolí, potom prebehni.",
+   "file": "models/voice/ae0f23e626.mp3",
+   "done": true
+  },
+  {
+   "id": "70efb2d24a",
+   "who": "SOKOL-1",
+   "level": "canal",
+   "text": "Kuklu mám. Dýcham z prístroja. Idem.",
+   "file": "models/voice/70efb2d24a.mp3",
+   "done": true
+  },
+  {
+   "id": "d5f77aefa0",
+   "who": "SOKOL-1",
+   "level": "canal",
+   "text": "Imro… za mrežou niečo špliechlo.",
+   "file": "models/voice/d5f77aefa0.mp3",
+   "done": true
+  },
+  {
+   "id": "118e9753b9",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "Potkany. Sú tu veľké ako mačky. Svieť pred seba a choď.",
+   "file": "models/voice/118e9753b9.mp3",
+   "done": true
+  },
+  {
+   "id": "e666ee0118",
+   "who": "SOKOL-2",
+   "level": "canal",
+   "text": "To červené svetlo vpredu, to je šachta ku kotolni. Hore je peklo, priprav sa.",
+   "file": "models/voice/e666ee0118.mp3",
+   "done": true
+  },
+  {
+   "id": "6ca6f99250",
+   "who": "SOKOL-1",
+   "level": "canal",
+   "text": "Tu je zavalené. Nejde to. Vraciam sa.",
+   "file": "models/voice/6ca6f99250.mp3",
+   "done": true
+  }
+ ]
+}

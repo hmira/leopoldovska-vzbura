@@ -1,0 +1,14 @@
+{
+ "bark": [
+  "models/sfx/dog/bark-0.mp3",
+  "models/sfx/dog/bark-1.mp3",
+  "models/sfx/dog/bark-2.mp3",
+  "models/sfx/dog/bark-3.mp3"
+ ],
+ "growl": [
+  "models/sfx/dog/growl-0.mp3"
+ ],
+ "pant": [
+  "models/sfx/dog/pant-0.mp3"
+ ]
+}
